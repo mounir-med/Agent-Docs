@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+build/
+*.egg-info/
+.env
+storage/**
+!storage/projects/.gitkeep
+!storage/generated_docs/.gitkeep
