@@ -1,15 +1,90 @@
 # AI Documentation Agent
 
-Application locale d'inventaire et de documentation technique par analyse statique. Les archives sont traitées sans exécution du code importé. Le mode déterministe fonctionne sans service externe; Ollama et une API compatible OpenAI sont disponibles en configuration serveur pour des explications complémentaires.
+Application locale d'**inventaire et de documentation technique par analyse statique**. Vous importez une archive ZIP de code source, l'application l'analyse sans jamais exécuter son contenu, puis génère une documentation Markdown / Mermaid / OpenAPI et détecte les écarts entre deux analyses.
+
+Le mode **déterministe** (par défaut) fonctionne sans aucun service externe. Ollama ou une API compatible OpenAI peuvent être activés côté serveur pour ajouter des explications complémentaires, toujours signalées comme « générées par IA ».
+
+## Sommaire
+
+- [Fonctionnalités](#fonctionnalités)
+- [Architecture](#architecture)
+- [Prérequis](#prérequis)
+- [Installation](#installation)
+- [Lancement et arrêt](#lancement-et-arrêt)
+- [Utilisation de l'interface](#utilisation-de-linterface)
+- [CLI `ada`](#cli-ada)
+- [Workflow multi-agents](#workflow-multi-agents)
+- [API REST](#api-rest)
+- [Configuration](#configuration)
+- [Fournisseurs IA](#fournisseurs-ia)
+- [Analyse et sécurité](#analyse-et-sécurité)
+- [Tests et CI](#tests-et-ci)
+- [Limites connues](#limites-connues)
+- [Documentation complémentaire](#documentation-complémentaire)
+
+## Fonctionnalités
+
+- **Import ZIP sécurisé** : refus des traversées de chemin, des fichiers spéciaux et des archives chiffrées.
+- **Analyse statique multi-langage** : AST Python natif, Tree-sitter pour JavaScript, TypeScript, PHP, Java, C#, Go, Rust et Ruby.
+- **Détection de routes** FastAPI, Flask, Django, Express et Laravel, avec génération d'une spécification **OpenAPI** validée.
+- **Graphe d'imports** internes, références non résolues et détection de **cycles**.
+- **Détection de frameworks** fondée sur les dépendances déclarées et les imports réels.
+- **Génération documentaire** : README, architecture (Mermaid), modules, API, dépendances, configuration, rapport d'analyse.
+- **Snapshots et restauration** de chaque génération.
+- **Comparaison de deux analyses** avec diagnostic des documents obsolètes et statuts de suivi des écarts.
+- **File d'analyses persistante** (SQLite) avec pool de workers et reprise après redémarrage.
+- **Analyse incrémentale** : les extractions des fichiers inchangés sont réutilisées.
+- **Workflow multi-agents** : orchestrateur + 4 agents spécialisés, avec traçage complet.
+- **CLI `ada`** : `scan`, `generate`, `check`, `export`, `watch`, `agents`.
+- **Interface React** : tableau de bord, projets, import, suivi d'analyse, aperçu/restauration, page multi-agents, mode sombre.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[React + Vite] -->|Axios /api| API[FastAPI]
+  CLI[CLI ada] --> Scanner
+  API --> SQLite[(SQLite / SQLAlchemy)]
+  API --> Scanner[Scanner : AST + Tree-sitter + SHA-256]
+  API --> MA[Workflow multi-agents]
+  MA --> Scanner
+  Scanner --> Generator[Générateurs Markdown / Mermaid / OpenAPI]
+  API -. configuration serveur .-> LLM[Ollama ou API compatible OpenAI]
+```
+
+```text
+.
+├── backend/
+│   ├── app/
+│   │   ├── main.py            # API FastAPI, file d'analyses, génération des documents
+│   │   ├── scanner.py         # Analyse statique (AST, Tree-sitter, routes, imports)
+│   │   ├── cli.py             # Commande `ada`
+│   │   ├── config.py          # Variables d'environnement validées
+│   │   ├── models.py          # Modèles SQLAlchemy
+│   │   ├── agents/            # Fournisseurs LLM (Ollama, cloud) et prompts
+│   │   └── multiagent/        # Orchestrateur, agents, état partagé, traçage, routes
+│   ├── fixtures/demo_project/ # Projet d'exemple pour les tests
+│   └── tests/                 # Tests pytest
+├── frontend/                  # React 18 + Vite + Tailwind + Vitest
+├── docs/                      # Documentation du projet
+├── start.ps1 / start.bat      # Lancement Windows (backend + frontend)
+├── stop.ps1 / stop.bat        # Arrêt Windows
+└── pyproject.toml             # Paquet Python et commande `ada`
+```
+
+Les archives importées sont extraites dans `storage/projects/<uuid>` ; les documents générés sont écrits dans `storage/generated_docs/<uuid>`. **Le dépôt importé n'est jamais modifié.**
 
 ## Prérequis
 
-- Windows 10/11, Python 3.11+ et Node.js 20+.
-- npm doit être disponible dans le terminal.
+- Python 3.11 ou supérieur
+- Node.js 20 ou supérieur, avec npm
+- Windows 10/11 pour les scripts `start`/`stop` fournis. Le backend, le frontend et la CLI sont du code portable ; sous Linux ou macOS, lancez simplement les commandes manuelles (voir ci-dessous).
 
-## Installation PowerShell
+## Installation
 
-À la racine du projet :
+À la racine du projet.
+
+**PowerShell (Windows) :**
 
 ```powershell
 py -3.11 -m venv .venv
@@ -22,63 +97,85 @@ npm install
 Set-Location ..
 ```
 
-## Lancement
+**Bash (Linux / macOS) :**
 
-### Méthode automatique (recommandée)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m pip install -e .
+cp .env.example .env
+cd frontend && npm install && cd ..
+```
 
-**PowerShell :**
+> `python -m pip install -e .` installe la commande `ada`. Le fichier `.env` est lu **à la racine du projet**.
+
+## Lancement et arrêt
+
+### Méthode automatique (Windows)
+
 ```powershell
-.\start.ps1
+.\start.ps1      # PowerShell
+start.bat        # CMD
 ```
 
-**CMD :**
-```cmd
-start.bat
-```
+Chaque script ouvre deux fenêtres : le backend (port 8000) et le frontend (port 5173). Pour arrêter : `.\stop.ps1` / `stop.bat`, ou fermez les fenêtres.
+
+> ⚠️ `stop.bat` termine **tous** les processus `python.exe` et `node.exe` de la session. Fermez plutôt les fenêtres si d'autres programmes Python ou Node tournent.
 
 ### Méthode manuelle
 
-Dans un terminal PowerShell, depuis la racine :
+Terminal 1, depuis la racine :
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 
-Dans un second terminal :
+(Linux/macOS : `python -m uvicorn app.main:app --app-dir backend --reload --port 8000`)
+
+Terminal 2 :
 
 ```powershell
 Set-Location frontend
 npm run dev
 ```
 
-Ouvrez http://localhost:5173. Swagger : http://localhost:8000/docs.
+| Service | URL |
+|---|---|
+| Application | http://localhost:5173 |
+| API | http://localhost:8000 |
+| Swagger | http://localhost:8000/docs |
 
-## Arrêt
+Arrêt manuel : `Ctrl+C` dans chaque terminal.
 
-**PowerShell :**
-```powershell
-.\stop.ps1
-```
+> Le serveur de développement Vite écoute sur `0.0.0.0` (`npm run dev` utilise `--host 0.0.0.0`) : il est donc joignable depuis le réseau local. L'application n'a pas d'authentification, n'utilisez pas ce mode sur un réseau non fiable.
 
-**CMD :**
-```cmd
-stop.bat
-```
+## Utilisation de l'interface
 
-**Manuel :** Appuyez sur `Ctrl+C` dans chaque terminal.
+1. Démarrez le backend et le frontend.
+2. **Import** (`/upload`) : déposez une archive ZIP (50 Mio, 5 000 fichiers et 2 Mio par fichier par défaut).
+3. **Analyse** : lancez-la depuis la page du projet ; l'état d'avancement est suivi en direct.
+4. **Génération** : produisez puis consultez README, architecture Mermaid, modules, API et OpenAPI.
+5. **Comparaison** des deux analyses les plus récentes, avec suivi du statut de chaque écart (`nouveau`, `à examiner`, `accepté`, `corrigé`, `ignoré`, `résolu`).
+6. **Application / restauration / téléchargement** : appliquez des documents choisis aux fichiers gérés, restaurez une génération antérieure ou téléchargez l'archive documentaire.
+7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, trace et rapport de vérification.
 
-## Tests
+Pages : tableau de bord `/`, projets `/projects`, détail `/projects/:id`, import `/upload`, paramètres `/settings` (lecture seule : état du backend et fournisseur IA).
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest backend\tests -q
-Set-Location frontend
-npm test
-npm run build
-```
+Documents produits par la génération déterministe : `README.md`, `docs/architecture.md`, `docs/api.md`, `docs/dependencies.md`, `docs/configuration.md`, `docs/analysis-report.md`, `docs/modules.md`, `modules/<fichier>.md` (un par module avec symboles), `docs/installation.md` (si un manifeste est détecté) et `openapi.yaml` (si des endpoints sont détectés).
 
-## CLI
+## CLI `ada`
 
-Après installation avec `python -m pip install -e .`, la commande `ada` expose le scanner et la génération déterministe. Les documents sont écrits dans un dossier de sortie dédié; `generate` refuse de remplacer les fichiers existants sans `--force`.
+Disponible après `python -m pip install -e .`.
+
+| Commande | Rôle |
+|---|---|
+| `ada scan <projet> [--json]` | Inventorie et analyse un projet |
+| `ada generate <projet> --output <dossier> [--force]` | Génère la documentation déterministe |
+| `ada check <projet> --docs <dossier>` | Vérifie fraîcheur, liens relatifs et OpenAPI (code 1 en cas d'écart) |
+| `ada export --docs <dossier> --output <fichier.zip>` | Exporte un dossier documentaire en ZIP |
+| `ada watch <projet> --output <dossier> [--interval 1] [--debounce 2]` | Régénère après une période calme |
+| `ada agents <projet> [--output <dossier>] [--force] [--json]` | Exécute le workflow multi-agents |
 
 ```powershell
 ada scan .
@@ -89,34 +186,438 @@ ada watch . --output .\ada-docs --interval 1 --debounce 2
 ada agents . --output .\ada-agents-docs
 ```
 
-La surveillance est interrompue avec Ctrl+C et ignore son propre dossier de sortie lorsque celui-ci se trouve dans le projet.
+- Le dossier de sortie doit être distinct du dossier source.
+- `generate` refuse d'écraser des fichiers existants sans `--force`.
+- `watch` s'arrête avec `Ctrl+C` et ignore son propre dossier de sortie s'il est dans le projet.
+- Codes de sortie : `0` succès, `1` échec de vérification ou du workflow, `2` erreur d'utilisation ou d'entrée/sortie.
 
 ## Workflow multi-agents
 
-Un orchestrateur coordonne quatre agents spécialisés (Analyste, API, Documentaliste, Vérificateur) avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange. Il complète le pipeline déterministe, qui reste disponible. Lancez-le depuis le bouton « Workflow multi-agents » d'un projet ou avec `ada agents`. Détails, contrats et limites : [docs/multi-agents.md](docs/multi-agents.md). Réglages : `ADA_AGENT_MAX_RETRIES` (0 à 5) et `ADA_AGENT_BACKOFF_SECONDS` (0 à 10).
+Un **orchestrateur** coordonne quatre agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
 
-## Développement et CI
+| Agent | Rôle | Bloquant |
+|---|---|---|
+| Analyste | Inventaire, symboles, imports, cycles | oui |
+| API | Endpoints, paramètres, OpenAPI | non |
+| Documentaliste | Génère les documents ; enrichissement IA optionnel | oui |
+| Vérificateur | Contrôle cohérence et exactitude des documents | non |
 
-Voir [STATUS.md](STATUS.md) pour l'état du projet, [le guide de développement](docs/development.md), [les commandes de test](docs/testing.md) et [les notes de déploiement](docs/deployment.md). Le workflow `.github/workflows/ci.yml` valide le backend, le frontend et la fraîcheur des documents de la fixture.
+Un agent non bloquant en échec rend le workflow `degraded` ; un agent bloquant l'arrête (`failed`). Les 20 dernières exécutions par projet sont conservées. Ce workflow **complète** le pipeline déterministe sans le remplacer.
+
+Réglages : `ADA_AGENT_MAX_RETRIES` (0 à 5, défaut 2) et `ADA_AGENT_BACKOFF_SECONDS` (0 à 10, défaut 0,25). Détails et contrats : [docs/multi-agents.md](docs/multi-agents.md).
+
+## API REST
+
+Documentation interactive : http://localhost:8000/docs.
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/api/health` | État du backend, fournisseur et mode |
+| POST | `/api/projects/upload` | Import d'une archive ZIP |
+| GET | `/api/projects` | Liste des projets |
+| GET | `/api/dashboard` | Métriques du tableau de bord |
+| GET / DELETE | `/api/projects/{id}` | Détail / suppression d'un projet |
+| POST | `/api/projects/{id}/analyze` | Met une analyse en file (202) |
+| GET | `/api/analyses/{id}` | État d'une analyse |
+| GET | `/api/projects/{id}/structure` | Structure analysée |
+| POST | `/api/projects/{id}/generate` | Génère la documentation |
+| GET | `/api/projects/{id}/documentation[/{doc_id}]` | Liste / contenu des documents |
+| GET | `/api/projects/{id}/issues` | Problèmes documentaires |
+| GET | `/api/projects/{id}/history` | Historique des générations |
+| GET | `/api/projects/{id}/generations/{gen_id}` | Aperçu d'une génération |
+| POST | `/api/projects/{id}/generations/{gen_id}/restore` | Restaure un snapshot |
+| POST | `/api/projects/{id}/compare` | Compare les deux dernières analyses |
+| PATCH | `/api/projects/{id}/changes/{change_id}` | Met à jour le statut d'un écart |
+| POST | `/api/projects/{id}/apply` | Applique des documents choisis |
+| GET | `/api/projects/{id}/download` | Télécharge l'archive documentaire |
+| GET | `/api/agents/pipeline` | Description de l'orchestrateur et des agents |
+| POST | `/api/projects/{id}/agents/run` | Exécute le workflow multi-agents |
+| GET | `/api/projects/{id}/agents/runs[/{run_id}]` | Historique / détail d'une exécution |
+
+## Configuration
+
+Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques sont validées au démarrage.
+
+| Variable | Défaut | Description |
+|---|---|---|
+| `ADA_STORAGE` | `./storage` | Dossier des projets, documents et base |
+| `ADA_DATABASE_URL` | `sqlite:///./storage/agent.db` | Base SQLAlchemy |
+| `ADA_MAX_UPLOAD_BYTES` | `52428800` | Taille max d'un ZIP (1 Kio à 1 Gio) |
+| `ADA_MAX_FILES` | `5000` | Fichiers max par archive (1 à 100 000) |
+| `ADA_MAX_CONCURRENT_ANALYSES` | `2` | Workers d'analyse (1 à 32) |
+| `ADA_MAX_QUEUED_ANALYSES` | `8` | Analyses en attente (1 à 10 000) |
+| `ADA_CORS_ORIGINS` | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
+| `ADA_LLM_PROVIDER` | `none` | `none`, `ollama` ou `cloud` |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://localhost:11434` / `llama3.1` | Réglages Ollama |
+| `LLM_API_URL` / `LLM_API_KEY` / `LLM_MODEL` | vide | API compatible OpenAI |
+| `ADA_LLM_TIMEOUT_SECONDS` | `90` | Délai d'appel LLM (1 à 300) |
+| `ADA_LLM_MAX_RETRIES` | `2` | Relances LLM (0 à 3 ; réseau, 429, 5xx) |
+| `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
+| `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
+| `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
 
 ## Fournisseurs IA
 
-Par défaut `ADA_LLM_PROVIDER=none`, et la génération déterministe fonctionne sans service externe. Pour Ollama, définissez `ADA_LLM_PROVIDER=ollama`, `OLLAMA_URL` et `OLLAMA_MODEL`. Pour une API chat compatible OpenAI, définissez `ADA_LLM_PROVIDER=cloud`, `LLM_API_URL` (URL complète de l'endpoint chat), `LLM_API_KEY` et `LLM_MODEL`. Les clés restent côté serveur. Lorsqu'un fournisseur est configuré, le backend lui demande des explications JSON limitées aux faits extraits, ajoute les textes retenus aux modules, et indique le fournisseur; les réponses mal formées ou indisponibles déclenchent le fallback déterministe et un avertissement.
+Par défaut `ADA_LLM_PROVIDER=none` : aucune dépendance externe.
 
-Les délais et retries sont configurés par `ADA_LLM_TIMEOUT_SECONDS` (1 à 300 secondes), `ADA_LLM_MAX_RETRIES` (0 à 3, uniquement pour erreurs réseau/429/5xx) et `ADA_LLM_MAX_CONTEXT_CHARS` (1 000 à 100 000 caractères).
+- **Ollama** : `ADA_LLM_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL`.
+- **API compatible OpenAI** : `ADA_LLM_PROVIDER=cloud`, `LLM_API_URL` (URL complète de l'endpoint chat), `LLM_API_KEY`, `LLM_MODEL`.
+
+Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles et signatures), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules.
 
 ## Analyse et sécurité
 
-Python est analysé avec `ast`; JavaScript, TypeScript, PHP, Java, C#, Go, Rust et Ruby utilisent Tree-sitter lorsque leur grammaire et leur syntaxe sont disponibles, avec des limites signalées. Pour protéger le processus contre certains crashes natifs rencontrés sur des bundles tiers, Tree-sitter est limité à 128 Kio par fichier; les fichiers plus grands utilisent le repli adapté au langage. HTML, CSS, SCSS et SQL sont inventoriés par langage, sans extraction sémantique. Les liens symboliques, secrets, caches usuels, fichiers de plus de 2 Mio et répertoires de dépendances compilées sont ignorés. L'import ZIP refuse les traversées, les types de fichiers spéciaux et les archives chiffrées; le code importé n'est jamais exécuté.
+- **Langages** : Python via `ast` ; JavaScript, TypeScript, PHP, Java, C#, Go, Rust et Ruby via Tree-sitter quand la grammaire et la syntaxe sont disponibles, avec repli et limites signalés. HTML, CSS, SCSS et SQL sont seulement inventoriés.
+- **Limite Tree-sitter** : 128 Kio par fichier (protection contre des crashs natifs sur des bundles tiers).
+- **Ignorés** : liens symboliques, secrets (`.env`, clés, `credentials`…), caches usuels, `node_modules`, `.venv`, `dist`, `build`, fichiers de plus de 2 Mio, bundles JavaScript minifiés.
+- **Routes** : AST Python (FastAPI, Flask, URL Django), motifs ciblés pour JavaScript et PHP. Les schémas de requête/réponse et codes HTTP restent inconnus tant que le code ne les établit pas ; une route Django sans méthode déductible est signalée dans l'extension OpenAPI au lieu d'être inventée.
+- **OpenAPI** : contrôle structurel, et validation par `openapi-spec-validator` quand il est installé.
+- **Import ZIP** : traversées, types spéciaux et archives chiffrées refusés. Le code importé n'est jamais exécuté.
 
-Les routes sont repérées par AST Python (FastAPI/Flask et URL Django), et motifs ciblés JavaScript/PHP. Les paramètres de chemin sont publiés dans OpenAPI comme chaînes obligatoires; les schémas de requête/réponse et les codes HTTP restent inconnus tant que le code ne les établit pas. Une route Django dont la méthode n'est pas déductible est signalée dans l'extension OpenAPI et n'est pas convertie en opération inventée. Les fichiers OpenAPI sont contrôlés structurellement et validés par `openapi-spec-validator` quand cette dépendance est installée.
+### Contrainte de dépendance Tree-sitter
 
-## Dépendances Tree-sitter
+`tree-sitter` est volontairement limité à `>=0.23,<0.26` : la version 0.26.0 associée à `tree-sitter-language-pack` 0.13 provoque un plantage natif (segfault). Ne relâchez pas cette contrainte sans retester l'analyse d'un projet multi-langage.
 
-`tree-sitter` est volontairement limité à `>=0.23,<0.26` : la version 0.26.0 associée à `tree-sitter-language-pack` 0.13 provoque un plantage natif (segfault) du processus lors de l'analyse. Ne relâchez pas cette contrainte sans retester l'analyse d'un projet multi-langage.
+## Tests et CI
 
-## Limites actuelles
+```powershell
+python -m ruff check backend/app backend/tests
+python -m pytest backend/tests -q
+Set-Location frontend
+npm test
+npm run build
+```
 
-La comparaison couvre les empreintes de fichiers, symboles/signatures, routes et paramètres détectés; elle ne détecte pas tous les changements sémantiques et le diagnostic de documents obsolètes reste heuristique. Les analyses sont conservées dans SQLite et consommées par un pool de workers lié au cycle de vie du backend; les jobs interrompus reviennent en file au redémarrage et leur scan recommence depuis le début. L'analyse incrémentale réutilise les extractions de fichiers inchangés, mais recalcule leurs empreintes en relisant leur contenu. La génération, l'application et la restauration restent dans `storage/generated_docs/<id>` et ne modifient jamais le dépôt importé. Les snapshots créés après cette version sont restaurables; les anciennes générations sans snapshot ne le sont pas. Les paramètres fournisseur sont configurés via `.env`; les clés ne sont jamais renvoyées au frontend. Les intégrations LLM réelles dépendent de la disponibilité réseau et n'ont pas été testées dans cette session. Le tableau de bord montre l'état des traitements et une estimation de fraîcheur fondée sur les dates, pas une comparaison sémantique complète.
+D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
 
-Le frontend utilise React avec Tailwind configuré et des styles complémentaires. Mermaid est chargé à la demande; son moteur produit un chunk important à la compilation. Le build peut afficher un avertissement de taille de chunk supérieur à 500 Ko.
+Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
+
+## Limites connues
+
+- Pas d'authentification, d'isolation entre utilisateurs ni de migrations de base : usage **local, mono-utilisateur et de confiance** uniquement. Ne l'exposez pas publiquement.
+- Exécutez l'application en **processus unique** : la file d'analyses réside dans SQLite.
+- Une analyse interrompue repart du scan complet au redémarrage ; l'incrémental réutilise les extractions mais relit les fichiers pour recalculer leurs empreintes.
+- Le workflow multi-agents est **synchrone** (dans la requête HTTP) et sans délai maximal par agent.
+- Les fournisseurs LLM n'ont **pas été testés contre un vrai service** (faux fournisseur uniquement) ; le mode déterministe est la référence.
+- La comparaison et le diagnostic d'obsolescence sont **heuristiques** ; la fraîcheur du tableau de bord se fonde sur les dates.
+- Les snapshots créés avant l'introduction de la restauration ne sont pas restaurables.
+- HTML, CSS, SCSS et SQL sont inventoriés sans extraction sémantique.
+
+## Documentation complémentaire
+
+- [État du projet](STATUS.md)
+- [Architecture](docs/architecture.md)
+- [Workflow multi-agents](docs/multi-agents.md)
+- [Guide utilisateur](docs/user_guide.md)
+- [Installation](docs/installation.md) · [Développement](docs/development.md) · [Tests](docs/testing.md) · [Déploiement](docs/deployment.md)# AI Documentation Agent
+
+Application locale d'**inventaire et de documentation technique par analyse statique**. Vous importez une archive ZIP de code source, l'application l'analyse sans jamais exécuter son contenu, puis génère une documentation Markdown / Mermaid / OpenAPI et détecte les écarts entre deux analyses.
+
+Le mode **déterministe** (par défaut) fonctionne sans aucun service externe. Ollama ou une API compatible OpenAI peuvent être activés côté serveur pour ajouter des explications complémentaires, toujours signalées comme « générées par IA ».
+
+## Sommaire
+
+- [Fonctionnalités](#fonctionnalités)
+- [Architecture](#architecture)
+- [Prérequis](#prérequis)
+- [Installation](#installation)
+- [Lancement et arrêt](#lancement-et-arrêt)
+- [Utilisation de l'interface](#utilisation-de-linterface)
+- [CLI `ada`](#cli-ada)
+- [Workflow multi-agents](#workflow-multi-agents)
+- [API REST](#api-rest)
+- [Configuration](#configuration)
+- [Fournisseurs IA](#fournisseurs-ia)
+- [Analyse et sécurité](#analyse-et-sécurité)
+- [Tests et CI](#tests-et-ci)
+- [Limites connues](#limites-connues)
+- [Documentation complémentaire](#documentation-complémentaire)
+
+## Fonctionnalités
+
+- **Import ZIP sécurisé** : refus des traversées de chemin, des fichiers spéciaux et des archives chiffrées.
+- **Analyse statique multi-langage** : AST Python natif, Tree-sitter pour JavaScript, TypeScript, PHP, Java, C#, Go, Rust et Ruby.
+- **Détection de routes** FastAPI, Flask, Django, Express et Laravel, avec génération d'une spécification **OpenAPI** validée.
+- **Graphe d'imports** internes, références non résolues et détection de **cycles**.
+- **Détection de frameworks** fondée sur les dépendances déclarées et les imports réels.
+- **Génération documentaire** : README, architecture (Mermaid), modules, API, dépendances, configuration, rapport d'analyse.
+- **Snapshots et restauration** de chaque génération.
+- **Comparaison de deux analyses** avec diagnostic des documents obsolètes et statuts de suivi des écarts.
+- **File d'analyses persistante** (SQLite) avec pool de workers et reprise après redémarrage.
+- **Analyse incrémentale** : les extractions des fichiers inchangés sont réutilisées.
+- **Workflow multi-agents** : orchestrateur + 4 agents spécialisés, avec traçage complet.
+- **CLI `ada`** : `scan`, `generate`, `check`, `export`, `watch`, `agents`.
+- **Interface React** : tableau de bord, projets, import, suivi d'analyse, aperçu/restauration, page multi-agents, mode sombre.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[React + Vite] -->|Axios /api| API[FastAPI]
+  CLI[CLI ada] --> Scanner
+  API --> SQLite[(SQLite / SQLAlchemy)]
+  API --> Scanner[Scanner : AST + Tree-sitter + SHA-256]
+  API --> MA[Workflow multi-agents]
+  MA --> Scanner
+  Scanner --> Generator[Générateurs Markdown / Mermaid / OpenAPI]
+  API -. configuration serveur .-> LLM[Ollama ou API compatible OpenAI]
+```
+
+```text
+.
+├── backend/
+│   ├── app/
+│   │   ├── main.py            # API FastAPI, file d'analyses, génération des documents
+│   │   ├── scanner.py         # Analyse statique (AST, Tree-sitter, routes, imports)
+│   │   ├── cli.py             # Commande `ada`
+│   │   ├── config.py          # Variables d'environnement validées
+│   │   ├── models.py          # Modèles SQLAlchemy
+│   │   ├── agents/            # Fournisseurs LLM (Ollama, cloud) et prompts
+│   │   └── multiagent/        # Orchestrateur, agents, état partagé, traçage, routes
+│   ├── fixtures/demo_project/ # Projet d'exemple pour les tests
+│   └── tests/                 # Tests pytest
+├── frontend/                  # React 18 + Vite + Tailwind + Vitest
+├── docs/                      # Documentation du projet
+├── start.ps1 / start.bat      # Lancement Windows (backend + frontend)
+├── stop.ps1 / stop.bat        # Arrêt Windows
+└── pyproject.toml             # Paquet Python et commande `ada`
+```
+
+Les archives importées sont extraites dans `storage/projects/<uuid>` ; les documents générés sont écrits dans `storage/generated_docs/<uuid>`. **Le dépôt importé n'est jamais modifié.**
+
+## Prérequis
+
+- Python 3.11 ou supérieur
+- Node.js 20 ou supérieur, avec npm
+- Windows 10/11 pour les scripts `start`/`stop` fournis. Le backend, le frontend et la CLI sont du code portable ; sous Linux ou macOS, lancez simplement les commandes manuelles (voir ci-dessous).
+
+## Installation
+
+À la racine du projet.
+
+**PowerShell (Windows) :**
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+python -m pip install -e .
+Copy-Item .env.example .env
+Set-Location frontend
+npm install
+Set-Location ..
+```
+
+**Bash (Linux / macOS) :**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m pip install -e .
+cp .env.example .env
+cd frontend && npm install && cd ..
+```
+
+> `python -m pip install -e .` installe la commande `ada`. Le fichier `.env` est lu **à la racine du projet**.
+
+## Lancement et arrêt
+
+### Méthode automatique (Windows)
+
+```powershell
+.\start.ps1      # PowerShell
+start.bat        # CMD
+```
+
+Chaque script ouvre deux fenêtres : le backend (port 8000) et le frontend (port 5173). Pour arrêter : `.\stop.ps1` / `stop.bat`, ou fermez les fenêtres.
+
+> ⚠️ `stop.bat` termine **tous** les processus `python.exe` et `node.exe` de la session. Fermez plutôt les fenêtres si d'autres programmes Python ou Node tournent.
+
+### Méthode manuelle
+
+Terminal 1, depuis la racine :
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+(Linux/macOS : `python -m uvicorn app.main:app --app-dir backend --reload --port 8000`)
+
+Terminal 2 :
+
+```powershell
+Set-Location frontend
+npm run dev
+```
+
+| Service | URL |
+|---|---|
+| Application | http://localhost:5173 |
+| API | http://localhost:8000 |
+| Swagger | http://localhost:8000/docs |
+
+Arrêt manuel : `Ctrl+C` dans chaque terminal.
+
+> Le serveur de développement Vite écoute sur `0.0.0.0` (`npm run dev` utilise `--host 0.0.0.0`) : il est donc joignable depuis le réseau local. L'application n'a pas d'authentification, n'utilisez pas ce mode sur un réseau non fiable.
+
+## Utilisation de l'interface
+
+1. Démarrez le backend et le frontend.
+2. **Import** (`/upload`) : déposez une archive ZIP (50 Mio, 5 000 fichiers et 2 Mio par fichier par défaut).
+3. **Analyse** : lancez-la depuis la page du projet ; l'état d'avancement est suivi en direct.
+4. **Génération** : produisez puis consultez README, architecture Mermaid, modules, API et OpenAPI.
+5. **Comparaison** des deux analyses les plus récentes, avec suivi du statut de chaque écart (`nouveau`, `à examiner`, `accepté`, `corrigé`, `ignoré`, `résolu`).
+6. **Application / restauration / téléchargement** : appliquez des documents choisis aux fichiers gérés, restaurez une génération antérieure ou téléchargez l'archive documentaire.
+7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, trace et rapport de vérification.
+
+Pages : tableau de bord `/`, projets `/projects`, détail `/projects/:id`, import `/upload`, paramètres `/settings` (lecture seule : état du backend et fournisseur IA).
+
+Documents produits par la génération déterministe : `README.md`, `docs/architecture.md`, `docs/api.md`, `docs/dependencies.md`, `docs/configuration.md`, `docs/analysis-report.md`, `docs/modules.md`, `modules/<fichier>.md` (un par module avec symboles), `docs/installation.md` (si un manifeste est détecté) et `openapi.yaml` (si des endpoints sont détectés).
+
+## CLI `ada`
+
+Disponible après `python -m pip install -e .`.
+
+| Commande | Rôle |
+|---|---|
+| `ada scan <projet> [--json]` | Inventorie et analyse un projet |
+| `ada generate <projet> --output <dossier> [--force]` | Génère la documentation déterministe |
+| `ada check <projet> --docs <dossier>` | Vérifie fraîcheur, liens relatifs et OpenAPI (code 1 en cas d'écart) |
+| `ada export --docs <dossier> --output <fichier.zip>` | Exporte un dossier documentaire en ZIP |
+| `ada watch <projet> --output <dossier> [--interval 1] [--debounce 2]` | Régénère après une période calme |
+| `ada agents <projet> [--output <dossier>] [--force] [--json]` | Exécute le workflow multi-agents |
+
+```powershell
+ada scan .
+ada generate . --output .\ada-docs
+ada check . --docs .\ada-docs
+ada export --docs .\ada-docs --output .\ada-docs.zip
+ada watch . --output .\ada-docs --interval 1 --debounce 2
+ada agents . --output .\ada-agents-docs
+```
+
+- Le dossier de sortie doit être distinct du dossier source.
+- `generate` refuse d'écraser des fichiers existants sans `--force`.
+- `watch` s'arrête avec `Ctrl+C` et ignore son propre dossier de sortie s'il est dans le projet.
+- Codes de sortie : `0` succès, `1` échec de vérification ou du workflow, `2` erreur d'utilisation ou d'entrée/sortie.
+
+## Workflow multi-agents
+
+Un **orchestrateur** coordonne quatre agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
+
+| Agent | Rôle | Bloquant |
+|---|---|---|
+| Analyste | Inventaire, symboles, imports, cycles | oui |
+| API | Endpoints, paramètres, OpenAPI | non |
+| Documentaliste | Génère les documents ; enrichissement IA optionnel | oui |
+| Vérificateur | Contrôle cohérence et exactitude des documents | non |
+
+Un agent non bloquant en échec rend le workflow `degraded` ; un agent bloquant l'arrête (`failed`). Les 20 dernières exécutions par projet sont conservées. Ce workflow **complète** le pipeline déterministe sans le remplacer.
+
+Réglages : `ADA_AGENT_MAX_RETRIES` (0 à 5, défaut 2) et `ADA_AGENT_BACKOFF_SECONDS` (0 à 10, défaut 0,25). Détails et contrats : [docs/multi-agents.md](docs/multi-agents.md).
+
+## API REST
+
+Documentation interactive : http://localhost:8000/docs.
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/api/health` | État du backend, fournisseur et mode |
+| POST | `/api/projects/upload` | Import d'une archive ZIP |
+| GET | `/api/projects` | Liste des projets |
+| GET | `/api/dashboard` | Métriques du tableau de bord |
+| GET / DELETE | `/api/projects/{id}` | Détail / suppression d'un projet |
+| POST | `/api/projects/{id}/analyze` | Met une analyse en file (202) |
+| GET | `/api/analyses/{id}` | État d'une analyse |
+| GET | `/api/projects/{id}/structure` | Structure analysée |
+| POST | `/api/projects/{id}/generate` | Génère la documentation |
+| GET | `/api/projects/{id}/documentation[/{doc_id}]` | Liste / contenu des documents |
+| GET | `/api/projects/{id}/issues` | Problèmes documentaires |
+| GET | `/api/projects/{id}/history` | Historique des générations |
+| GET | `/api/projects/{id}/generations/{gen_id}` | Aperçu d'une génération |
+| POST | `/api/projects/{id}/generations/{gen_id}/restore` | Restaure un snapshot |
+| POST | `/api/projects/{id}/compare` | Compare les deux dernières analyses |
+| PATCH | `/api/projects/{id}/changes/{change_id}` | Met à jour le statut d'un écart |
+| POST | `/api/projects/{id}/apply` | Applique des documents choisis |
+| GET | `/api/projects/{id}/download` | Télécharge l'archive documentaire |
+| GET | `/api/agents/pipeline` | Description de l'orchestrateur et des agents |
+| POST | `/api/projects/{id}/agents/run` | Exécute le workflow multi-agents |
+| GET | `/api/projects/{id}/agents/runs[/{run_id}]` | Historique / détail d'une exécution |
+
+## Configuration
+
+Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques sont validées au démarrage.
+
+| Variable | Défaut | Description |
+|---|---|---|
+| `ADA_STORAGE` | `./storage` | Dossier des projets, documents et base |
+| `ADA_DATABASE_URL` | `sqlite:///./storage/agent.db` | Base SQLAlchemy |
+| `ADA_MAX_UPLOAD_BYTES` | `52428800` | Taille max d'un ZIP (1 Kio à 1 Gio) |
+| `ADA_MAX_FILES` | `5000` | Fichiers max par archive (1 à 100 000) |
+| `ADA_MAX_CONCURRENT_ANALYSES` | `2` | Workers d'analyse (1 à 32) |
+| `ADA_MAX_QUEUED_ANALYSES` | `8` | Analyses en attente (1 à 10 000) |
+| `ADA_CORS_ORIGINS` | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
+| `ADA_LLM_PROVIDER` | `none` | `none`, `ollama` ou `cloud` |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | `http://localhost:11434` / `llama3.1` | Réglages Ollama |
+| `LLM_API_URL` / `LLM_API_KEY` / `LLM_MODEL` | vide | API compatible OpenAI |
+| `ADA_LLM_TIMEOUT_SECONDS` | `90` | Délai d'appel LLM (1 à 300) |
+| `ADA_LLM_MAX_RETRIES` | `2` | Relances LLM (0 à 3 ; réseau, 429, 5xx) |
+| `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
+| `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
+| `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
+
+## Fournisseurs IA
+
+Par défaut `ADA_LLM_PROVIDER=none` : aucune dépendance externe.
+
+- **Ollama** : `ADA_LLM_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL`.
+- **API compatible OpenAI** : `ADA_LLM_PROVIDER=cloud`, `LLM_API_URL` (URL complète de l'endpoint chat), `LLM_API_KEY`, `LLM_MODEL`.
+
+Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles et signatures), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules.
+
+## Analyse et sécurité
+
+- **Langages** : Python via `ast` ; JavaScript, TypeScript, PHP, Java, C#, Go, Rust et Ruby via Tree-sitter quand la grammaire et la syntaxe sont disponibles, avec repli et limites signalés. HTML, CSS, SCSS et SQL sont seulement inventoriés.
+- **Limite Tree-sitter** : 128 Kio par fichier (protection contre des crashs natifs sur des bundles tiers).
+- **Ignorés** : liens symboliques, secrets (`.env`, clés, `credentials`…), caches usuels, `node_modules`, `.venv`, `dist`, `build`, fichiers de plus de 2 Mio, bundles JavaScript minifiés.
+- **Routes** : AST Python (FastAPI, Flask, URL Django), motifs ciblés pour JavaScript et PHP. Les schémas de requête/réponse et codes HTTP restent inconnus tant que le code ne les établit pas ; une route Django sans méthode déductible est signalée dans l'extension OpenAPI au lieu d'être inventée.
+- **OpenAPI** : contrôle structurel, et validation par `openapi-spec-validator` quand il est installé.
+- **Import ZIP** : traversées, types spéciaux et archives chiffrées refusés. Le code importé n'est jamais exécuté.
+
+### Contrainte de dépendance Tree-sitter
+
+`tree-sitter` est volontairement limité à `>=0.23,<0.26` : la version 0.26.0 associée à `tree-sitter-language-pack` 0.13 provoque un plantage natif (segfault). Ne relâchez pas cette contrainte sans retester l'analyse d'un projet multi-langage.
+
+## Tests et CI
+
+```powershell
+python -m ruff check backend/app backend/tests
+python -m pytest backend/tests -q
+Set-Location frontend
+npm test
+npm run build
+```
+
+D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
+
+Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
+
+## Limites connues
+
+- Pas d'authentification, d'isolation entre utilisateurs ni de migrations de base : usage **local, mono-utilisateur et de confiance** uniquement. Ne l'exposez pas publiquement.
+- Exécutez l'application en **processus unique** : la file d'analyses réside dans SQLite.
+- Une analyse interrompue repart du scan complet au redémarrage ; l'incrémental réutilise les extractions mais relit les fichiers pour recalculer leurs empreintes.
+- Le workflow multi-agents est **synchrone** (dans la requête HTTP) et sans délai maximal par agent.
+- Les fournisseurs LLM n'ont **pas été testés contre un vrai service** (faux fournisseur uniquement) ; le mode déterministe est la référence.
+- La comparaison et le diagnostic d'obsolescence sont **heuristiques** ; la fraîcheur du tableau de bord se fonde sur les dates.
+- Les snapshots créés avant l'introduction de la restauration ne sont pas restaurables.
+- HTML, CSS, SCSS et SQL sont inventoriés sans extraction sémantique.
+
+## Documentation complémentaire
+
+- [État du projet](STATUS.md)
+- [Architecture](docs/architecture.md)
+- [Workflow multi-agents](docs/multi-agents.md)
+- [Guide utilisateur](docs/user_guide.md)
+- [Installation](docs/installation.md) · [Développement](docs/development.md) · [Tests](docs/testing.md) · [Déploiement](docs/deployment.md)
