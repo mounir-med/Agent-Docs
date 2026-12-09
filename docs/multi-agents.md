@@ -9,7 +9,8 @@ Le workflow multi-agents **complète** le pipeline déterministe existant (`/gen
 | Orchestrateur | Coordonne, distribue les tâches, relance les échecs transitoires, isole les erreurs, trace les échanges | — | rapport d'exécution | — |
 | Analyste | Analyse le code source et son architecture (inventaire, symboles, imports, cycles) | dossier du projet | `snapshot` | oui |
 | API | Identifie les endpoints, leurs paramètres et les modules dont dépend le fichier qui les définit; valide l'OpenAPI | `snapshot` | `api_report` | non |
-| Documentaliste | Génère README, architecture, modules, API, OpenAPI et le document API/dépendances; enrichissement IA optionnel | `snapshot`, `api_report` (optionnel) | `documents` | oui |
+| Classificateur | Estime le type du projet et le rôle de chaque fichier; IA optionnelle | `snapshot` | `classification` | non |
+| Documentaliste | Génère README, architecture, modules, API, OpenAPI, classification et document API/dépendances; enrichissement IA optionnel | `snapshot`, `api_report`, `classification` (optionnels) | `documents` | oui |
 | Vérificateur | Contrôle la cohérence et la précision des documents face à l'analyse | `snapshot`, `documents` | `verification` | non |
 
 ## Interface commune et état partagé
@@ -35,7 +36,7 @@ Documents obligatoires présents, liens relatifs valides, chaque endpoint détec
 
 ## Enrichissement IA (optionnel)
 
-Avec `ADA_LLM_PROVIDER=ollama` ou `cloud`, le Documentaliste ajoute une explication par module (15 modules au maximum), marquée « générée par IA — à valider ». Toute indisponibilité ou réponse invalide du fournisseur produit un avertissement et conserve les documents déterministes. Ce chemin est testé avec un faux fournisseur; il n'a pas été exécuté contre un vrai service Ollama ou une vraie API.
+Avec `ADA_LLM_PROVIDER=ollama` ou `cloud`, le classificateur envoie au modèle les langages, frameworks, chemins et noms de symboles extraits (pas le contenu complet des fichiers). Il classe le projet et jusqu’à 30 fichiers, puis écrit `docs/classification.md` avec les indices, la confiance estimée et la source du classement. Les autres fichiers utilisent des règles statiques. Sans fournisseur, ou si la réponse IA est invalide, les règles statiques gardent le workflow utilisable. Le Documentaliste peut aussi ajouter une explication par module (15 modules au maximum), marquée « générée par IA — à valider ».
 
 ## Utilisation
 

@@ -35,6 +35,8 @@ const FACT_LABELS: Record<string, string> = {
   errors: "erreurs",
   warnings: "avertissements",
   ai_enriched_modules: "modules enrichis par IA",
+  classified_files: "fichiers classés",
+  ai_classified_files: "fichiers classés par IA",
 };
 
 function facts(summary: Record<string, unknown>) {
@@ -260,9 +262,9 @@ export default function AgentsPage() {
         <div>
           <h1>Workflow multi-agents</h1>
           <p>
-            Des agents spécialisés analysent le code, identifient l’API,
-            rédigent et vérifient la documentation. Le pipeline classique reste
-            disponible sur la page du projet.
+            Des agents spécialisés analysent le code, classent les fichiers,
+            identifient l’API, rédigent et vérifient la documentation. Le pipeline
+            classique reste disponible sur la page du projet.
           </p>
         </div>
         <button

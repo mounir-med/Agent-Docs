@@ -29,12 +29,13 @@ Le mode **déterministe** (par défaut) fonctionne sans aucun service externe. O
 - **Détection de routes** FastAPI, Flask, Django, Express et Laravel, avec génération d'une spécification **OpenAPI** validée.
 - **Graphe d'imports** internes, références non résolues et détection de **cycles**.
 - **Détection de frameworks** fondée sur les dépendances déclarées et les imports réels.
+- **Classification du projet et des fichiers** : type d’application et rôle de chaque fichier, avec indices et confiance; l’IA est facultative.
 - **Génération documentaire** : README, architecture (Mermaid), modules, API, dépendances, configuration, rapport d'analyse.
 - **Snapshots et restauration** de chaque génération.
 - **Comparaison de deux analyses** avec diagnostic des documents obsolètes et statuts de suivi des écarts.
 - **File d'analyses persistante** (SQLite) avec pool de workers et reprise après redémarrage.
 - **Analyse incrémentale** : les extractions des fichiers inchangés sont réutilisées.
-- **Workflow multi-agents** : orchestrateur + 4 agents spécialisés, avec traçage complet.
+- **Workflow multi-agents** : orchestrateur + 5 agents spécialisés, avec classification IA optionnelle et traçage complet.
 - **CLI `ada`** : `scan`, `generate`, `check`, `export`, `watch`, `agents`.
 - **Interface React** : tableau de bord, projets, import, suivi d'analyse, aperçu/restauration, page multi-agents, mode sombre.
 
@@ -158,7 +159,7 @@ Arrêt manuel : `Ctrl+C` dans chaque terminal.
 4. **Génération** : produisez puis consultez README, architecture Mermaid, modules, API et OpenAPI.
 5. **Comparaison** des deux analyses les plus récentes, avec suivi du statut de chaque écart (`nouveau`, `à examiner`, `accepté`, `corrigé`, `ignoré`, `résolu`).
 6. **Application / restauration / téléchargement** : appliquez des documents choisis aux fichiers gérés, restaurez une génération antérieure ou téléchargez l'archive documentaire.
-7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, trace et rapport de vérification.
+7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, classification du projet et des fichiers, trace et rapport de vérification.
 
 Pages : tableau de bord `/`, projets `/projects`, détail `/projects/:id`, import `/upload`, paramètres `/settings` (lecture seule : état du backend et fournisseur IA).
 
@@ -193,12 +194,13 @@ ada agents . --output .\ada-agents-docs
 
 ## Workflow multi-agents
 
-Un **orchestrateur** coordonne quatre agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
+Un **orchestrateur** coordonne cinq agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
 
 | Agent | Rôle | Bloquant |
 |---|---|---|
 | Analyste | Inventaire, symboles, imports, cycles | oui |
 | API | Endpoints, paramètres, OpenAPI | non |
+| Classificateur | Type du projet et rôle des fichiers | non |
 | Documentaliste | Génère les documents ; enrichissement IA optionnel | oui |
 | Vérificateur | Contrôle cohérence et exactitude des documents | non |
 
@@ -263,7 +265,7 @@ Par défaut `ADA_LLM_PROVIDER=none` : aucune dépendance externe.
 - **Ollama** : `ADA_LLM_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL`.
 - **API compatible OpenAI** : `ADA_LLM_PROVIDER=cloud`, `LLM_API_URL` (URL complète de l'endpoint chat), `LLM_API_KEY`, `LLM_MODEL`.
 
-Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles et signatures), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules.
+Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles, signatures, chemins et métadonnées), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules et classe jusqu’à 30 fichiers par IA; les autres fichiers gardent leur classification statique.
 
 ## Analyse et sécurité
 
@@ -340,12 +342,13 @@ Le mode **déterministe** (par défaut) fonctionne sans aucun service externe. O
 - **Détection de routes** FastAPI, Flask, Django, Express et Laravel, avec génération d'une spécification **OpenAPI** validée.
 - **Graphe d'imports** internes, références non résolues et détection de **cycles**.
 - **Détection de frameworks** fondée sur les dépendances déclarées et les imports réels.
+- **Classification du projet et des fichiers** : type d’application et rôle de chaque fichier, avec indices et confiance; l’IA est facultative.
 - **Génération documentaire** : README, architecture (Mermaid), modules, API, dépendances, configuration, rapport d'analyse.
 - **Snapshots et restauration** de chaque génération.
 - **Comparaison de deux analyses** avec diagnostic des documents obsolètes et statuts de suivi des écarts.
 - **File d'analyses persistante** (SQLite) avec pool de workers et reprise après redémarrage.
 - **Analyse incrémentale** : les extractions des fichiers inchangés sont réutilisées.
-- **Workflow multi-agents** : orchestrateur + 4 agents spécialisés, avec traçage complet.
+- **Workflow multi-agents** : orchestrateur + 5 agents spécialisés, avec classification IA optionnelle et traçage complet.
 - **CLI `ada`** : `scan`, `generate`, `check`, `export`, `watch`, `agents`.
 - **Interface React** : tableau de bord, projets, import, suivi d'analyse, aperçu/restauration, page multi-agents, mode sombre.
 
@@ -469,7 +472,7 @@ Arrêt manuel : `Ctrl+C` dans chaque terminal.
 4. **Génération** : produisez puis consultez README, architecture Mermaid, modules, API et OpenAPI.
 5. **Comparaison** des deux analyses les plus récentes, avec suivi du statut de chaque écart (`nouveau`, `à examiner`, `accepté`, `corrigé`, `ignoré`, `résolu`).
 6. **Application / restauration / téléchargement** : appliquez des documents choisis aux fichiers gérés, restaurez une génération antérieure ou téléchargez l'archive documentaire.
-7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, trace et rapport de vérification.
+7. **Workflow multi-agents** (`/projects/:id/agents`) : exécution, classification du projet et des fichiers, trace et rapport de vérification.
 
 Pages : tableau de bord `/`, projets `/projects`, détail `/projects/:id`, import `/upload`, paramètres `/settings` (lecture seule : état du backend et fournisseur IA).
 
@@ -504,12 +507,13 @@ ada agents . --output .\ada-agents-docs
 
 ## Workflow multi-agents
 
-Un **orchestrateur** coordonne quatre agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
+Un **orchestrateur** coordonne cinq agents avec état partagé, nouvelles tentatives, isolation des échecs et trace de chaque échange :
 
 | Agent | Rôle | Bloquant |
 |---|---|---|
 | Analyste | Inventaire, symboles, imports, cycles | oui |
 | API | Endpoints, paramètres, OpenAPI | non |
+| Classificateur | Type du projet et rôle des fichiers | non |
 | Documentaliste | Génère les documents ; enrichissement IA optionnel | oui |
 | Vérificateur | Contrôle cohérence et exactitude des documents | non |
 
@@ -574,7 +578,7 @@ Par défaut `ADA_LLM_PROVIDER=none` : aucune dépendance externe.
 - **Ollama** : `ADA_LLM_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL`.
 - **API compatible OpenAI** : `ADA_LLM_PROVIDER=cloud`, `LLM_API_URL` (URL complète de l'endpoint chat), `LLM_API_KEY`, `LLM_MODEL`.
 
-Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles et signatures), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules.
+Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LLM reçoit uniquement des faits extraits (symboles, signatures, chemins et métadonnées), traités comme données non fiables, et répond en JSON. Une réponse mal formée ou un fournisseur indisponible déclenche le repli déterministe et un avertissement. Le workflow multi-agents enrichit au plus 15 modules et classe jusqu’à 30 fichiers par IA; les autres fichiers gardent leur classification statique.
 
 ## Analyse et sécurité
 

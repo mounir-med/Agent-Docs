@@ -17,6 +17,7 @@ class SharedState:
     # Fields below are produced by agents; ``None`` means "not produced yet".
     snapshot: dict | None = None
     api_report: dict | None = None
+    classification: dict | None = None
     documents: dict[str, str] | None = None
     verification: dict | None = None
 

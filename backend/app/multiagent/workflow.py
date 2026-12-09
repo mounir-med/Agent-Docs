@@ -6,14 +6,26 @@ import time
 from pathlib import Path
 
 from ..config import AGENT_BACKOFF_SECONDS, AGENT_MAX_RETRIES
-from .agents import AnalystAgent, ApiAgent, DocumentalistAgent, VerifierAgent
+from .agents import (
+    AnalystAgent,
+    ApiAgent,
+    ClassificationAgent,
+    DocumentalistAgent,
+    VerifierAgent,
+)
 from .base import Agent
 from .orchestrator import ORCHESTRATOR, Orchestrator, RunReport
 from .state import SharedState
 
 
 def build_agents() -> list[Agent]:
-    return [AnalystAgent(), ApiAgent(), DocumentalistAgent(), VerifierAgent()]
+    return [
+        AnalystAgent(),
+        ApiAgent(),
+        ClassificationAgent(),
+        DocumentalistAgent(),
+        VerifierAgent(),
+    ]
 
 
 def describe_pipeline() -> dict:
