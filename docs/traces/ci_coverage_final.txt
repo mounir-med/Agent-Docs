@@ -1,0 +1,39 @@
+C:\Users\PC\AppData\Roaming\Python\Python311\site-packages\pytest_asyncio\plugin.py:247: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 47%]
+........................................................................ [ 95%]
+s......                                                                  [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.5-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+backend\app\__init__.py                      0      0      0      0   100%
+backend\app\agents\__init__.py               0      0      0      0   100%
+backend\app\agents\cloud_provider.py        18      0      4      0   100%
+backend\app\agents\llm_client.py             2      0      0      0   100%
+backend\app\agents\ollama_provider.py       14      1      4      1    89%   20
+backend\app\agents\orchestrator.py          14      0      6      0   100%
+backend\app\agents\prompts.py                3      0      0      0   100%
+backend\app\agents\transport.py             18      0      6      0   100%
+backend\app\cli.py                         228     17     90     14    90%   142->147, 145-146, 167-168, 176, 212->215, 215->209, 236, 279, 285-287, 316, 322, 330, 333, 340, 344, 348
+backend\app\config.py                       45      1      6      1    96%   39
+backend\app\database.py                     19      0      2      1    95%   13->22
+backend\app\main.py                        666     25    250     25    95%   91, 105-106, 121, 162, 204, 216-222, 241, 293, 381->383, 384->386, 428, 503-505, 587, 1061, 1092, 1094->1087, 1102->1108, 1108->1116, 1144, 1163->1157, 1168, 1177, 1236, 1336, 1358, 1374, 1375->1371, 1380, 1546->1555, 1558->1538
+backend\app\models.py                      108      0      0      0   100%
+backend\app\multiagent\__init__.py           6      0      0      0   100%
+backend\app\multiagent\agents.py           321      5    114      8    97%   283->279, 376->372, 462->471, 513, 518, 520, 600, 744
+backend\app\multiagent\api.py               52      2     10      2    94%   102, 104
+backend\app\multiagent\base.py              35      0      0      0   100%
+backend\app\multiagent\orchestrator.py     147      5     40      1    96%   105-111
+backend\app\multiagent\state.py             21      0      0      0   100%
+backend\app\multiagent\trace.py             10      0      0      0   100%
+backend\app\multiagent\workflow.py          16      0      0      0   100%
+backend\app\scanner.py                     459     18    250     20    95%   105-108, 110->115, 134, 140, 159-160, 234-239, 310->312, 417->402, 431, 520->522, 605->591, 632->631, 642->641, 734, 812, 831->775, 854->856, 880-882, 978, 1033->1050, 1052-1053
+backend\app\schemas.py                      72      0      0      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                     2274     74    782     73    95%
+Required test coverage of 95% reached. Total coverage: 95.06%
+150 passed, 1 skipped in 26.21s

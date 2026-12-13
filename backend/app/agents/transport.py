@@ -22,4 +22,4 @@ def post_with_retries(url: str, **kwargs) -> httpx.Response:
             if attempt >= LLM_MAX_RETRIES:
                 raise
         time.sleep(min(0.25 * (2**attempt), 2.0))
-    raise RuntimeError("Nombre maximal de tentatives LLM atteint")
+    raise RuntimeError("Nombre maximal de tentatives LLM atteint")  # pragma: no cover - le nombre de tentatives est borné à 0..3 et chaque tour retourne ou lève

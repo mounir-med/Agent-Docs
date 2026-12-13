@@ -20,7 +20,16 @@ from app.multiagent import (
     run_workflow,
 )
 from app.multiagent import agents as agents_module
-from app.multiagent.agents import ApiAgent, VerifierAgent
+from app.multiagent.agents import (
+    ApiAgent,
+    ClassificationAgent,
+    DocumentalistAgent,
+    VerifierAgent,
+    _static_file_role,
+    _static_project_type,
+    enrich_with_llm,
+    render_api_dependencies,
+)
 from app.multiagent.api import get_run, list_runs, run_agents
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
@@ -51,6 +60,154 @@ def no_sleep(_):
 
 def events(report, kind):
     return [e for e in report.trace if e["event"] == kind]
+
+
+@pytest.mark.parametrize(
+    "item,endpoints,imports,expected",
+    [
+        ({"path": "src/test/test_api.py"}, set(), set(), "tests"),
+        ({"path": "docs/guide.md"}, set(), set(), "documentation"),
+        ({"path": "Dockerfile"}, set(), set(), "infrastructure"),
+        ({"path": "package.json"}, set(), set(), "configuration"),
+        ({"path": "src/routes.py"}, {"src/routes.py"}, set(), "api"),
+        ({"path": "src/service.py"}, set(), {"sqlalchemy.orm"}, "database"),
+        ({"path": "src/page.tsx", "language": "TypeScript"}, set(), set(), "frontend"),
+        ({"path": "src/scripts/run.sh"}, set(), set(), "script"),
+        ({"path": "src/controllers/item.py"}, set(), set(), "backend"),
+        ({"path": "shared/helpers.py"}, set(), {"shared"}, "utility"),
+        ({"path": "mystery.bin"}, set(), set(), "unknown"),
+    ],
+)
+def test_static_file_roles_cover_repository_conventions(item, endpoints, imports, expected):
+    assert _static_file_role(item, endpoints, imports)["role"] == expected
+
+
+@pytest.mark.parametrize(
+    "snapshot,expected",
+    [
+        ({"frameworks": ["Flutter"]}, "mobile_app"),
+        ({"frameworks": ["React"]}, "web_application"),
+        ({"endpoints": [{}]}, "api_service"),
+        ({"files": [{"path": "src/cli.py"}]}, "cli_tool"),
+        ({"frameworks": ["pandas"]}, "data_science"),
+        ({"files": [{"path": "lib/core.py"}]}, "library"),
+        ({"languages": {"Python": 1, "TypeScript": 1}}, "mixed"),
+        ({}, "unknown"),
+    ],
+)
+def test_static_project_type_uses_supported_evidence(snapshot, expected):
+    assert _static_project_type(snapshot)["type"] == expected
+
+
+def test_multiagent_llm_enrichment_caps_modules_and_keeps_bad_replies(monkeypatch):
+    class Provider:
+        def complete(self, prompt):
+            if "module_0.py" in prompt:
+                return json.dumps({"description": "Grounded explanation", "facts": ["Fact"]})
+            return json.dumps({"description": "string"})
+
+    monkeypatch.setattr(agents_module, "get_provider", Provider)
+    symbols = [
+        {"source": {"file": f"module_{index}.py"}, "name": "run"}
+        for index in range(17)
+    ]
+    documents = {f"modules/module_{index}.py.md": "# Module\n" for index in range(17)}
+    count, warnings = enrich_with_llm(documents, {"symbols": symbols})
+    assert count == 1
+    assert "Grounded explanation" in documents["modules/module_0.py.md"]
+    assert any("ValueError" in warning for warning in warnings)
+    assert any("limite de 15" in warning for warning in warnings)
+
+
+def test_classifier_uses_static_results_when_provider_setup_fails(monkeypatch):
+    from app.multiagent import SharedState
+
+    monkeypatch.setattr(
+        agents_module, "get_provider", lambda: (_ for _ in ()).throw(RuntimeError("offline"))
+    )
+    state = SharedState("demo")
+    state.snapshot = {"files": [{"path": "main.py"}], "frameworks": [], "languages": {}}
+    outcome = ClassificationAgent().run(state)
+    assert state.classification["provider"] == "deterministic"
+    assert outcome.warnings and "RuntimeError" in outcome.warnings[0]
+
+
+def test_api_agent_reports_duplicate_and_unknown_methods_and_invalid_openapi(monkeypatch):
+    from app.multiagent import SharedState
+
+    monkeypatch.setattr(
+        "app.main._validate_openapi", lambda _: (_ for _ in ()).throw(ValueError("bad spec"))
+    )
+    state = SharedState("demo")
+    state.snapshot = {
+        "frameworks": ["FastAPI"],
+        "dependency_graph": {"edges": [
+            {"source": "api.py", "resolved": "service.py"},
+            {"source": "api.py", "resolution": "external", "target": "vendor"},
+        ]},
+        "endpoints": [
+            {"method": "CUSTOM", "path": "/x", "handler": "one", "source": {"file": "api.py", "line": 1}},
+            {"method": "CUSTOM", "path": "/x", "handler": "two", "source": {"file": "api.py", "line": 2}},
+        ],
+    }
+    outcome = ApiAgent().run(state)
+    assert state.api_report["openapi"]["valid"] is False
+    assert state.api_report["endpoints"][0]["depends_on"] == ["service.py"]
+    assert state.api_report["endpoints"][0]["external_dependencies"] == ["vendor"]
+    assert any("Conflit" in warning for warning in outcome.warnings)
+    assert "Méthode HTTP non déductible" in " ".join(outcome.warnings)
+    rendered = render_api_dependencies(state.api_report)
+    assert "## Conflits détectés" in rendered
+    assert "Spécification OpenAPI" in rendered
+
+
+def test_classifier_applies_only_valid_confident_ai_overrides(monkeypatch):
+    from app.multiagent import SharedState
+
+    class Provider:
+        def complete(self, prompt):
+            return json.dumps({
+                "project": {"type": "web_application", "confidence": 0.9, "evidence": ["React"]},
+                "files": [
+                    {"path": "main.py", "role": "backend", "confidence": 0.9, "evidence": ["server"]},
+                    {"path": "README.md", "role": "fake-role", "confidence": 1.0},
+                    {"path": "other.py", "role": "frontend", "confidence": 0.2},
+                ],
+            })
+
+    monkeypatch.setattr(agents_module, "get_provider", Provider)
+    state = SharedState("demo")
+    state.snapshot = {
+        "files": [{"path": "main.py"}, {"path": "README.md"}],
+        "symbols": [], "frameworks": [], "languages": {},
+    }
+    outcome = ClassificationAgent().run(state)
+    assert state.classification["files"][0]["role"] == "backend"
+    assert state.classification["files"][0]["source"] == "ai"
+    assert state.classification["files"][1]["source"] == "static"
+    assert outcome.summary["ai_classified_files"] == 1
+
+
+def test_documentalist_and_verifier_report_missing_or_invalid_artifacts(project, monkeypatch):
+    from app.multiagent import SharedState
+
+    state = SharedState("demo", root=project)
+    state.snapshot = {
+        "files": [{"path": "main.py", "language": "Python", "size": 10, "sha256": "hash", "readable": True}], "symbols": [{"name": "ping", "kind": "function", "signature": "ping()", "docstring": "", "source": {"file": "main.py", "line": 1}}],
+        "endpoints": [], "languages": {}, "frameworks": [], "dependency_graph": {"edges": [], "cycles": []},
+    }
+    state.classification = {"project": {"type": "custom", "confidence": 0.5, "evidence": []}, "files": [], "provider": "static"}
+    state.api_report = None
+    DocumentalistAgent().run(state)
+    assert "docs/classification.md" in state.documents
+    assert any("Agent API indisponible" in warning for warning in DocumentalistAgent().run(state).warnings)
+
+    state.documents["openapi.yaml"] = "not: valid"
+    VerifierAgent().run(state)
+    assert any(
+        check["id"] == "openapi" and check["details"]
+        for check in state.verification["checks"]
+    )
 
 
 # -- contract ---------------------------------------------------------------
@@ -416,6 +573,28 @@ def test_cli_agents_fails_with_exit_code_one_on_critical_failure(tmp_path):
     empty = tmp_path / "empty"
     empty.mkdir()
     assert cli_run(["agents", str(empty)]) == 1
+
+
+def test_cli_agents_reports_verification_failure_and_writes_warning(tmp_path, monkeypatch, capsys):
+    from types import SimpleNamespace
+
+
+    report = SimpleNamespace(
+        status="completed", duration_ms=3, agents=[SimpleNamespace(
+            status="failed", title="Agent test", attempts=1, error="fake", summary={}
+        )],
+        verification={"passed": False, "score": 50, "error_count": 1, "warning_count": 0},
+        warnings=["warning fixture"],
+    )
+    state = SimpleNamespace(documents={"README.md": "# generated\n"})
+    monkeypatch.setattr("app.multiagent.run_workflow", lambda *args, **kwargs: (report, state))
+    root = tmp_path / "project"
+    root.mkdir()
+    output = tmp_path / "docs"
+    assert cli_run(["agents", str(root), "--output", str(output)]) == 1
+    captured = capsys.readouterr()
+    assert "warning fixture" in captured.err
+    assert (output / "README.md").read_text(encoding="utf-8") == "# generated\n"
 
 
 def test_trace_details_are_human_readable(project):

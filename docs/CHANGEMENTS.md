@@ -9,3 +9,5 @@
 - Le README contenait deux copies complètes du même document. La seconde copie redondante a été retirée; le tableau T1–T15 a été conservé à la fin de l'unique README.
 
 Les blocs G à J n'ont supprimé aucun fichier du dépôt.
+
+- La correction des checks backend ajoute des tests ciblés sur les erreurs API, la restauration documentaire, les fournisseurs LLM, le scanner et les agents multi-agents. Les résultats finaux sont conservés dans `docs/traces/ci_coverage_final.txt`, `docs/traces/ci_fix_ruff.txt` et `docs/traces/ci_fix_mypy.txt`.
