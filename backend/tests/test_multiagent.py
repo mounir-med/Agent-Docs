@@ -56,7 +56,13 @@ def events(report, kind):
 # -- contract ---------------------------------------------------------------
 def test_agents_share_one_interface_and_have_distinct_responsibilities():
     agents = build_agents()
-    assert [a.name for a in agents] == ["analyst", "api", "classifier", "documentalist", "verifier"]
+    assert [a.name for a in agents] == [
+        "analyst",
+        "api",
+        "classifier",
+        "documentalist",
+        "verifier",
+    ]
     assert all(isinstance(a, Agent) for a in agents)
     assert len({a.responsibility for a in agents}) == len(agents)
     assert all(a.produces for a in agents)
@@ -145,6 +151,29 @@ def test_non_retryable_errors_fail_immediately():
         SharedState(project_name="x")
     )
     assert flaky.calls == 1 and report.agents[0].attempts == 1
+
+
+@pytest.mark.parametrize("critical,expected", [(True, "failed"), (False, "degraded")])
+def test_slow_agent_times_out_and_marks_workflow(critical, expected):
+    import time
+
+    class Slow(Agent):
+        name, title, responsibility = "slow", "Slow", "Sleeps past deadline"
+        produces = ("api_report",)
+
+        def run(self, state):
+            time.sleep(0.5)
+            state.api_report = {"endpoint_count": 0}
+            return Outcome()
+
+    agent = Slow()
+    agent.critical = critical
+    report = Orchestrator([agent], max_retries=0, timeout_seconds=0.01).run(
+        SharedState(project_name="slow")
+    )
+    assert report.status == expected
+    assert report.agents[0].status == "failed"
+    assert any(event["event"] == "agent_timed_out" for event in report.trace)
 
 
 # -- failure isolation ------------------------------------------------------
@@ -269,7 +298,12 @@ def test_llm_enrichment_is_added_and_marked_for_review(project, monkeypatch):
     report, state = run_workflow(project, "demo", sleep=no_sleep)
 
     assert "Point d'entrée de l'API." in state.documents["modules/main.py.md"]
-    assert next(a for a in report.agents if a.agent == "documentalist").summary["ai_enriched_modules"] >= 1
+    assert (
+        next(a for a in report.agents if a.agent == "documentalist").summary[
+            "ai_enriched_modules"
+        ]
+        >= 1
+    )
     check = next(
         c for c in report.verification["checks"] if c["id"] == "ai_content_review"
     )
@@ -282,7 +316,12 @@ def test_llm_failure_keeps_the_deterministic_documents(project, monkeypatch, rep
     report, state = run_workflow(project, "demo", sleep=no_sleep)
 
     assert report.status == "completed"
-    assert next(a for a in report.agents if a.agent == "documentalist").summary["ai_enriched_modules"] == 0
+    assert (
+        next(a for a in report.agents if a.agent == "documentalist").summary[
+            "ai_enriched_modules"
+        ]
+        == 0
+    )
     assert any("Explication IA indisponible" in w for w in report.warnings)
     assert "générée par IA" not in state.documents["modules/main.py.md"]
 
@@ -385,3 +424,19 @@ def test_trace_details_are_human_readable(project):
     assert "{" not in details and "True" not in details
     assert "Statut : terminé" in details
     assert "passed=oui" in details
+
+
+def test_workflow_http_error_hides_internal_exception(monkeypatch):
+    from app.multiagent import api as api_module
+
+    def crash(*args, **kwargs):
+        raise RuntimeError("secret internal detail")
+
+    monkeypatch.setattr(api_module, "run_workflow", crash)
+    with SessionLocal() as db:
+        project_id = make_project(db)
+        with pytest.raises(HTTPException) as error:
+            run_agents(project_id, db)
+    assert error.value.status_code == 500
+    assert "secret internal detail" not in str(error.value.detail)
+    assert "RuntimeError" not in str(error.value.detail)

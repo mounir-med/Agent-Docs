@@ -7,12 +7,15 @@ the application down.
 
 from __future__ import annotations
 
+import copy
+import threading
 import time
 from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from ..config import AGENT_TIMEOUT_SECONDS
 from .base import Agent, AgentError, AgentResult, Outcome
 from .state import SharedState
 from .trace import Tracer
@@ -63,6 +66,7 @@ class Orchestrator:
         backoff_seconds: float = 0.25,
         sleep=time.sleep,
         tracer: Tracer | None = None,
+        timeout_seconds: float = AGENT_TIMEOUT_SECONDS,
     ) -> None:
         names = [agent.name for agent in agents]
         if len(set(names)) != len(names):
@@ -71,6 +75,7 @@ class Orchestrator:
         self.max_retries = max(0, max_retries)
         self.backoff_seconds = max(0.0, backoff_seconds)
         self.sleep = sleep
+        self.timeout_seconds = max(0.1, timeout_seconds)
         self.tracer = tracer or Tracer()
 
     # -- public ---------------------------------------------------------
@@ -187,7 +192,49 @@ class Orchestrator:
             clock = time.perf_counter()
             self.tracer.record(agent.name, "agent_started", attempt=attempt)
             try:
-                outcome = agent.run(state)
+                isolated_state = copy.deepcopy(state)
+                completed = threading.Event()
+                result_box: list[tuple[bool, Outcome | Exception]] = []
+
+                def invoke(
+                    run_agent=agent,
+                    worker_state=isolated_state,
+                    box=result_box,
+                    done=completed,
+                ) -> None:
+                    try:
+                        box.append((True, run_agent.run(worker_state)))
+                    except Exception as error:  # noqa: BLE001 - relay worker errors to orchestrator
+                        box.append((False, error))
+                    finally:
+                        done.set()
+
+                worker = threading.Thread(target=invoke, daemon=True)
+                worker.start()
+                if not completed.wait(self.timeout_seconds):
+                    duration_ms = int((time.perf_counter() - clock) * 1000)
+                    message = f"Délai maximal de {self.timeout_seconds:g}s dépassé"
+                    self.tracer.record(
+                        agent.name,
+                        "agent_timed_out",
+                        attempt=attempt,
+                        duration_ms=duration_ms,
+                        detail=message,
+                    )
+                    return self._fail(
+                        agent,
+                        state,
+                        TimeoutError(message),
+                        attempt,
+                        duration_ms,
+                        record_event=False,
+                    )
+                ok, outcome = result_box[0]
+                if not ok:
+                    assert isinstance(outcome, Exception)
+                    raise outcome
+                for key in agent.produces:
+                    setattr(state, key, getattr(isolated_state, key))
                 self._check_outcome(agent, state, outcome)
             except agent.retry_on as exc:
                 duration_ms = int((time.perf_counter() - clock) * 1000)
@@ -208,6 +255,7 @@ class Orchestrator:
             except Exception as exc:  # noqa: BLE001 - isolation: no agent may crash the app
                 duration_ms = int((time.perf_counter() - clock) * 1000)
                 return self._fail(agent, state, exc, attempt, duration_ms)
+            assert isinstance(outcome, Outcome)
             duration_ms = int((time.perf_counter() - clock) * 1000)
             self.tracer.record(
                 agent.name,
@@ -234,17 +282,20 @@ class Orchestrator:
         exc: BaseException,
         attempt: int,
         ms: int,
+        *,
+        record_event: bool = True,
     ) -> AgentResult:
         for key in agent.produces:  # never leave partial output behind
             state.clear(key)
         message = _short_error(exc)
-        self.tracer.record(
-            agent.name,
-            "agent_failed",
-            attempt=attempt,
-            duration_ms=ms,
-            detail=message,
-        )
+        if record_event:
+            self.tracer.record(
+                agent.name,
+                "agent_failed",
+                attempt=attempt,
+                duration_ms=ms,
+                detail=message,
+            )
         return AgentResult(
             agent=agent.name,
             title=agent.title,

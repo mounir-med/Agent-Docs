@@ -1,0 +1,92 @@
+Collecting hypothesis
+  Obtaining dependency information for hypothesis from https://files.pythonhosted.org/packages/bb/8e/9e6f6ac9a0a048ce3ba203295fa76c2eeca193edad2cd4121210b5c96f54/hypothesis-6.173.2-cp311-cp311-win_amd64.whl.metadata
+  Downloading hypothesis-6.173.2-cp311-cp311-win_amd64.whl.metadata (5.4 kB)
+Collecting pytest-cov
+  Obtaining dependency information for pytest-cov from https://files.pythonhosted.org/packages/9d/7a/d968e294073affff457b041c2be9868a40c1c71f4a35fcc1e45e5493067b/pytest_cov-7.1.0-py3-none-any.whl.metadata
+  Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+Collecting mypy
+  Obtaining dependency information for mypy from https://files.pythonhosted.org/packages/6a/36/8b722b88c325d317354de7d10d8fb9d4dc0f958433e873a91fc4ed21a06e/mypy-2.4.1-cp311-cp311-win_amd64.whl.metadata
+  Using cached mypy-2.4.1-cp311-cp311-win_amd64.whl.metadata (2.4 kB)
+Collecting pre-commit
+  Obtaining dependency information for pre-commit from https://files.pythonhosted.org/packages/eb/83/ce0a196e4f7b20b11ce3aa1fc72fb973f64b7628d51c1b8aebad37fb7f81/pre_commit-4.7.0-py2.py3-none-any.whl.metadata
+  Downloading pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis)
+  Obtaining dependency information for sortedcontainers<3.0.0,>=2.1.0 from https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata
+  Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting coverage[toml]>=7.10.6 (from pytest-cov)
+  Obtaining dependency information for coverage[toml]>=7.10.6 from https://files.pythonhosted.org/packages/53/55/89fe24139520d7690ee5f6248f168ab4dadd5f2aa72e5661f0210b9b6cee/coverage-7.18.0-cp311-cp311-win_amd64.whl.metadata
+  Using cached coverage-7.18.0-cp311-cp311-win_amd64.whl.metadata (8.5 kB)
+Requirement already satisfied: pluggy>=1.2 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest-cov) (1.7.0)
+Requirement already satisfied: pytest>=7 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest-cov) (8.4.2)
+Requirement already satisfied: typing_extensions>=4.6.0 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from mypy) (4.16.0)
+Collecting mypy_extensions>=1.0.0 (from mypy)
+  Obtaining dependency information for mypy_extensions>=1.0.0 from https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl.metadata
+  Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting pathspec>=1.0.0 (from mypy)
+  Obtaining dependency information for pathspec>=1.0.0 from https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl.metadata
+  Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting librt>=0.16.0 (from mypy)
+  Obtaining dependency information for librt>=0.16.0 from https://files.pythonhosted.org/packages/b3/12/a8959268269a7dae0a9effe9760fdc03ebfd50780faf77a708aaf48c1d67/librt-0.17.0-cp311-cp311-win_amd64.whl.metadata
+  Using cached librt-0.17.0-cp311-cp311-win_amd64.whl.metadata (1.4 kB)
+Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy)
+  Obtaining dependency information for ast-serialize<1.0.0,>=0.12.1 from https://files.pythonhosted.org/packages/9f/6f/bafd6490fe7b355627fabe95f4417e3d02da93102c8552550eb9a0774e1e/ast_serialize-0.13.1-cp39-abi3-win_amd64.whl.metadata
+  Using cached ast_serialize-0.13.1-cp39-abi3-win_amd64.whl.metadata (1.4 kB)
+Collecting cfgv>=2.0.0 (from pre-commit)
+  Obtaining dependency information for cfgv>=2.0.0 from https://files.pythonhosted.org/packages/db/3c/33bac158f8ab7f89b2e59426d5fe2e4f63f7ed25df84c036890172b412b5/cfgv-3.5.0-py2.py3-none-any.whl.metadata
+  Using cached cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+Collecting identify>=1.0.0 (from pre-commit)
+  Obtaining dependency information for identify>=1.0.0 from https://files.pythonhosted.org/packages/fa/70/fffc9613501877c0a10a1ef73a165e6ded3e53f6e7502227fef56d973933/identify-2.6.20-py2.py3-none-any.whl.metadata
+  Using cached identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting nodeenv>=0.11.1 (from pre-commit)
+  Obtaining dependency information for nodeenv>=0.11.1 from https://files.pythonhosted.org/packages/2d/6a/8a9ac7d5e2f7cf53c459bfef90ebc17a2f8cd54b665af96799d4c534840e/nodeenv-1.12.0-py3-none-any.whl.metadata
+  Using cached nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+Requirement already satisfied: pyyaml>=5.1 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pre-commit) (6.0.3)
+Collecting virtualenv>=20.10.0 (from pre-commit)
+  Obtaining dependency information for virtualenv>=20.10.0 from https://files.pythonhosted.org/packages/ac/93/8543497e133b6d9494412b2c5fae4e79bd5dbe73b29ff09b5c57ff855947/virtualenv-21.17.5-py3-none-any.whl.metadata
+  Downloading virtualenv-21.17.5-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: colorama>=0.4 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest>=7->pytest-cov) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest>=7->pytest-cov) (2.3.1)
+Requirement already satisfied: packaging>=20 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest>=7->pytest-cov) (26.3)
+Requirement already satisfied: pygments>=2.7.2 in c:\users\pc\desktop\agent-de-documentation-automatique\.venv\lib\site-packages (from pytest>=7->pytest-cov) (2.21.0)
+Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit)
+  Obtaining dependency information for distlib<1,>=0.4.3 from https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl.metadata
+  Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting filelock<5,>=3.24.2 (from virtualenv>=20.10.0->pre-commit)
+  Obtaining dependency information for filelock<5,>=3.24.2 from https://files.pythonhosted.org/packages/f5/f4/a6fdaf33401c9dd6de542823fa4855d0d8ec4379c4da841974cbe5264061/filelock-4.5.3-py3-none-any.whl.metadata
+  Downloading filelock-4.5.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit)
+  Obtaining dependency information for platformdirs<5,>=4.4 from https://files.pythonhosted.org/packages/30/d1/e53f93d1c9aa896c5ac3519fe96f159a04b7f2c141ffe44c5791014ea0ac/platformdirs-4.14.10-py3-none-any.whl.metadata
+  Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit)
+  Obtaining dependency information for python-discovery>=1.6.1 from https://files.pythonhosted.org/packages/a8/8e/92151d39ce927d3c568748eca74c06b20ead0ff64d96f33f800cc0d69c96/python_discovery-1.9.12-py3-none-any.whl.metadata
+  Downloading python_discovery-1.9.12-py3-none-any.whl.metadata (4.2 kB)
+Downloading hypothesis-6.173.2-cp311-cp311-win_amd64.whl (1.0 MB)
+   ---------------------------------------- 1.0/1.0 MB 32.7 MB/s eta 0:00:00
+Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+Using cached mypy-2.4.1-cp311-cp311-win_amd64.whl (11.3 MB)
+Downloading pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+   --------------------------------------- 226.3/226.3 kB 13.5 MB/s eta 0:00:00
+Using cached ast_serialize-0.13.1-cp39-abi3-win_amd64.whl (1.2 MB)
+Using cached cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+Using cached identify-2.6.20-py2.py3-none-any.whl (99 kB)
+Using cached librt-0.17.0-cp311-cp311-win_amd64.whl (129 kB)
+Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Using cached nodeenv-1.12.0-py3-none-any.whl (39 kB)
+Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading virtualenv-21.17.5-py3-none-any.whl (3.0 MB)
+   ---------------------------------------- 3.0/3.0 MB 63.9 MB/s eta 0:00:00
+Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+   --------------------------------------- 474.1/474.1 kB 30.9 MB/s eta 0:00:00
+Downloading filelock-4.5.3-py3-none-any.whl (249 kB)
+   ---------------------------------------- 249.7/249.7 kB ? eta 0:00:00
+Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+   ---------------------------------------- 94.5/94.5 kB ? eta 0:00:00
+Downloading python_discovery-1.9.12-py3-none-any.whl (100 kB)
+   ---------------------------------------- 101.0/101.0 kB ? eta 0:00:00
+Using cached coverage-7.18.0-cp311-cp311-win_amd64.whl (233 kB)
+Installing collected packages: sortedcontainers, distlib, platformdirs, pathspec, nodeenv, mypy_extensions, identify, hypothesis, filelock, coverage, cfgv, ast-serialize, python-discovery, librt, virtualenv, pytest-cov, mypy, pre-commit
+Successfully installed ast-serialize-0.13.1 cfgv-3.5.0 coverage-7.18.0 distlib-0.4.5 filelock-4.5.3 hypothesis-6.173.2 identify-2.6.20 librt-0.17.0 mypy-2.4.1 mypy_extensions-1.2.0 nodeenv-1.12.0 pathspec-1.1.1 platformdirs-4.14.10 pre-commit-4.7.0 pytest-cov-7.1.0 python-discovery-1.9.12 sortedcontainers-2.4.0 virtualenv-21.17.5
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: C:\Users\PC\Desktop\Agent-de-documentation-automatique\.venv\Scripts\python.exe -m pip install --upgrade pip
