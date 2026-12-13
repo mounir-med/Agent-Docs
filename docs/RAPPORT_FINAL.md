@@ -11,7 +11,8 @@
 | Couverture initiale/finale | 80,37 % | `traces/final_pytest_cov.txt` |
 | Tests Vitest | 15 réussis | `traces/etape0_npm_test.txt` |
 | Build frontend | réussi | `traces/etape0_build.txt` |
-| Évaluation routes | précision 0,714; rappel 1,0 | `traces/etape2_eval.txt` |
+| Évaluation de départ | précision 0,714; rappel 1,0, attentes or initiales | `traces/etape2_eval.txt` |
+| Évaluation avec jeu d’or annoté | précision/rappel 1,0; symboles retrouvés 1,0; documents requis 1,0 | `traces/etape8_eval_enriched.txt`, `metrics.json` |
 | Vérificateur | score moyen 100/100 | `traces/etape2_eval.txt` |
 | Durée scan | étape 2 : 4,465 ms; clone final : 4,680 ms | `traces/etape2_eval.txt`, `traces/final_eval.txt` |
 | Workflows évalués | succès 1,0; 15 cas exécutés sur 24 cas déclarés, dont l’échec contrôlé du dépôt vide | `traces/etape2_eval.txt` |
@@ -19,7 +20,7 @@
 | Repli Ollama | completed, 11 documents déterministes, avertissements ConnectError | `traces/llm_fallback.json` |
 | Docker Compose | configuration valide; conteneurs NON EXÉCUTÉS, démon absent | `traces/docker_config.txt`, `docker_up.txt` |
 
-Le corpus synthétique `data/sample/` représente 704 octets selon `traces/data_sample_size.txt`. La précision des routes reste limitée par des attentes trop minimales. La fraction de symboles est NON MESURÉE, car aucun symbole attendu n’est renseigné. Les cas d’archives traversantes, chiffrées et invalides sont des contrats documentés, pas des observations de l’évaluation globale.
+Le corpus synthétique `data/sample/` représente 704 octets selon `traces/data_sample_size.txt`. La première mesure de précision était limitée par des attentes trop minimales. Après annotation, la fraction de symboles attendus retrouvés vaut 1,0. Les 4 cas de régression déclarés ne sont pas des mutations avant/après. Les cas d’archives traversantes, chiffrées et invalides sont des contrats documentés, pas des observations de l’évaluation globale.
 
 ## Écarts, difficultés et corrections
 

@@ -14,6 +14,7 @@ def evaluate(output_path: Path | None = None) -> dict:
     expected_routes: set[tuple[str, str]] = set()
     found_routes: set[tuple[str, str]] = set()
     symbol_expected = symbol_found = 0
+    documents_expected = documents_present = 0
     verifier_scores: list[float] = []
     durations: list[float] = []
     workflows = successes = 0
@@ -39,9 +40,13 @@ def evaluate(output_path: Path | None = None) -> dict:
         if case.get("workflow_expected") in {"completed", "degraded", "failed"}:
             workflows += 1
             try:
-                report, _ = run_workflow(path, path.name)
+                report, state = run_workflow(path, path.name)
                 workflow_status = report.status
                 score = (report.verification or {}).get("score")
+                expected_docs = set(case.get("expected_documents", []))
+                present_docs = expected_docs & set(state.documents or {})
+                documents_expected += len(expected_docs)
+                documents_present += len(present_docs)
                 if report.status == case["workflow_expected"]:
                     successes += 1
             except Exception as exc:  # evaluator reports a row instead of hiding failures
@@ -52,10 +57,10 @@ def evaluate(output_path: Path | None = None) -> dict:
     tp = len(expected_routes & found_routes)
     precision = tp / len(found_routes) if found_routes else (1.0 if not expected_routes else 0.0)
     recall = tp / len(expected_routes) if expected_routes else 1.0
-    metrics = {"cases_total": len(cases), "cases_measured": len(measured), "routes_precision": precision, "routes_recall": recall, "symbols_fraction": symbol_found / symbol_expected if symbol_expected else None, "verifier_score_mean": sum(verifier_scores) / len(verifier_scores) if verifier_scores else None, "analysis_ms_mean": sum(durations) / len(durations) if durations else None, "workflow_success_rate": successes / workflows if workflows else None, "workflow_cases": workflows, "details": measured}
+    metrics = {"cases_total": len(cases), "cases_measured": len(measured), "routes_precision": precision, "routes_recall": recall, "symbols_fraction": symbol_found / symbol_expected if symbol_expected else None, "verifier_score_mean": sum(verifier_scores) / len(verifier_scores) if verifier_scores else None, "analysis_ms_mean": sum(durations) / len(durations) if durations else None, "required_documents_fraction": documents_present / documents_expected if documents_expected else None, "workflow_success_rate": successes / workflows if workflows else None, "workflow_cases": workflows, "details": measured}
     (output_path or ROOT / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Indicateur | Valeur")
-    for key in ("cases_total", "cases_measured", "routes_precision", "routes_recall", "symbols_fraction", "verifier_score_mean", "analysis_ms_mean", "workflow_success_rate"):
+    for key in ("cases_total", "cases_measured", "routes_precision", "routes_recall", "symbols_fraction", "required_documents_fraction", "verifier_score_mean", "analysis_ms_mean", "workflow_success_rate"):
         print(f"{key} | {metrics[key]}")
     return metrics
 

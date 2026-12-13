@@ -2,10 +2,26 @@
   {
     "id": "fixture",
     "project": "backend/fixtures/demo_project",
-    "expected_routes": [],
-    "expected_symbols": [],
+    "expected_routes": [
+      "GET /hello/{name}"
+    ],
+    "expected_symbols": [
+      "greet",
+      "Greeter",
+      "hello",
+      "__init__",
+      "say",
+      "formatName"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "fastapi",
@@ -13,9 +29,18 @@
     "expected_routes": [
       "GET /items"
     ],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "list_items"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "flask",
@@ -23,17 +48,37 @@
     "expected_routes": [
       "GET /ping"
     ],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "ping"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "django",
     "project": "data/sample/django",
-    "expected_routes": [],
-    "expected_symbols": [],
+    "expected_routes": [
+      "ANY home/"
+    ],
+    "expected_symbols": [
+      "home"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "express",
@@ -43,7 +88,14 @@
     ],
     "expected_symbols": [],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "laravel",
@@ -53,15 +105,32 @@
     ],
     "expected_symbols": [],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "relative_import",
     "project": "data/sample/relative_import",
     "expected_routes": [],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "clean",
+      "entry"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "secret_case",
@@ -69,17 +138,35 @@
     "expected_routes": [
       "GET /safe"
     ],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "safe"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "symlink_case",
     "project": "data/sample/symlink_case",
     "expected_routes": [],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "main"
+    ],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "empty",
@@ -87,7 +174,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "failed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": []
   },
   {
     "id": "invalid_python",
@@ -95,43 +183,91 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "completed",
-    "notes": "synthetic case; no third-party source"
+    "notes": "synthetic case; no third-party source",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "regression_1_before_after",
     "project": "data/sample/fastapi",
-    "expected_routes": [],
-    "expected_symbols": [],
+    "expected_routes": [
+      "GET /items"
+    ],
+    "expected_symbols": [
+      "list_items"
+    ],
     "workflow_expected": "completed",
     "regression_pair": "fastapi:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored"
+    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "regression_2_before_after",
     "project": "data/sample/flask",
-    "expected_routes": [],
-    "expected_symbols": [],
+    "expected_routes": [
+      "GET /ping"
+    ],
+    "expected_symbols": [
+      "ping"
+    ],
     "workflow_expected": "completed",
     "regression_pair": "flask:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored"
+    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "regression_3_before_after",
     "project": "data/sample/express",
-    "expected_routes": [],
+    "expected_routes": [
+      "GET /health"
+    ],
     "expected_symbols": [],
     "workflow_expected": "completed",
     "regression_pair": "express:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored"
+    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "regression_4_before_after",
     "project": "data/sample/relative_import",
     "expected_routes": [],
-    "expected_symbols": [],
+    "expected_symbols": [
+      "clean",
+      "entry"
+    ],
     "workflow_expected": "completed",
     "regression_pair": "relative_import:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored"
+    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   },
   {
     "id": "edge_zip_traversal",
@@ -139,7 +275,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "reject",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_encrypted_archive",
@@ -147,7 +284,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "reject",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_special_file",
@@ -155,7 +293,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "reject",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_invalid_zip",
@@ -163,7 +302,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "reject",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_empty_zip",
@@ -171,7 +311,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "accept_empty",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_exotic_filename",
@@ -179,7 +320,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "scan",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_zero_byte_file",
@@ -187,7 +329,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "scan",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_invalid_syntax",
@@ -195,7 +338,8 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "skip_with_warning",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   },
   {
     "id": "edge_relative_dotdot",
@@ -203,6 +347,7 @@
     "expected_routes": [],
     "expected_symbols": [],
     "workflow_expected": "resolve_or_warn",
-    "notes": "input behavior contract; archive payload synthesized by tests"
+    "notes": "input behavior contract; archive payload synthesized by tests",
+    "expected_documents": []
   }
 ]
