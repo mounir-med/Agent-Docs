@@ -14,7 +14,7 @@
 | Évaluation de départ | précision 0,714; rappel 1,0, attentes or initiales | `traces/etape2_eval.txt` |
 | Évaluation avec jeu d’or annoté | précision/rappel 1,0; symboles retrouvés 1,0; documents requis 1,0 | `traces/etape8_eval_enriched.txt`, `metrics.json` |
 | Vérificateur | score moyen 100/100 | `traces/etape2_eval.txt` |
-| Durée scan | étape 2 : 4,465 ms; clone final : 4,680 ms | `traces/etape2_eval.txt`, `traces/final_eval.txt` |
+| Durée scan | étape 2 : 4,465 ms; clone final : 6,779 ms | `traces/etape2_eval.txt`, `traces/final_eval.txt` |
 | Workflows évalués | succès 1,0; 15 cas exécutés sur 24 cas déclarés, dont l’échec contrôlé du dépôt vide | `traces/etape2_eval.txt` |
 | Ollama réel | 3 workflows completed; 5 réponses JSON valides sur 5 | `traces/llm_real_run.txt` et `llm_*.json` |
 | Repli Ollama | completed, 11 documents déterministes, avertissements ConnectError | `traces/llm_fallback.json` |

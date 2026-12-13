@@ -3,9 +3,9 @@
 > vitest run
 
 
- RUN  v2.1.9 C:/Users/PC/AppData/Local/Temp/ada-final-clone-8580d1a5449b429f957eaebfdab1344b/frontend
+ RUN  v2.1.9 C:/Users/PC/AppData/Local/Temp/ada-final-clone-33f849f0e9b642dd9ff46be761bbf89d/frontend
 
- ✓ src/labels.test.ts (3 tests) 8ms
+ ✓ src/labels.test.ts (3 tests) 16ms
 stderr | src/components/AgentsPage.test.tsx > multi-agent page > shows the pipeline and an empty state before any run
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
@@ -14,16 +14,19 @@ stderr | src/App.test.tsx > application navigation > renders real dashboard metr
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- ✓ src/components/AgentsPage.test.tsx (5 tests) 1013ms
-   ✓ multi-agent page > shows the pipeline and an empty state before any run 322ms
-   ✓ multi-agent page > runs the workflow and displays results, verification, trace and documents 391ms
- ✓ src/App.test.tsx (7 tests) 2468ms
-   ✓ application navigation > renders real dashboard metrics and the project empty state 412ms
-   ✓ application navigation > starts an analysis, polls its persisted state, and refreshes the project 967ms
-   ✓ application navigation > previews a documentation version and restores it through the API 332ms
+ ✓ src/components/AgentsPage.test.tsx (5 tests) 1576ms
+   ✓ multi-agent page > shows the pipeline and an empty state before any run 483ms
+   ✓ multi-agent page > runs the workflow and displays results, verification, trace and documents 586ms
+ ✓ src/App.test.tsx (7 tests) 4595ms
+   ✓ application navigation > renders real dashboard metrics and the project empty state 698ms
+   ✓ application navigation > loads real project rows and links to the project view 410ms
+   ✓ application navigation > starts an analysis, polls its persisted state, and refreshes the project 1075ms
+   ✓ application navigation > previews a documentation version and restores it through the API 1144ms
+   ✓ application navigation > persists a changed comparison finding status 656ms
+   ✓ application navigation > applies only the selected generated documents through the backend 346ms
 
  Test Files  3 passed (3)
       Tests  15 passed (15)
-   Start at  14:30:22
-   Duration  17.91s (transform 843ms, setup 5.98s, collect 4.42s, tests 3.49s, environment 18.12s, prepare 13.90s)
+   Start at  14:38:51
+   Duration  29.24s (transform 1.88s, setup 11.83s, collect 8.53s, tests 6.19s, environment 31.00s, prepare 16.20s)
 
