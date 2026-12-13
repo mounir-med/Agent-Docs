@@ -8,18 +8,18 @@
 | Tests backend après corrections | 68 réussis, 1 ignoré | `traces/etape6_pytest_final.txt` |
 | Ruff | propre | `traces/etape6_ruff.txt` |
 | mypy | succès avec erreurs ignorées sur trois modules | `traces/etape3_mypy_final.txt` |
-| Couverture | 80 % | `traces/etape3_coverage_final.txt` |
+| Couverture initiale/finale | 80,37 % | `traces/final_pytest_cov.txt` |
 | Tests Vitest | 15 réussis | `traces/etape0_npm_test.txt` |
 | Build frontend | réussi | `traces/etape0_build.txt` |
 | Évaluation routes | précision 0,714; rappel 1,0 | `traces/etape2_eval.txt` |
 | Vérificateur | score moyen 100/100 | `traces/etape2_eval.txt` |
-| Durée scan | moyenne 4,465 ms | `traces/etape2_eval.txt` |
+| Durée scan | étape 2 : 4,465 ms; clone final : 4,680 ms | `traces/etape2_eval.txt`, `traces/final_eval.txt` |
 | Workflows évalués | succès 1,0; 15 cas exécutés sur 24 cas déclarés, dont l’échec contrôlé du dépôt vide | `traces/etape2_eval.txt` |
 | Ollama réel | 3 workflows completed; 5 réponses JSON valides sur 5 | `traces/llm_real_run.txt` et `llm_*.json` |
 | Repli Ollama | completed, 11 documents déterministes, avertissements ConnectError | `traces/llm_fallback.json` |
 | Docker Compose | configuration valide; conteneurs NON EXÉCUTÉS, démon absent | `traces/docker_config.txt`, `docker_up.txt` |
 
-La précision des routes reste limitée par des attentes trop minimales. La fraction de symboles est NON MESURÉE, car aucun symbole attendu n’est renseigné. Les cas d’archives traversantes, chiffrées et invalides sont des contrats documentés, pas des observations de l’évaluation globale.
+Le corpus synthétique `data/sample/` représente 704 octets selon `traces/data_sample_size.txt`. La précision des routes reste limitée par des attentes trop minimales. La fraction de symboles est NON MESURÉE, car aucun symbole attendu n’est renseigné. Les cas d’archives traversantes, chiffrées et invalides sont des contrats documentés, pas des observations de l’évaluation globale.
 
 ## Écarts, difficultés et corrections
 

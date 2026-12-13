@@ -5,7 +5,7 @@
   "routes_recall": 1.0,
   "symbols_fraction": null,
   "verifier_score_mean": 100.0,
-  "analysis_ms_mean": 2.988126666362708,
+  "analysis_ms_mean": 4.679553332971409,
   "workflow_success_rate": 1.0,
   "workflow_cases": 15,
   "details": [
@@ -22,7 +22,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 16.06,
+      "analysis_ms": 34.861,
       "warnings": []
     },
     {
@@ -43,7 +43,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 12.506,
+      "analysis_ms": 2.173,
       "warnings": []
     },
     {
@@ -64,7 +64,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.005,
+      "analysis_ms": 2.204,
       "warnings": []
     },
     {
@@ -80,7 +80,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 0.982,
+      "analysis_ms": 2.175,
       "warnings": [
         "urls.py:3: route Django détectée; les méthodes HTTP de la vue ne sont pas déductibles statiquement."
       ]
@@ -103,7 +103,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.991,
+      "analysis_ms": 3.98,
       "warnings": []
     },
     {
@@ -124,7 +124,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.957,
+      "analysis_ms": 4.02,
       "warnings": []
     },
     {
@@ -135,7 +135,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.652,
+      "analysis_ms": 3.695,
       "warnings": []
     },
     {
@@ -156,10 +156,8 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.147,
-      "warnings": [
-        "Fichier sensible ignoré : .env"
-      ]
+      "analysis_ms": 2.083,
+      "warnings": []
     },
     {
       "id": "symlink_case",
@@ -169,7 +167,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 0.849,
+      "analysis_ms": 1.925,
       "warnings": []
     },
     {
@@ -180,7 +178,7 @@
       "symbols_found": 0,
       "verification_score": null,
       "workflow": "failed",
-      "analysis_ms": 0.539,
+      "analysis_ms": 1.374,
       "warnings": []
     },
     {
@@ -191,7 +189,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 0.749,
+      "analysis_ms": 1.852,
       "warnings": [
         "Syntaxe Python non analysée dans bad.py à la ligne 1"
       ]
@@ -209,7 +207,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.194,
+      "analysis_ms": 2.098,
       "warnings": []
     },
     {
@@ -225,7 +223,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.169,
+      "analysis_ms": 2.149,
       "warnings": []
     },
     {
@@ -241,7 +239,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.062,
+      "analysis_ms": 2.117,
       "warnings": []
     },
     {
@@ -252,7 +250,7 @@
       "symbols_found": 0,
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.959,
+      "analysis_ms": 3.488,
       "warnings": []
     }
   ]

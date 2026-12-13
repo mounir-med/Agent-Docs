@@ -10,6 +10,6 @@
 | 5 | `docker compose config`; `docker compose up -d --build --wait` | Configuration valide; démarrage échoue car le pipe Docker Engine est absent. |
 | 6 | `Invoke-RestMethod http://localhost:11434/api/tags`; `python scripts/test_llm_reel.py` | Trois workflows complets après délai 180 s; cinq JSON valides; repli completed; 68 passed, 1 skipped. |
 | 7 | Consolidation des documents et rapport | Résultats, limites et attribution documentés. |
-| 8 | Clone local, installation et rejeu final | Premier rejeu révèle un contrat Vitest obsolète et le cas vide absent; corrections faites, la seconde exécution a réussi (traces `final_*`). |
+| 8 | Clone local, installation et rejeu final | Premier rejeu révèle un contrat Vitest obsolète et le cas vide absent; corrections faites, la seconde exécution a réussi : 68 passed, 1 skipped, 80,37 % couverture, 15 Vitest, paquet installable et CLI sur fixture (traces `final_*`). |
 
 Les sorties brutes détaillées des commandes sont conservées dans `docs/traces/`.

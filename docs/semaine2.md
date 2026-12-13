@@ -1,6 +1,6 @@
 # Semaine 2 — jeu de test et évaluation
 
-Le jeu contient 24 cas déclarés. 15 cas exécutables ont été analysés par `eval.py`, dont le chemin volontairement absent du dépôt vide qui vérifie l’échec contrôlé; les cas d’archives sont des contrats de test et ne sont pas comptés comme mesures du scanner.
+Le corpus `data/sample/` pèse 704 octets (`docs/traces/data_sample_size.txt`). Le jeu contient 24 cas déclarés. 15 cas exécutables ont été analysés par `eval.py`, dont le chemin volontairement absent du dépôt vide qui vérifie l’échec contrôlé; les cas d’archives sont des contrats de test et ne sont pas comptés comme mesures du scanner.
 
 ## Résultats observés
 
