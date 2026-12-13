@@ -1,4 +1,4 @@
-# État du projet — version 0.3.0 en vérification finale
+# État du projet — version 0.3.1 en vérification finale
 
 Application locale d'inventaire et de documentation technique par analyse statique.
 
