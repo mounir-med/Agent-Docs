@@ -1,0 +1,24 @@
+Obtaining file:///C:/Users/PC/Desktop/Agent-de-documentation-automatique
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: ai-documentation-agent
+  Building editable for ai-documentation-agent (pyproject.toml): started
+  Building editable for ai-documentation-agent (pyproject.toml): finished with status 'done'
+  Created wheel for ai-documentation-agent: filename=ai_documentation_agent-0.2.0-0.editable-py3-none-any.whl size=1733 sha256=3ecb3697951bfd38c9c2ba493d318e3bca6d8f5d072518fc022c70a6b81b4e5e
+  Stored in directory: C:\Users\PC\AppData\Local\Temp\pip-ephem-wheel-cache-1771yrk4\wheels\be\ee\d8\c57d8664949b1cd83cc04ca44a14407e71251e162d1d92a861
+Successfully built ai-documentation-agent
+Installing collected packages: ai-documentation-agent
+  Attempting uninstall: ai-documentation-agent
+    Found existing installation: ai-documentation-agent 0.2.0
+    Uninstalling ai-documentation-agent-0.2.0:
+      Successfully uninstalled ai-documentation-agent-0.2.0
+Successfully installed ai-documentation-agent-0.2.0
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: C:\Users\PC\Desktop\Agent-de-documentation-automatique\.venv\Scripts\python.exe -m pip install --upgrade pip

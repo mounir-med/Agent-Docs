@@ -1,0 +1,165 @@
+.................F.F...FF....FFF...F..................s....              [100%]
+================================== FAILURES ===================================
+_____ test_agents_share_one_interface_and_have_distinct_responsibilities ______
+
+    def test_agents_share_one_interface_and_have_distinct_responsibilities():
+        agents = build_agents()
+>       assert [a.name for a in agents] == ["analyst", "api", "documentalist", "verifier"]
+E       AssertionError: assert ['analyst', '...', 'verifier'] == ['analyst', '...', 'verifier']
+E         
+E         At index 2 diff: 'classifier' != 'documentalist'
+E         Left contains one more item: 'verifier'
+E         Use -v to get more diff
+
+backend\tests\test_multiagent.py:59: AssertionError
+_________ test_full_workflow_produces_verified_documents_and_a_trace __________
+
+project = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_full_workflow_produces_ve0')
+
+    def test_full_workflow_produces_verified_documents_and_a_trace(project):
+        report, state = run_workflow(project, "demo", sleep=no_sleep)
+    
+        assert report.status == "completed"
+>       assert [a.status for a in report.agents] == ["ok"] * 4
+E       AssertionError: assert ['ok', 'ok', 'ok', 'ok', 'ok'] == ['ok', 'ok', 'ok', 'ok']
+E         
+E         Left contains one more item: 'ok'
+E         Use -v to get more diff
+
+backend\tests\test_multiagent.py:79: AssertionError
+_______ test_critical_failure_skips_downstream_agents_without_crashing ________
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_critical_failure_skips_do0')
+
+    def test_critical_failure_skips_downstream_agents_without_crashing(tmp_path):
+        report, state = run_workflow(tmp_path / "missing", "x", sleep=no_sleep)
+    
+        assert report.status == "failed"
+>       assert [a.status for a in report.agents] == [
+            "failed",
+            "skipped",
+            "skipped",
+            "skipped",
+        ]
+E       AssertionError: assert ['failed', 's...d', 'skipped'] == ['failed', 's...d', 'skipped']
+E         
+E         Left contains one more item: 'skipped'
+E         Use -v to get more diff
+
+backend\tests\test_multiagent.py:155: AssertionError
+_____ test_optional_agent_crash_degrades_but_documents_are_still_produced _____
+
+project = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_optional_agent_crash_degr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FA1E230210>
+
+    def test_optional_agent_crash_degrades_but_documents_are_still_produced(
+        project, monkeypatch
+    ):
+        def boom(self, state):
+            raise ValueError("bug inattendu")
+    
+        monkeypatch.setattr(ApiAgent, "run", boom)
+        report, state = run_workflow(project, "demo", sleep=no_sleep)
+    
+        assert report.status == "degraded"
+        statuses = {a.agent: a.status for a in report.agents}
+>       assert statuses == {
+            "analyst": "ok",
+            "api": "failed",
+            "documentalist": "ok",
+            "verifier": "ok",
+        }
+E       AssertionError: assert {'analyst': '...t': 'ok', ...} == {'analyst': '...rifier': 'ok'}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'classifier': 'ok'}
+E         Use -v to get more diff
+
+backend\tests\test_multiagent.py:176: AssertionError
+_____________ test_llm_enrichment_is_added_and_marked_for_review ______________
+
+project = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_llm_enrichment_is_added_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FA198B4FD0>
+
+    def test_llm_enrichment_is_added_and_marked_for_review(project, monkeypatch):
+        reply = json.dumps({"description": "Point d'entr�e de l'API.", "facts": ["a"]})
+        monkeypatch.setattr(agents_module, "get_provider", lambda: FakeLLM(reply))
+        report, state = run_workflow(project, "demo", sleep=no_sleep)
+    
+        assert "Point d'entr�e de l'API." in state.documents["modules/main.py.md"]
+>       assert report.agents[2].summary["ai_enriched_modules"] >= 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ai_enriched_modules'
+
+backend\tests\test_multiagent.py:270: KeyError
+_______ test_llm_failure_keeps_the_deterministic_documents[pas du json] _______
+
+project = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_llm_failure_keeps_the_det0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FA1E2BB110>
+reply = 'pas du json'
+
+    @pytest.mark.parametrize("reply", ["pas du json", RuntimeError("r�seau")])
+    def test_llm_failure_keeps_the_deterministic_documents(project, monkeypatch, reply):
+        monkeypatch.setattr(agents_module, "get_provider", lambda: FakeLLM(reply))
+        report, state = run_workflow(project, "demo", sleep=no_sleep)
+    
+        assert report.status == "completed"
+>       assert report.agents[2].summary["ai_enriched_modules"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ai_enriched_modules'
+
+backend\tests\test_multiagent.py:283: KeyError
+_________ test_llm_failure_keeps_the_deterministic_documents[reply1] __________
+
+project = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-21/test_llm_failure_keeps_the_det1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001FA1E34F210>
+reply = RuntimeError('r�seau')
+
+    @pytest.mark.parametrize("reply", ["pas du json", RuntimeError("r�seau")])
+    def test_llm_failure_keeps_the_deterministic_documents(project, monkeypatch, reply):
+        monkeypatch.setattr(agents_module, "get_provider", lambda: FakeLLM(reply))
+        report, state = run_workflow(project, "demo", sleep=no_sleep)
+    
+        assert report.status == "completed"
+>       assert report.agents[2].summary["ai_enriched_modules"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'ai_enriched_modules'
+
+backend\tests\test_multiagent.py:283: KeyError
+____________ test_api_survives_a_project_whose_folder_was_removed _____________
+
+    def test_api_survives_a_project_whose_folder_was_removed():
+        import shutil
+    
+        from app.models import Project
+    
+        with SessionLocal() as db:
+            pid = make_project(db)
+            shutil.rmtree(db.get(Project, pid).root_path)
+            detail = run_agents(pid, db)
+            assert detail["status"] == "failed"
+            assert detail["agents"][0]["status"] == "failed"
+>           assert [a["status"] for a in detail["agents"][1:]] == ["skipped"] * 3
+E           AssertionError: assert ['skipped', '...d', 'skipped'] == ['skipped', '...d', 'skipped']
+E             
+E             Left contains one more item: 'skipped'
+E             Use -v to get more diff
+
+backend\tests\test_multiagent.py:357: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\PC\Desktop\Agent-de-documentation-automatique\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend/tests/test_multiagent.py::test_agents_share_one_interface_and_have_distinct_responsibilities
+FAILED backend/tests/test_multiagent.py::test_full_workflow_produces_verified_documents_and_a_trace
+FAILED backend/tests/test_multiagent.py::test_critical_failure_skips_downstream_agents_without_crashing
+FAILED backend/tests/test_multiagent.py::test_optional_agent_crash_degrades_but_documents_are_still_produced
+FAILED backend/tests/test_multiagent.py::test_llm_enrichment_is_added_and_marked_for_review
+FAILED backend/tests/test_multiagent.py::test_llm_failure_keeps_the_deterministic_documents[pas du json]
+FAILED backend/tests/test_multiagent.py::test_llm_failure_keeps_the_deterministic_documents[reply1]
+FAILED backend/tests/test_multiagent.py::test_api_survives_a_project_whose_folder_was_removed
+8 failed, 50 passed, 1 skipped, 1 warning in 11.33s
