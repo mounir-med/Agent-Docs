@@ -2,25 +2,16 @@
 
 Application locale d'inventaire et de documentation technique par analyse statique.
 
-## Vérifié (dernière validation)
+## Mesure de départ
 
-- Résolution des imports Python relatifs corrigée (niveaux `..`, import au-delà de la racine sans plantage).
-- Détection de frameworks fondée sur les dépendances déclarées et les vrais imports (Next.js, React, Tailwind, Express, FastAPI…), sans correspondance de texte libre.
-- Backend : `ruff check` sans erreur, 59 tests pytest réussis.
-- Frontend : 15 tests Vitest réussis, `npm run build` réussi.
-- CLI `ada` : `scan`, `generate`, `check`, `export` exécutés sur la fixture.
-- API : parcours import ZIP → analyse → génération → documents → comparaison → téléchargement exécuté de bout en bout.
-- Interface vérifiée dans un navigateur réel (Chromium) : tableau de bord, projet, workflow multi-agents (succès et échec critique), mobile et mode sombre, sans erreur console.
+- Backend : la commande initiale a rapporté 8 échecs, 50 succès et 1 test ignoré. Les échecs concernaient les attentes obsolètes du workflow à quatre agents et un index de résultat LLM incorrect. Voir `docs/traces/etape0_pytest.txt`.
+- Ruff : propre à l’état initial (`docs/traces/etape0_ruff.txt`).
+- Frontend : 15 tests Vitest réussis (`docs/traces/etape0_npm_test.txt`) et build réussi (`docs/traces/etape0_build.txt`).
 
 ## Fonctionnalités
 
-Analyse statique multi-langage (AST Python, Tree-sitter), routes et OpenAPI, graphe d'imports et cycles, génération Markdown/Mermaid/OpenAPI, snapshots et restauration, détection d'écarts documentaires, analyses en file persistante, CLI, CI GitHub Actions, interface React, workflow multi-agents (orchestrateur + 4 agents, voir `docs/multi-agents.md`).
+Scanner multi-langage, API FastAPI, interface React, CLI `ada`, génération déterministe et orchestrateur avec cinq agents : Analyste, API, Classificateur, Documentaliste et Vérificateur.
 
-## Limites connues
+## Limites mesurées ou à lever
 
-- Le workflow multi-agents est synchrone et sans délai maximal par agent.
-- Les fournisseurs LLM (Ollama, API compatible OpenAI) n'ont pas été testés contre un service réel; le mode déterministe est le mode de référence.
-- Pas d'authentification ni de migrations de base (usage local mono-utilisateur).
-- HTML/CSS/SCSS/SQL sont inventoriés sans extraction sémantique.
-- La comparaison et le diagnostic d'obsolescence restent heuristiques.
-- Le chunk Mermaid du frontend est volumineux (chargé à la demande).
+Le workflow est synchrone. La mesure de départ a révélé huit attentes de tests obsolètes. La couverture et les mesures du jeu d’or seront consignées après exécution réelle. Le test contre Ollama sera rapporté selon la disponibilité effective du service.

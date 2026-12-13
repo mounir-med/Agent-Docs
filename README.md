@@ -290,7 +290,7 @@ npm test
 npm run build
 ```
 
-D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
+D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 58 tests pytest réussis, 8 échecs et 1 test ignoré lors de la mesure initiale (voir `docs/traces/etape0_pytest.txt`); 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
 
 Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
 
@@ -603,7 +603,7 @@ npm test
 npm run build
 ```
 
-D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
+D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 58 tests pytest réussis, 8 échecs et 1 test ignoré lors de la mesure initiale (voir `docs/traces/etape0_pytest.txt`); 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
 
 Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
 

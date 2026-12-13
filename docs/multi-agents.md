@@ -58,4 +58,4 @@ Interface : bouton « Workflow multi-agents » sur la page d'un projet.
 
 ## Limites
 
-L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence; il n'y a pas de délai maximal par agent.
+L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence. Un délai maximal par agent sera ajouté dans l’étape de robustesse.
