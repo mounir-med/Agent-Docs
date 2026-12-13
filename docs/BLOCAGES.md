@@ -19,7 +19,7 @@
 
 ## Revue GitHub Actions
 
-Vérifier que le dernier run GitHub Actions est vert ; coller ici l'URL du run.
+Vérifier que le dernier run GitHub Actions est vert ; coller ici l'URL du run. Le workflow local n'a pas été observé sur GitHub pour ce commit. Remote : `https://github.com/mounir-med/Agent-Docs.git`. Commande disponible après validation locale : `git push origin verification-finale` (non exécutée conformément à la consigne de session).
 
 ## LLM local — résultats et limites
 
