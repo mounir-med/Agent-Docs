@@ -1,0 +1,156 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> data\sample\django\urls.py:1:1
+  |
+1 | from django.urls import path
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | def home(request): return None
+3 | urlpatterns=[path("home/", home)]
+  |
+help: Organize imports
+  |
+1 | from django.urls import path
+2 +
+3 +
+4 | def home(request): return None
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> data\sample\fastapi\main.py:1:1
+  |
+1 | from fastapi import FastAPI
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | app=FastAPI()
+3 | @app.get("/items")
+  |
+help: Organize imports
+  |
+1 | from fastapi import FastAPI
+2 +
+3 | app=FastAPI()
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> data\sample\flask\app.py:1:1
+  |
+1 | from flask import Flask
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+2 | app=Flask(__name__)
+3 | @app.route("/ping", methods=["GET"])
+  |
+help: Organize imports
+  |
+1 | from flask import Flask
+2 +
+3 | app=Flask(__name__)
+  |
+
+invalid-syntax: Expected a parameter or the end of the parameter list
+ --> data\sample\invalid_python\bad.py:1:16
+  |
+1 | def incomplete(:
+  |                ^
+
+invalid-syntax: unexpected EOF while parsing
+ --> data\sample\invalid_python\bad.py:1:18
+  |
+1 | def incomplete(:
+  |                 ^
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> data\sample\relative_import\pkg\main.py:1:1
+  |
+1 | from .helpers import clean
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | def entry(): return clean(1)
+  |
+help: Organize imports
+  |
+1 | from .helpers import clean
+2 +
+3 +
+4 | def entry(): return clean(1)
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> data\sample\secret_case\app.py:1:1
+  |
+1 | from fastapi import FastAPI
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | app=FastAPI()
+3 | @app.get("/safe")
+  |
+help: Organize imports
+  |
+1 | from fastapi import FastAPI
+2 +
+3 | app=FastAPI()
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> eval.py:2:1
+  |
+1 |   """Évaluation reproductible du scanner et du workflow ADA."""
+2 | / from __future__ import annotations
+3 | | import json
+4 | | import sys
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^
+7 |
+8 |   ROOT = Path(__file__).resolve().parent
+  |
+help: Organize imports
+  |
+2 | from __future__ import annotations
+3 +
+4 | import json
+  |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> eval.py:56:20
+   |
+54 |                 if report.status == case["workflow_expected"]:
+55 |                     successes += 1
+56 |             except Exception as exc:  # evaluator reports a row instead of hiding failures
+   |                    ^^^^^^^^^
+57 |                 workflow_status = f"exception:{type(exc).__name__}"
+58 |         if score is not None:
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts\test_llm_reel.py:2:1
+   |
+ 1 |   """Exécute trois workflows Ollama réels puis vérifie le repli réseau."""
+ 2 | / from __future__ import annotations
+ 3 | | import argparse
+ 4 | | import json
+ 5 | | import time
+ 6 | | from pathlib import Path
+ 7 | | from app.agents.ollama_provider import OllamaProvider
+ 8 | | from app.multiagent import run_workflow
+ 9 | | from app.multiagent import agents as agents_module
+10 | | from app.config import OLLAMA_MODEL, OLLAMA_URL
+   | |_______________________________________________^
+11 |
+12 |   ROOT = Path(__file__).resolve().parents[1]
+   |
+help: Organize imports
+   |
+2  | from __future__ import annotations
+3  +
+4  | import argparse
+5  | import json
+6  | import time
+7  | from pathlib import Path
+8  +
+9  | from app.agents.ollama_provider import OllamaProvider
+   - from app.multiagent import run_workflow
+10 + from app.config import OLLAMA_MODEL, OLLAMA_URL
+11 | from app.multiagent import agents as agents_module
+   - from app.config import OLLAMA_MODEL, OLLAMA_URL
+12 + from app.multiagent import run_workflow
+13 |
+   |
+
+Found 10 errors.
+[*] 7 fixable with `--fix`.

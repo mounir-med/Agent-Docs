@@ -1,0 +1,30 @@
+
+> ai-documentation-agent-ui@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 C:/Users/PC/AppData/Local/Temp/ada-blocJ-validation-434bec343e1e4c51a39d6a7bfc9e84e2/frontend
+
+ ✓ src/labels.test.ts (3 tests) 14ms
+stderr | src/components/AgentsPage.test.tsx > multi-agent page > shows the pipeline and an empty state before any run
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/App.test.tsx > application navigation > renders real dashboard metrics and the project empty state
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AgentsPage.test.tsx (5 tests) 1638ms
+   ✓ multi-agent page > shows the pipeline and an empty state before any run 548ms
+   ✓ multi-agent page > runs the workflow and displays results, verification, trace and documents 602ms
+ ✓ src/App.test.tsx (7 tests) 3166ms
+   ✓ application navigation > renders real dashboard metrics and the project empty state 665ms
+   ✓ application navigation > loads real project rows and links to the project view 429ms
+   ✓ application navigation > starts an analysis, polls its persisted state, and refreshes the project 1083ms
+   ✓ application navigation > previews a documentation version and restores it through the API 420ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  18:03:24
+   Duration  12.82s (transform 989ms, setup 3.13s, collect 5.57s, tests 4.82s, environment 10.75s, prepare 4.35s)
+

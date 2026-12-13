@@ -1,0 +1,10 @@
+NAME                       ID              SIZE      MODIFIED     
+qwen2.5:3b                 357c53fb659c    1.9 GB    3 days ago      
+embeddinggemma:latest      85462619ee72    621 MB    6 weeks ago     
+llama3.1:latest            46e0c10c039e    4.9 GB    7 weeks ago     
+llama3.2:latest            a80c4f17acd5    2.0 GB    7 months ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    7 months ago    
+llava:latest               8dd30f6b0cb1    4.7 GB    7 months ago    
+llama3:latest              365c0bd3c000    4.7 GB    7 months ago    
+llama3.2:1b                baf6a787fdff    1.3 GB    8 months ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    8 months ago    

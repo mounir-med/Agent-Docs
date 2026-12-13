@@ -1,0 +1,4 @@
+fastapi: 0xTheProDev/fastapi-clean-example@181bb46cf7f7e7cdb58844ba65020b1a4aadbdc3 � 37974 octets copi�s
+express: render-examples/express-hello-world@039c34770852fb07cef7f9f0f8534c5de408b207 � 4286 octets copi�s
+react-ts: CodingGarden/react-ts-starter@e268b83beeb99a6a761ef5ceb269dc2c1964753b � 7597 octets copi�s
+Total : 49857 octets (< 10485760)

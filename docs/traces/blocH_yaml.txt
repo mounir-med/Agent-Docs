@@ -1,0 +1,3 @@
+PyYAML parsed .github/workflows/ci.yml
+Jobs: backend, frontend, docker
+actionlint: NON EX�CUT� (non install�)

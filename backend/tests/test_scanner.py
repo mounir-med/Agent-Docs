@@ -257,7 +257,6 @@ def test_fastapi_route_metadata_includes_parameter_body_and_declared_status(tmp_
 
     import yaml
     from app.main import openapi_yaml
-
     operation = yaml.safe_load(openapi_yaml(result, "Fixture"))["paths"][
         "/items/{item_id}"
     ]["post"]
@@ -271,6 +270,68 @@ def test_fastapi_route_metadata_includes_parameter_body_and_declared_status(tmp_
         "type": "integer"
     }
 
+
+def test_scanner_handles_invalid_manifests_bundles_and_fallback_languages(tmp_path):
+    (tmp_path / "package.json").write_text("{invalid", encoding="utf-8")
+    (tmp_path / "composer.json").write_text("{invalid", encoding="utf-8")
+    (tmp_path / "requirements.txt").write_text("# comment\n-e .\nFastAPI>=0.1\n", encoding="utf-8")
+    (tmp_path / "bundle.min.js").write_text("function misleading() {}", encoding="utf-8")
+    (tmp_path / "regular.js").write_text("export function visible() {}", encoding="utf-8")
+    (tmp_path / "unknown.zzz").write_text("unrecognized contents", encoding="utf-8")
+    (tmp_path / "huge.js").write_text(
+        "\n".join("// " + "x" * 4400 for _ in range(30)), encoding="utf-8"
+    )
+
+    result = scan(tmp_path)
+
+    assert "FastAPI" in result["frameworks"]
+    assert any("Configuration de dépendances illisible" in item for item in result["warnings"])
+    assert any("bundle JavaScript minifié" in item for item in result["warnings"])
+    assert any("Tree-sitter" in item for item in result["warnings"])
+    assert not any(item["name"] == "misleading" for item in result["symbols"])
+
+
+def test_scanner_reuses_cached_symbols_and_reports_removed_dependencies(tmp_path):
+    (tmp_path / "service.py").write_text("from . import gone\ndef keep(x, *args, key=None, **kwargs): pass\n", encoding="utf-8")
+    initial = scan(tmp_path)
+    (tmp_path / "service.py").unlink()
+    (tmp_path / "new.py").write_text("value = 1\n", encoding="utf-8")
+    result = scan(tmp_path, previous_snapshot=initial)
+    assert result["incremental"]["removed_files"] == 1
+    assert result["incremental"]["reanalyzed_files"] == 1
+    assert not any(symbol["name"] == "keep" for symbol in result["symbols"])
+
+
+def test_scanner_detects_dependency_cycles_and_unsupported_project_shapes(tmp_path):
+    from app.scanner import _endpoint_metadata, _python_signature
+
+    (tmp_path / "one.py").write_text("from two import run\n", encoding="utf-8")
+    (tmp_path / "two.py").write_text("from one import run\n", encoding="utf-8")
+    result = scan(tmp_path)
+    assert result["dependency_graph"]["cycles"]
+    assert result["dependency_graph"]["edges"]
+
+    import ast
+
+    function = ast.parse("def f(a, /, b=1, *args, c, **kwargs) -> str: pass").body[0]
+    signature = _python_signature(function)
+    assert "*args" in signature and "**kwargs" in signature and "-> str" in signature
+    endpoint = ast.parse("def f(request, value: object): pass").body[0]
+    metadata = _endpoint_metadata(endpoint, "/", ast.parse("@app.get('/')\ndef f(): pass").body[0].decorator_list[0])
+    assert metadata["response_model"] is None
+    assert metadata["request_body"]["required"] is True
+
+
+def test_scanner_framework_and_package_parsing_fallbacks(tmp_path):
+    from app.scanner import _detect_frameworks
+
+    frameworks, dependencies, warnings = set(), set(), []
+    _detect_frameworks("package.json", '{"dependencies":null,"devDependencies":{"vite":"1"}}', frameworks, dependencies, warnings)
+    assert "Node.js" in frameworks
+    _detect_frameworks("main.php", "<?php use Illuminate\\Http\\Request;", frameworks, dependencies, warnings)
+    assert "Laravel" in frameworks
+    _detect_frameworks("pyproject.toml", "[project]\ndependencies = ['fastapi>=1']", frameworks, dependencies, warnings)
+    assert any("fastapi" in dep.lower() for dep in dependencies)
 
 def test_tree_sitter_skips_large_bundles_before_native_parse():
     from app.scanner import _tree_sitter_symbols
@@ -364,3 +425,30 @@ def test_scanner_handles_arbitrary_python_source(tmp_path):
         assert isinstance(result.get("files"), list)
 
     check()
+
+
+
+def test_scanner_applies_prefixes_from_included_fastapi_routers(tmp_path):
+    from app.scanner import scan
+
+    (tmp_path / "routers").mkdir()
+    (tmp_path / "routers" / "users.py").write_text(
+        'from fastapi import APIRouter\n'
+        'users = APIRouter(prefix="/v1/users")\n'
+        '@users.get("/{user_id}")\n'
+        'def get_user(user_id: int): return {"id": user_id}\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "main.py").write_text(
+        'from fastapi import FastAPI\n'
+        'from routers.users import users\n'
+        'app = FastAPI()\n'
+        'app.include_router(users)\n',
+        encoding="utf-8",
+    )
+
+    snapshot = scan(tmp_path)
+
+    assert [(route["method"], route["path"]) for route in snapshot["endpoints"]] == [
+        ("GET", "/v1/users/{user_id}")
+    ]

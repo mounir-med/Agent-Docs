@@ -1,6 +1,7 @@
 # Hypothèses de travail
 
-- Les mini-projets synthétiques sont la source principale du corpus; aucun dépôt tiers n’est copié.
+- Les trois dépôts tiers figés dans `data/sample/SOURCES.md` restent utilisés pour la mesure, malgré leur petite taille; le reste du corpus synthétique complète les contrats.
 - Les fichiers `.env` des exemples ne contiennent que des valeurs fictives.
-- L’évaluation exécute les workflows uniquement sur les dossiers qui existent et rapporte séparément les contrats d’archives.
-- Les cas de régression déclarés à ce stade réutilisent les fixtures sans mutation; ils mesurent le contrat de base, pas une comparaison réelle de versions.
+- Les réponses attendues des trois dépôts réels sont une annotation manuelle documentée, versionnée dans le commit antérieur à la première mesure.
+- Les résultats LLM d'une exécution précédente sont distincts de l'évaluation déterministe; les traces invalides dues à un import homonyme sont conservées mais exclues des agrégats.
+- En l'absence de preuve Git individuelle pour les livrables pédagogiques T1–T4, la répartition indiquée est pédagogique et les membres concernés doivent fournir leurs preuves orales.

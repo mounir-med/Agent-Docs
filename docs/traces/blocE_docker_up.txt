@@ -1,0 +1,445 @@
+#0 building with "default" instance using docker driver
+
+#1 [backend internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.03kB 0.0s done
+#1 DONE 0.1s
+
+#2 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [backend auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.8s
+
+#4 [backend builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [backend builder 2/5] WORKDIR /build
+#5 CACHED
+
+#6 [backend internal] load build context
+#6 transferring context: 293.92kB 0.1s done
+#6 DONE 0.1s
+
+#7 [backend builder 3/5] COPY pyproject.toml README.md ./
+#7 DONE 0.1s
+
+#8 [backend builder 4/5] COPY backend ./backend
+#8 DONE 0.1s
+
+#9 [backend builder 5/5] RUN python -m pip install --no-cache-dir --prefix=/install .
+#9 3.427 Processing /build
+#9 3.434   Installing build dependencies: started
+#9 5.640   Installing build dependencies: finished with status 'done'
+#9 5.641   Getting requirements to build wheel: started
+#9 6.075   Getting requirements to build wheel: finished with status 'done'
+#9 6.078   Preparing metadata (pyproject.toml): started
+#9 6.497   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 7.028 Collecting fastapi<1,>=0.110 (from ai-documentation-agent==0.3.0)
+#9 7.194   Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+#9 7.378 Collecting uvicorn<1,>=0.27 (from uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 7.416   Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+#9 8.621 Collecting sqlalchemy<3,>=2 (from ai-documentation-agent==0.3.0)
+#9 8.665   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#9 9.128 Collecting pydantic<3,>=2 (from ai-documentation-agent==0.3.0)
+#9 9.175   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#9 9.303 Collecting python-multipart>=0.0.9 (from ai-documentation-agent==0.3.0)
+#9 9.336   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#9 9.455 Collecting PyYAML<7,>=6 (from ai-documentation-agent==0.3.0)
+#9 9.490   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#9 9.555 Collecting openapi-spec-validator<1,>=0.7 (from ai-documentation-agent==0.3.0)
+#9 9.590   Downloading openapi_spec_validator-0.9.0-py3-none-any.whl.metadata (6.5 kB)
+#9 9.658 Collecting Jinja2<4,>=3 (from ai-documentation-agent==0.3.0)
+#9 9.692   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 9.755 Collecting python-dotenv<2,>=1 (from ai-documentation-agent==0.3.0)
+#9 9.795   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#9 9.881 Collecting httpx<1,>=0.27 (from ai-documentation-agent==0.3.0)
+#9 9.917   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#9 10.04 Collecting tree-sitter<0.26,>=0.23 (from ai-documentation-agent==0.3.0)
+#9 10.07   Downloading tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10.0 kB)
+#9 10.19 Collecting tree-sitter-language-pack<1,>=0.9 (from ai-documentation-agent==0.3.0)
+#9 10.23   Downloading tree_sitter_language_pack-0.13.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (19 kB)
+#9 10.32 Collecting starlette>=1.6.0 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.35   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#9 10.41 Collecting anyio>=4.1.0 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.44   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 10.53 Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.57   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 10.62 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.65   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#9 10.69 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.72   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#9 10.78 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.110->ai-documentation-agent==0.3.0)
+#9 10.82   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#9 10.88 Collecting certifi (from httpx<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 10.91   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 10.97 Collecting httpcore==1.* (from httpx<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 11.00   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 11.05 Collecting idna (from httpx<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 11.08   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#9 11.13 Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 11.15   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 11.31 Collecting MarkupSafe>=2.0 (from Jinja2<4,>=3->ai-documentation-agent==0.3.0)
+#9 11.34   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 11.47 Collecting jsonschema<5.0.0,>=4.26.0 (from openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 11.51   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#9 11.56 Collecting jsonschema-path<0.6.0,>=0.5.0 (from openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 11.59   Downloading jsonschema_path-0.5.0-py3-none-any.whl.metadata (8.1 kB)
+#9 11.71 Collecting lazy-object-proxy<2.0,>=1.7.1 (from openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 11.74   Downloading lazy_object_proxy-1.13.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (5.1 kB)
+#9 11.82 Collecting openapi-schema-validator<0.10.0,>=0.9.0 (from openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 11.87   Downloading openapi_schema_validator-0.9.0-py3-none-any.whl.metadata (10 kB)
+#9 11.94 Collecting pydantic-settings<3.0.0,>=2.0.0 (from openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 11.98   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#9 12.02 Collecting annotated-types>=0.6.0 (from pydantic<3,>=2->ai-documentation-agent==0.3.0)
+#9 12.06   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 13.74 Collecting pydantic-core==2.50.5 (from pydantic<3,>=2->ai-documentation-agent==0.3.0)
+#9 13.77   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#9 13.86 Collecting tree-sitter-c-sharp>=0.23.1 (from tree-sitter-language-pack<1,>=0.9->ai-documentation-agent==0.3.0)
+#9 13.99   Downloading tree_sitter_c_sharp-0.24.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.7 kB)
+#9 14.03 Collecting tree-sitter-embedded-template>=0.25.0 (from tree-sitter-language-pack<1,>=0.9->ai-documentation-agent==0.3.0)
+#9 14.06   Downloading tree_sitter_embedded_template-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.3 kB)
+#9 14.10 Collecting tree-sitter-yaml>=0.7.2 (from tree-sitter-language-pack<1,>=0.9->ai-documentation-agent==0.3.0)
+#9 14.13   Downloading tree_sitter_yaml-0.7.2-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+#9 14.20 Collecting click>=7.0 (from uvicorn<1,>=0.27->uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 14.23   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 14.33 Collecting httptools>=0.8.0 (from uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 14.36   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#9 14.49 Collecting uvloop>=0.15.1 (from uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 14.52   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#9 14.71 Collecting watchfiles>=0.20 (from uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 14.74   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#9 15.04 Collecting websockets>=13.0 (from uvicorn[standard]<1,>=0.27->ai-documentation-agent==0.3.0)
+#9 15.07   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#9 15.16 Collecting attrs>=22.2.0 (from jsonschema<5.0.0,>=4.26.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 15.19   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#9 15.24 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema<5.0.0,>=4.26.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 15.27   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#9 15.35 Collecting referencing>=0.28.4 (from jsonschema<5.0.0,>=4.26.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 15.38   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#9 15.96 Collecting rpds-py>=0.25.0 (from jsonschema<5.0.0,>=4.26.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 16.00   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#9 16.05 Collecting pathable<0.7.0,>=0.6.0 (from jsonschema-path<0.6.0,>=0.5.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 16.09   Downloading pathable-0.6.0-py3-none-any.whl.metadata (7.2 kB)
+#9 16.22 Collecting rfc3339-validator (from openapi-schema-validator<0.10.0,>=0.9.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 16.25   Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl.metadata (1.5 kB)
+#9 16.58 Collecting six (from rfc3339-validator->openapi-schema-validator<0.10.0,>=0.9.0->openapi-spec-validator<1,>=0.7->ai-documentation-agent==0.3.0)
+#9 16.61   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#9 16.66 Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+#9 16.72 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#9 16.76 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 16.80 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 16.87 Downloading openapi_spec_validator-0.9.0-py3-none-any.whl (50 kB)
+#9 16.92 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 17.00 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 17.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 11.9 MB/s eta 0:00:00
+#9 17.24 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#9 17.28 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#9 17.31 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+#9 17.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 18.1 MB/s eta 0:00:00
+#9 17.43 Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+#9 17.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 11.0 MB/s eta 0:00:00
+#9 17.90 Downloading tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (635 kB)
+#9 17.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 635.4/635.4 kB 12.1 MB/s eta 0:00:00
+#9 18.01 Downloading tree_sitter_language_pack-0.13.0-cp310-abi3-manylinux2014_x86_64.whl (20.0 MB)
+#9 19.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.0/20.0 MB 13.6 MB/s eta 0:00:00
+#9 19.55 Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+#9 19.58 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#9 19.62 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 19.66 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 19.69 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 19.74 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 19.79 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#9 19.83    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 14.3 MB/s eta 0:00:00
+#9 19.87 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 19.90 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#9 19.94 Downloading jsonschema_path-0.5.0-py3-none-any.whl (24 kB)
+#9 19.97 Downloading lazy_object_proxy-1.13.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (72 kB)
+#9 20.02 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 20.05 Downloading openapi_schema_validator-0.9.0-py3-none-any.whl (19 kB)
+#9 20.09 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#9 20.12 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#9 20.17 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 20.21 Downloading tree_sitter_c_sharp-0.24.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (450 kB)
+#9 20.28 Downloading tree_sitter_embedded_template-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (18 kB)
+#9 20.32 Downloading tree_sitter_yaml-0.7.2-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (91 kB)
+#9 20.36 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 20.40 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 20.43 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#9 20.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 13.4 MB/s eta 0:00:00
+#9 20.81 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#9 20.89 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#9 20.95 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 20.99 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#9 21.03 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#9 21.07 Downloading pathable-0.6.0-py3-none-any.whl (18 kB)
+#9 21.11 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#9 21.14 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+#9 21.21 Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl (3.5 kB)
+#9 21.24 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#9 21.50 Building wheels for collected packages: ai-documentation-agent
+#9 21.51   Building wheel for ai-documentation-agent (pyproject.toml): started
+#9 22.16   Building wheel for ai-documentation-agent (pyproject.toml): finished with status 'done'
+#9 22.17   Created wheel for ai-documentation-agent: filename=ai_documentation_agent-0.3.0-py3-none-any.whl size=71587 sha256=f3ae8e1929d7824e874217325da73404076b7164b008469efad8e1cbce354986
+#9 22.17   Stored in directory: /tmp/pip-ephem-wheel-cache-oq00jk6b/wheels/7f/5c/67/61a4ca28ccbc7df61f55a044560f100aa81c66ef20585de495
+#9 22.17 Successfully built ai-documentation-agent
+#9 22.41 Installing collected packages: websockets, uvloop, typing-extensions, tree-sitter-yaml, tree-sitter-embedded-template, tree-sitter-c-sharp, tree-sitter, six, rpds-py, PyYAML, python-multipart, python-dotenv, pathable, MarkupSafe, lazy-object-proxy, idna, httptools, h11, click, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, tree-sitter-language-pack, sqlalchemy, rfc3339-validator, referencing, pydantic-core, opentelemetry-api, Jinja2, httpcore, anyio, watchfiles, starlette, pydantic, jsonschema-specifications, jsonschema-path, httpx, pydantic-settings, jsonschema, fastapi, openapi-schema-validator, openapi-spec-validator, ai-documentation-agent
+#9 38.06 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.4 ai-documentation-agent-0.3.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 click-8.5.1 fastapi-0.168.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 jsonschema-4.26.0 jsonschema-path-0.5.0 jsonschema-specifications-2025.9.1 lazy-object-proxy-1.13.1 openapi-schema-validator-0.9.0 openapi-spec-validator-0.9.0 opentelemetry-api-1.46.1 pathable-0.6.0 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 python-dotenv-1.2.4 python-multipart-0.0.34 referencing-0.37.0 rfc3339-validator-0.1.4 rpds-py-2026.9.1 six-1.17.0 sqlalchemy-2.1.10 starlette-1.10.0 tree-sitter-0.25.2 tree-sitter-c-sharp-0.24.0 tree-sitter-embedded-template-0.25.0 tree-sitter-language-pack-0.13.0 tree-sitter-yaml-0.7.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#9 38.06 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 38.79 
+#9 38.79 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 38.79 [notice] To update, run: pip install --upgrade pip
+#9 DONE 44.3s
+
+#10 [backend runtime 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [backend runtime 3/4] COPY --from=builder /install /usr/local
+#11 DONE 4.2s
+
+#12 [backend runtime 4/4] RUN addgroup --system ada && adduser --system --ingroup ada ada && mkdir -p /app/storage && chown -R ada:ada /app/storage
+#12 DONE 1.7s
+
+#13 [backend] exporting to image
+#13 exporting layers
+#13 exporting layers 4.0s done
+#13 writing image sha256:218384473a21c3b415d53cccd94db9aae983f53ba13fa88ea66547f0e5f95457 0.1s done
+#13 naming to docker.io/library/agent-de-documentation-automatique-backend
+#13 naming to docker.io/library/agent-de-documentation-automatique-backend 0.2s done
+#13 DONE 4.8s
+2026/12/13 15:44:41 http2: server: error reading preface from client //./pipe/docker_engine: file has already been closed
+2026/12/13 15:44:42 http2: server: error reading preface from client //./pipe/docker_engine: file has already been closed
+
+#14 [frontend internal] load build definition from Dockerfile
+#14 transferring dockerfile: 413B 0.0s done
+#14 DONE 0.2s
+
+#15 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
+#15 ...
+
+#16 [frontend auth] library/nginx:pull token for registry-1.docker.io
+#16 DONE 0.0s
+
+#17 [frontend auth] library/node:pull token for registry-1.docker.io
+#17 DONE 0.0s
+
+#18 [frontend internal] load metadata for docker.io/library/node:20-alpine
+#18 ...
+
+#15 [frontend internal] load metadata for docker.io/library/nginx:1.27-alpine
+#15 DONE 1.6s
+
+#18 [frontend internal] load metadata for docker.io/library/node:20-alpine
+#18 DONE 4.5s
+
+#19 [frontend internal] load .dockerignore
+#19 transferring context: 87B 0.0s done
+#19 DONE 0.1s
+
+#20 [frontend runtime 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#20 DONE 0.0s
+
+#21 [frontend build 1/6] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#21 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#21 CACHED
+
+#22 [frontend internal] load build context
+#22 transferring context: 340.02kB 0.1s done
+#22 DONE 0.1s
+
+#20 [frontend runtime 1/3] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#20 CACHED
+
+#23 [frontend build 2/6] WORKDIR /web
+#23 DONE 0.1s
+
+#24 [frontend runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#24 DONE 0.1s
+
+#25 [frontend build 3/6] COPY package*.json ./
+#25 DONE 0.1s
+
+#26 [frontend build 4/6] RUN npm ci
+#26 10.94 npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+#26 42.38 
+#26 42.38 added 441 packages, and audited 442 packages in 42s
+#26 42.38 
+#26 42.38 120 packages are looking for funding
+#26 42.38   run `npm fund` for details
+#26 42.53 
+#26 42.53 12 vulnerabilities (2 low, 4 moderate, 4 high, 2 critical)
+#26 42.53 
+#26 42.53 To address issues that do not require attention, run:
+#26 42.53   npm audit fix
+#26 42.53 
+#26 42.53 To address all issues (including breaking changes), run:
+#26 42.53   npm audit fix --force
+#26 42.53 
+#26 42.53 Run `npm audit` for details.
+#26 42.54 npm notice
+#26 42.54 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#26 42.54 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#26 42.54 npm notice To update run: npm install -g npm@12.2.3
+#26 42.54 npm notice
+#26 DONE 67.6s
+
+#27 [frontend build 5/6] COPY . .
+#27 DONE 1.9s
+
+#28 [frontend build 6/6] RUN npm run build
+#28 2.431 
+#28 2.431 > ai-documentation-agent-ui@0.1.0 build
+#28 2.431 > tsc -b && vite build
+#28 2.431 
+#28 12.25 vite v5.4.21 building for production...
+#28 12.39 transforming...
+#28 52.90 ✓ 3334 modules transformed.
+#28 55.00 rendering chunks...
+#28 56.58 computing gzip size...
+#28 56.71 dist/index.html                                                     0.37 kB │ gzip:   0.27 kB
+#28 56.71 dist/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff       5.62 kB
+#28 56.71 dist/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff       5.62 kB
+#28 56.71 dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff     5.77 kB
+#28 56.71 dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff     5.82 kB
+#28 56.71 dist/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2      5.87 kB
+#28 56.71 dist/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2      6.04 kB
+#28 56.71 dist/assets/ibm-plex-sans-vietnamese-400-normal-fK1oJ5dG.woff       6.39 kB
+#28 56.72 dist/assets/ibm-plex-sans-vietnamese-600-normal-DgdngZtN.woff       6.58 kB
+#28 56.72 dist/assets/ibm-plex-sans-vietnamese-500-normal-BEb3_waV.woff       6.59 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2    6.91 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2    6.97 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff         7.20 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff         7.21 kB
+#28 56.72 dist/assets/ibm-plex-sans-vietnamese-400-normal-DG4YqDda.woff2      8.20 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2        8.36 kB
+#28 56.72 dist/assets/ibm-plex-sans-vietnamese-500-normal-e4dixQRQ.woff2      8.42 kB
+#28 56.72 dist/assets/ibm-plex-sans-vietnamese-600-normal-DpPYBSTl.woff2      8.46 kB
+#28 56.72 dist/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2        8.46 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-400-normal-D9ESIMu3.woff            8.76 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-500-normal-CuWXN6rf.woff            9.15 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-600-normal-D-CqTdkO.woff            9.22 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-400-normal-_efipK4i.woff2           9.94 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-400-normal-Dsrv2Tcn.woff    10.29 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-600-normal-DzTrcv_p.woff2          10.37 kB
+#28 56.72 dist/assets/ibm-plex-sans-greek-500-normal-JMMifIXV.woff2          10.38 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-500-normal-DB5PtV2g.woff    10.59 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-600-normal-Bz0x94Yp.woff    10.62 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff       11.77 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff       11.77 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-400-normal-g30qAdWV.woff2   12.15 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-600-normal-DUMzJB7m.woff2   12.30 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-ext-500-normal-Cs5J6C77.woff2   12.31 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff           13.14 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff           13.16 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2      13.35 kB
+#28 56.72 dist/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2      13.43 kB
+#28 56.72 dist/assets/ibm-plex-sans-cyrillic-400-normal-BTotfTJu.woff        13.51 kB
+#28 56.73 dist/assets/ibm-plex-sans-cyrillic-500-normal-ByOcLdNv.woff        13.86 kB
+#28 56.73 dist/assets/ibm-plex-sans-cyrillic-600-normal-BGq0mW3O.woff        13.89 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-400-normal-RBey6euL.woff       14.36 kB
+#28 56.73 dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2          14.71 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-500-normal-D0aIdm-b.woff       14.74 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-600-normal-DIrixKbi.woff       14.77 kB
+#28 56.73 dist/assets/ibm-plex-sans-cyrillic-400-normal-DZqxrq2p.woff2       14.80 kB
+#28 56.73 dist/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2          14.89 kB
+#28 56.73 dist/assets/ibm-plex-sans-cyrillic-500-normal-CocWQlwt.woff2       15.00 kB
+#28 56.73 dist/assets/ibm-plex-sans-cyrillic-600-normal-71GNu3SW.woff2       15.04 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-400-normal-C5H60-Va.woff2      15.98 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-600-normal-DOrvGEcy.woff2      16.45 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-ext-500-normal-DakdToA3.woff2      16.46 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff           22.10 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2          22.59 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff           23.88 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff           23.92 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2          24.18 kB
+#28 56.73 dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2          24.25 kB
+#28 56.73 dist/assets/index-CnFMmmo9.css                                     36.84 kB │ gzip:   7.45 kB
+#28 56.73 dist/assets/channel-77oFhm-M.js                                     0.12 kB │ gzip:   0.13 kB
+#28 56.73 dist/assets/chunk-2Q5K7J3B-DJiGL8FU.js                              0.19 kB │ gzip:   0.16 kB
+#28 56.73 dist/assets/chunk-XXDRQBXY-DmCD2zpV.js                              0.23 kB │ gzip:   0.21 kB
+#28 56.73 dist/assets/chunk-JWPE2WC7-DbsqQeSJ.js                              0.30 kB │ gzip:   0.20 kB
+#28 56.73 dist/assets/chunk-5VM5RSS4-Bv1FqwXz.js                              0.37 kB │ gzip:   0.27 kB
+#28 56.73 dist/assets/stateDiagram-v2-MP3YSRHH-C7hJSmjN.js                    0.43 kB │ gzip:   0.30 kB
+#28 56.73 dist/assets/classDiagram-ZZMXUADV-BJmFOSam.js                       0.47 kB │ gzip:   0.32 kB
+#28 56.73 dist/assets/classDiagram-v2-VYDZK3BY-BJmFOSam.js                    0.47 kB │ gzip:   0.32 kB
+#28 56.73 dist/assets/chunk-POPQ4Y6H-DCSND0aR.js                              0.53 kB │ gzip:   0.38 kB
+#28 56.73 dist/assets/swimlanesDiagram-VR7AAH4N-BUDqoFMz.js                   0.55 kB │ gzip:   0.37 kB
+#28 56.73 dist/assets/infoDiagram-27XIBGKW-Bd1Xx_vC.js                        0.59 kB │ gzip:   0.41 kB
+#28 56.73 dist/assets/sizeCapture-INFHLROL-A7yJXG9W.js                        1.00 kB │ gzip:   0.56 kB
+#28 56.73 dist/assets/railroadDiagram-O6MQD6OU-DUCP1gmf.js                    1.61 kB │ gzip:   0.76 kB
+#28 56.73 dist/assets/abnfDiagram-VCTEODGH-CEYC7GmR.js                        1.81 kB │ gzip:   0.89 kB
+#28 56.73 dist/assets/chunk-F27PBJKO-BEMjaFjs.js                              1.86 kB │ gzip:   0.82 kB
+#28 56.73 dist/assets/pegDiagram-XKGWAZYB-cOIVCW1K.js                         1.96 kB │ gzip:   0.92 kB
+#28 56.73 dist/assets/ebnfDiagram-PWID7BFC-HB3SPl4z.js                        2.01 kB │ gzip:   0.88 kB
+#28 56.73 dist/assets/diagram-Z3DM3KII-Dq4e7_af.js                            4.24 kB │ gzip:   1.86 kB
+#28 56.73 dist/assets/pieDiagram-E7YTZNPT-DSeL8NRf.js                         5.14 kB │ gzip:   2.19 kB
+#28 56.73 dist/assets/diagram-UQ7AKVKN-D_Kr4QEC.js                            6.22 kB │ gzip:   2.68 kB
+#28 56.73 dist/assets/diagram-S7CK7UJ4-CsMlLf7n.js                            8.29 kB │ gzip:   3.72 kB
+#28 56.73 dist/assets/cynefinDiagram-5FMLGOSQ-vcwan3yx.js                    10.08 kB │ gzip:   3.63 kB
+#28 56.73 dist/assets/stateDiagram-D77RDMKH-TMd6kglE.js                      10.36 kB │ gzip:   3.62 kB
+#28 56.73 dist/assets/diagram-VSXAHHWV-Dgmj87Az.js                           10.82 kB │ gzip:   4.17 kB
+#28 56.73 dist/assets/dagre-GXQ25YYZ-B8I0TxMG.js                             11.14 kB │ gzip:   4.18 kB
+#28 56.73 dist/assets/chunk-SVP7TREG-C6V-Odt0.js                             15.76 kB │ gzip:   4.43 kB
+#28 56.73 dist/assets/diagram-VX7I27RA-BFm-R1FN.js                           16.42 kB │ gzip:   5.85 kB
+#28 56.73 dist/assets/ishikawaDiagram-5VMMS53U-CFr1o0id.js                   17.56 kB │ gzip:   6.68 kB
+#28 56.73 dist/assets/kanban-definition-UXKFOSKX-D9VRk6Bu.js                 20.70 kB │ gzip:   7.29 kB
+#28 56.73 dist/assets/mindmap-definition-YA3MSWOX-6c6yEf76.js                23.36 kB │ gzip:   7.89 kB
+#28 56.73 dist/assets/journeyDiagram-3NMN7TZE-e4vnhGDG.js                    23.55 kB │ gzip:   8.35 kB
+#28 56.73 dist/assets/wardleyDiagram-VM6X3IG4-qrUrdB19.js                    26.10 kB │ gzip:   6.94 kB
+#28 56.73 dist/assets/gitGraphDiagram-WWUBYQGX-BmZZBUVp.js                   29.94 kB │ gzip:   8.87 kB
+#28 56.73 dist/assets/erDiagram-RLTQ6QDP-BG7X41B7.js                         30.92 kB │ gzip:  10.63 kB
+#28 56.73 dist/assets/requirementDiagram-BXWQKSXE-Cg017tdU.js                31.20 kB │ gzip:   9.82 kB
+#28 56.73 dist/assets/timeline-definition-24CTP7MA-CxkutP2K.js               31.33 kB │ gzip:  10.42 kB
+#28 56.73 dist/assets/quadrantDiagram-AXDQQJYC-WEgbpXmk.js                   34.42 kB │ gzip:  10.10 kB
+#28 56.73 dist/assets/layout-Dkn5jS_Y.js                                     35.43 kB │ gzip:  12.75 kB
+#28 56.73 dist/assets/chunk-IMKFNOWR-CNed_Zal.js                             38.56 kB │ gzip:  12.66 kB
+#28 56.73 dist/assets/sankeyDiagram-P5KCCOFB-DeH2KGHT.js                     40.10 kB │ gzip:  15.14 kB
+#28 56.73 dist/assets/d3-scale-DlYbYB9H.js                                   41.33 kB │ gzip:  15.14 kB
+#28 56.73 dist/assets/vennDiagram-4TSXK5OY-B7Ia-fyd.js                       42.37 kB │ gzip:  15.80 kB
+#28 56.73 dist/assets/blockDiagram-I7D4REHJ-DLo07cAa.js                      43.13 kB │ gzip:  13.91 kB
+#28 56.73 dist/assets/xychartDiagram-S5SC5T6Z-MPqcwXpc.js                    43.15 kB │ gzip:  12.09 kB
+#28 56.73 dist/assets/chunk-TICWLB2K-d7FwTd2N.js                             49.30 kB │ gzip:  15.78 kB
+#28 56.73 dist/assets/ganttDiagram-EL5Y4UJY-Bg0ObK1G.js                      52.20 kB │ gzip:  17.88 kB
+#28 56.73 dist/assets/flowDiagram-HODETNUW-nHLE_T5k.js                       62.60 kB │ gzip:  20.04 kB
+#28 56.73 dist/assets/c4Diagram-7LVT6UL2-YBFEZ-XH.js                         65.55 kB │ gzip:  18.83 kB
+#28 56.73 dist/assets/cose-bilkent-JH36ORCC-B1M5Fop5.js                      81.55 kB │ gzip:  22.44 kB
+#28 56.73 dist/assets/swimlanes-42K2YHIH-BK9ztzdL.js                        117.13 kB │ gzip:  42.84 kB
+#28 56.73 dist/assets/sequenceDiagram-WJ2MYXX4-C3LlLGjn.js                  117.42 kB │ gzip:  31.26 kB
+#28 56.73 dist/assets/architectureDiagram-5GKGNRK7-CJoHva7W.js              151.81 kB │ gzip:  43.18 kB
+#28 56.73 dist/assets/katex-C5jXJg4s.js                                     258.49 kB │ gzip:  77.57 kB
+#28 56.73 dist/assets/index-BXFWaAbc.js                                     388.57 kB │ gzip: 124.38 kB
+#28 56.73 dist/assets/cytoscape.esm-DgFJg4rT.js                             443.93 kB │ gzip: 142.40 kB
+#28 56.73 dist/assets/mermaid.core--8LTFnrL.js                              676.66 kB │ gzip: 165.26 kB
+#28 56.73 dist/assets/cynefin-OW5HDTMX-DqdOoBrU.js                          690.59 kB │ gzip: 155.09 kB
+#28 56.74 ✓ built in 44.42s
+#28 DONE 57.5s
+
+#29 [frontend runtime 3/3] COPY --from=build /web/dist /usr/share/nginx/html
+#29 DONE 0.3s
+
+#30 [frontend] exporting to image
+#30 exporting layers
+#30 exporting layers 0.2s done
+#30 writing image sha256:811731c3e715ee2fab7c3389d298f638c49ce3175a08f2343043c6464f1ce389 0.0s done
+#30 naming to docker.io/library/agent-de-documentation-automatique-frontend 0.0s done
+#30 DONE 0.3s
+ Network agent-de-documentation-automatique_default  Creating
+ Network agent-de-documentation-automatique_default  Created
+ Volume "agent-de-documentation-automatique_ada_storage"  Creating
+ Volume "agent-de-documentation-automatique_ada_storage"  Created
+ Container agent-de-documentation-automatique-backend-1  Creating
+ Container agent-de-documentation-automatique-backend-1  Created
+ Container agent-de-documentation-automatique-frontend-1  Creating
+ Container agent-de-documentation-automatique-frontend-1  Created
+ Container agent-de-documentation-automatique-backend-1  Starting
+ Container agent-de-documentation-automatique-backend-1  Started
+ Container agent-de-documentation-automatique-backend-1  Waiting
+ Container agent-de-documentation-automatique-backend-1  Healthy
+ Container agent-de-documentation-automatique-frontend-1  Starting
+ Container agent-de-documentation-automatique-frontend-1  Started
+ Container agent-de-documentation-automatique-frontend-1  Waiting
+ Container agent-de-documentation-automatique-backend-1  Waiting
+ Container agent-de-documentation-automatique-backend-1  Healthy
+ Container agent-de-documentation-automatique-frontend-1  Healthy

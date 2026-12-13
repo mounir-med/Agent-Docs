@@ -1,0 +1,172 @@
+FastAPI sample — __tests__/repositories/test_AuthorRepository.py
+from sqlalchemy.orm import Session
+from unittest import TestCase
+from unittest.mock import create_autospec, patch
+
+from repositories.AuthorRepository import AuthorRepository
+
+
+class TestAuthorRepository(TestCase):
+    session: Session
+    authorRepository: AuthorRepository
+
+    def setUp(self):
+        super().setUp()
+        self.session = create_autospec(Session)
+        self.authorRepository = AuthorRepository(
+            self.session
+        )
+
+    @patch("models.AuthorModel.Author", autospec=True)
+    def test_create(self, Author):
+        author = Author(name="JK Rowling")
+        self.authorRepository.create(author)
+
+        # Should call add method on Session
+        self.session.add.assert_called_once_with(author)
+
+    @patch("models.AuthorModel.Author", autospec=True)
+    def test_delete(self, Author):
+        author = Author(id=1)
+        self.authorRepository.delete(author)
+
+        # Should call delete method on Session
+        self.session.delete.assert_called_once_with(author)
+
+    @patch("models.AuthorModel.Author", autospec=True)
+    def test_get(self, Author):
+        author = Author(id=1)
+        self.authorRepository.get(author)
+
+        # Should call get method on Session
+        self.session.get.assert_called_once()
+
+    @patch("models.AuthorModel.Author", autospec=True)
+    def test_list(self, Author):
+        self.authorRepository.list(None, 100, 0)
+
+        # Should call query method on Session
+        self.session.query.assert_called_once()
+
+        self.authorRepository.list("Stephen Knight", 100, 0)
+
+        # Should call filter_by method on QueryResponse
+        self.session.query(
+            Author
+        ).filter_by.assert_called_once_with(
+            name="Stephen Knight"
+        )
+
+    @patch("models.AuthorModel.Author", autospec=True)
+    def test_update(self, Author):
+        author = Author(name="Ray Dalio")
+        self.authorRepository.update(id=1, author=author)
+
+        # Should call merge method on Session
+        self.session.merge.assert_called_once_with(author)
+FastAPI sample — __tests__/repositories/test_BookRepository.py
+from sqlalchemy.orm import Session
+from unittest import TestCase
+from unittest.mock import create_autospec, patch
+
+from repositories.BookRepository import BookRepository
+
+
+class TestBookRepository(TestCase):
+    session: Session
+    bookRepository: BookRepository
+
+    def setUp(self):
+        super().setUp()
+        self.session = create_autospec(Session)
+        self.bookRepository = BookRepository(self.session)
+
+    @patch("models.BookModel.Book", autospec=True)
+    def test_create(self, Book):
+        book = Book(
+            name="Harry Potter and The Order of Phoenix"
+        )
+        self.bookRepository.create(book)
+
+        # Should call add method on Session
+        self.session.add.assert_called_once_with(book)
+
+    @patch("models.BookModel.Book", autospec=True)
+    def test_delete(self, Book):
+        book = Book(id=1)
+        self.bookRepository.delete(book)
+
+        # Should call delete method on Session
+        self.session.delete.assert_called_once_with(book)
+
+    @patch("models.BookModel.Book", autospec=True)
+    def test_get(self, Book):
+        book = Book(id=1)
+        self.bookRepository.get(book)
+
+        # Should call get method on Session
+        self.session.get.assert_called_once()
+
+    @patch("models.BookModel.Book", autospec=True)
+    def test_list(self, Book):
+        self.bookRepository.list(None, 100, 0)
+
+        # Should call query method on Session
+        self.session.query.assert_called_once()
+
+        self.bookRepository.list("Peaky Blinders", 100, 0)
+
+        # Should call filter_by method on QueryResponse
+        self.session.query(
+            Book
+        ).filter_by.assert_called_once_with(
+            name="Peaky Blinders"
+        )
+
+    @patch("models.BookModel.Book", autospec=True)
+    def test_update(self, Book):
+        book = Book(name="The Wealth of Nations")
+        self.bookRepository.update(id=1, book=book)
+
+        # Should call merge method on Session
+        self.session.merge.assert_called_once_with(book)
+React + TypeScript sample — src/App.tsx
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+
+export function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+export function WrappedApp() {
+  return (
+    <HashRouter>
+      <App />
+    </HashRouter>
+  );
+}
+React + TypeScript sample — src/pages/Home.tsx
+function Home() {
+  return <h1>Hello World</h1>;
+}
+
+export default Home;
+React + TypeScript sample — src/pages/NotFound.tsx
+import { Link } from 'react-router-dom';
+
+function NotFound() {
+  return (
+    <>
+      <h1>Not Found</h1>
+      <Link to="/">GO HOME</Link>
+    </>
+  );
+}
+
+export default NotFound;

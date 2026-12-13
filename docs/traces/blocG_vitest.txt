@@ -1,0 +1,30 @@
+
+> ai-documentation-agent-ui@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 C:/Users/PC/Desktop/Agent-de-documentation-automatique/frontend
+
+ ✓ src/labels.test.ts (3 tests) 8ms
+stderr | src/components/AgentsPage.test.tsx > multi-agent page > shows the pipeline and an empty state before any run
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/App.test.tsx > application navigation > renders real dashboard metrics and the project empty state
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AgentsPage.test.tsx (5 tests) 1466ms
+   ✓ multi-agent page > shows the pipeline and an empty state before any run 367ms
+   ✓ multi-agent page > runs the workflow and displays results, verification, trace and documents 603ms
+ ✓ src/App.test.tsx (7 tests) 3054ms
+   ✓ application navigation > renders real dashboard metrics and the project empty state 566ms
+   ✓ application navigation > loads real project rows and links to the project view 405ms
+   ✓ application navigation > starts an analysis, polls its persisted state, and refreshes the project 1037ms
+   ✓ application navigation > previews a documentation version and restores it through the API 324ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  17:40:58
+   Duration  28.33s (transform 1.11s, setup 9.63s, collect 6.31s, tests 4.53s, environment 33.54s, prepare 20.31s)
+

@@ -1,14 +1,77 @@
 {
-  "cases_total": 24,
-  "cases_measured": 15,
+  "cases_total": 27,
+  "cases_measured": 27,
+  "source_cases_measured": 14,
+  "archive_cases_measured": 9,
+  "regression_cases_measured": 4,
+  "regression_test_output": "....                                                                     [100%]\n4 passed, 12 deselected in 6.62s",
+  "archive_details": [
+    {
+      "id": "edge_zip_traversal",
+      "status": 400
+    },
+    {
+      "id": "edge_encrypted_archive",
+      "status": 400
+    },
+    {
+      "id": "edge_special_file",
+      "status": 400
+    },
+    {
+      "id": "edge_invalid_zip",
+      "status": 400
+    },
+    {
+      "id": "edge_empty_zip",
+      "status": 200,
+      "files": 0
+    },
+    {
+      "id": "edge_exotic_filename",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_zero_byte_file",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_invalid_syntax",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_relative_dotdot",
+      "status": 200,
+      "files": 1
+    }
+  ],
   "routes_precision": 1.0,
   "routes_recall": 1.0,
   "symbols_fraction": 1.0,
+  "frameworks_fraction": 1.0,
+  "frameworks_expected": [
+    "Express",
+    "FastAPI",
+    "React",
+    "Vite"
+  ],
+  "frameworks_found": [
+    "Django",
+    "Express",
+    "FastAPI",
+    "Flask",
+    "Node.js",
+    "React",
+    "Vite"
+  ],
   "verifier_score_mean": 100.0,
-  "analysis_ms_mean": 6.779080000706017,
+  "analysis_ms_mean": 69.28491428386353,
   "required_documents_fraction": 1.0,
   "workflow_success_rate": 1.0,
-  "workflow_cases": 15,
+  "workflow_cases": 14,
   "details": [
     {
       "id": "fixture",
@@ -26,9 +89,13 @@
       ],
       "symbols_expected": 6,
       "symbols_found": 6,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "FastAPI"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 50.91,
+      "analysis_ms": 608.603,
       "warnings": []
     },
     {
@@ -47,9 +114,13 @@
       ],
       "symbols_expected": 1,
       "symbols_found": 1,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "FastAPI"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 3.468,
+      "analysis_ms": 6.091,
       "warnings": []
     },
     {
@@ -68,9 +139,13 @@
       ],
       "symbols_expected": 1,
       "symbols_found": 1,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "Flask"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.975,
+      "analysis_ms": 4.595,
       "warnings": []
     },
     {
@@ -89,11 +164,15 @@
       ],
       "symbols_expected": 1,
       "symbols_found": 1,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "Django"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 3.065,
+      "analysis_ms": 2.482,
       "warnings": [
-        "urls.py:3: route Django détectée; les méthodes HTTP de la vue ne sont pas déductibles statiquement."
+        "urls.py:5: route Django détectée; les méthodes HTTP de la vue ne sont pas déductibles statiquement."
       ]
     },
     {
@@ -112,9 +191,13 @@
       ],
       "symbols_expected": 0,
       "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "Express"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 6.206,
+      "analysis_ms": 5.593,
       "warnings": []
     },
     {
@@ -133,9 +216,11 @@
       ],
       "symbols_expected": 0,
       "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 4.881,
+      "analysis_ms": 6.688,
       "warnings": []
     },
     {
@@ -144,9 +229,11 @@
       "routes_found": [],
       "symbols_expected": 2,
       "symbols_found": 2,
+      "frameworks_expected": [],
+      "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 5.561,
+      "analysis_ms": 7.116,
       "warnings": []
     },
     {
@@ -165,9 +252,13 @@
       ],
       "symbols_expected": 1,
       "symbols_found": 1,
+      "frameworks_expected": [],
+      "frameworks_found": [
+        "FastAPI"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 4.176,
+      "analysis_ms": 4.291,
       "warnings": []
     },
     {
@@ -176,9 +267,11 @@
       "routes_found": [],
       "symbols_expected": 1,
       "symbols_found": 1,
+      "frameworks_expected": [],
+      "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 3.187,
+      "analysis_ms": 2.257,
       "warnings": []
     },
     {
@@ -187,9 +280,11 @@
       "routes_found": [],
       "symbols_expected": 0,
       "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
       "verification_score": null,
       "workflow": "failed",
-      "analysis_ms": 1.658,
+      "analysis_ms": 1.651,
       "warnings": []
     },
     {
@@ -198,86 +293,365 @@
       "routes_found": [],
       "symbols_expected": 0,
       "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.473,
+      "analysis_ms": 2.453,
       "warnings": [
         "Syntaxe Python non analysée dans bad.py à la ligne 1"
       ]
     },
     {
-      "id": "regression_1_before_after",
+      "id": "reel-1",
       "routes_expected": [
         [
+          "DELETE",
+          "/v1/authors/{id}"
+        ],
+        [
+          "DELETE",
+          "/v1/books/{id}"
+        ],
+        [
+          "DELETE",
+          "/v1/books/{id}/authors/{author_id}"
+        ],
+        [
           "GET",
-          "/items"
+          "/v1/authors/"
+        ],
+        [
+          "GET",
+          "/v1/authors/{id}"
+        ],
+        [
+          "GET",
+          "/v1/authors/{id}/books/"
+        ],
+        [
+          "GET",
+          "/v1/books/"
+        ],
+        [
+          "GET",
+          "/v1/books/{id}"
+        ],
+        [
+          "GET",
+          "/v1/books/{id}/authors/"
+        ],
+        [
+          "PATCH",
+          "/v1/authors/{id}"
+        ],
+        [
+          "PATCH",
+          "/v1/books/{id}"
+        ],
+        [
+          "POST",
+          "/v1/authors/"
+        ],
+        [
+          "POST",
+          "/v1/books/"
+        ],
+        [
+          "POST",
+          "/v1/books/{id}/authors/"
         ]
       ],
       "routes_found": [
         [
+          "DELETE",
+          "/v1/authors/{id}"
+        ],
+        [
+          "DELETE",
+          "/v1/books/{id}"
+        ],
+        [
+          "DELETE",
+          "/v1/books/{id}/authors/{author_id}"
+        ],
+        [
           "GET",
-          "/items"
+          "/v1/authors/"
+        ],
+        [
+          "GET",
+          "/v1/authors/{id}"
+        ],
+        [
+          "GET",
+          "/v1/authors/{id}/books/"
+        ],
+        [
+          "GET",
+          "/v1/books/"
+        ],
+        [
+          "GET",
+          "/v1/books/{id}"
+        ],
+        [
+          "GET",
+          "/v1/books/{id}/authors/"
+        ],
+        [
+          "PATCH",
+          "/v1/authors/{id}"
+        ],
+        [
+          "PATCH",
+          "/v1/books/{id}"
+        ],
+        [
+          "POST",
+          "/v1/authors/"
+        ],
+        [
+          "POST",
+          "/v1/books/"
+        ],
+        [
+          "POST",
+          "/v1/books/{id}/authors/"
         ]
       ],
-      "symbols_expected": 1,
-      "symbols_found": 1,
+      "symbols_expected": 9,
+      "symbols_found": 9,
+      "frameworks_expected": [
+        "FastAPI"
+      ],
+      "frameworks_found": [
+        "FastAPI"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.822,
+      "analysis_ms": 147.784,
       "warnings": []
     },
     {
-      "id": "regression_2_before_after",
+      "id": "reel-2",
       "routes_expected": [
         [
           "GET",
-          "/ping"
+          "/"
         ]
       ],
       "routes_found": [
         [
           "GET",
-          "/ping"
-        ]
-      ],
-      "symbols_expected": 1,
-      "symbols_found": 1,
-      "verification_score": 100,
-      "workflow": "completed",
-      "analysis_ms": 2.849,
-      "warnings": []
-    },
-    {
-      "id": "regression_3_before_after",
-      "routes_expected": [
-        [
-          "GET",
-          "/health"
-        ]
-      ],
-      "routes_found": [
-        [
-          "GET",
-          "/health"
+          "/"
         ]
       ],
       "symbols_expected": 0,
       "symbols_found": 0,
+      "frameworks_expected": [
+        "Express"
+      ],
+      "frameworks_found": [
+        "Express",
+        "Node.js"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.789,
+      "analysis_ms": 9.696,
       "warnings": []
     },
     {
-      "id": "regression_4_before_after",
+      "id": "reel-3",
       "routes_expected": [],
       "routes_found": [],
-      "symbols_expected": 2,
-      "symbols_found": 2,
+      "symbols_expected": 4,
+      "symbols_found": 4,
+      "frameworks_expected": [
+        "React",
+        "Vite"
+      ],
+      "frameworks_found": [
+        "Node.js",
+        "React",
+        "Vite"
+      ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 4.667,
+      "analysis_ms": 160.689,
       "warnings": []
+    },
+    {
+      "id": "edge_zip_traversal",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_rejected",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_encrypted_archive",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_rejected",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_special_file",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_rejected",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_invalid_zip",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_rejected",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_empty_zip",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_accepted",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_exotic_filename",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_accepted",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_zero_byte_file",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_accepted",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_invalid_syntax",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_accepted",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "edge_relative_dotdot",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "frameworks_expected": [],
+      "frameworks_found": [],
+      "verification_score": null,
+      "workflow": "archive_accepted",
+      "analysis_ms": null,
+      "warnings": []
+    },
+    {
+      "id": "regression_1_before_after",
+      "regression_mutation": "route_added",
+      "regression_expected": {
+        "before_routes": [
+          "GET /one"
+        ],
+        "after_routes": [
+          "GET /one",
+          "GET /two"
+        ],
+        "expected_change": "endpoint_added GET /two"
+      },
+      "workflow": "regression_verified"
+    },
+    {
+      "id": "regression_2_before_after",
+      "regression_mutation": "route_removed",
+      "regression_expected": {
+        "before_routes": [
+          "GET /old"
+        ],
+        "after_routes": [],
+        "expected_change": "endpoint_removed GET /old"
+      },
+      "workflow": "regression_verified"
+    },
+    {
+      "id": "regression_3_before_after",
+      "regression_mutation": "file_renamed",
+      "regression_expected": {
+        "before_files": [
+          "old.py"
+        ],
+        "after_files": [
+          "renamed.py"
+        ],
+        "expected_change": "removed old.py; added renamed.py"
+      },
+      "workflow": "regression_verified"
+    },
+    {
+      "id": "regression_4_before_after",
+      "regression_mutation": "dependency_changed",
+      "regression_expected": {
+        "before_files": {
+          "requirements.txt": "fastapi"
+        },
+        "after_files": {
+          "requirements.txt": "flask"
+        },
+        "expected_change": "modified requirements.txt"
+      },
+      "workflow": "regression_verified"
     }
   ]
 }

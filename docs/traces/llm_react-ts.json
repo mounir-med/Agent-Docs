@@ -1,0 +1,47 @@
+{
+  "project": "react-ts",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "completed",
+  "workflow_latency_ms": 209607.473,
+  "valid_json": 4,
+  "responses": [
+    {
+      "latency_ms": 103612.522,
+      "response": "{\n  \"project\": {\n    \"type\": \"web_application\",\n    \"confidence\": 0.9\n  },\n  \"files\": [\n    {\n      \"path\": \".eslintrc.cjs\",\n      \"role\": \"unknown\",\n      \"confidence\": 0.0\n    },\n    {\n      \"path\": \".gitignore\",\n      \"role\": \"unknown\",\n      \"confidence\": 0.0\n    },\n    {\n      \"path\": \".prettierrc.cjs\",\n      \"role\": \"unknown\",\n      \"confidence\": 0.0\n    },\n    {\n      \"path\": \"LICENSE\",\n      \"role\": \"unknown\",\n      \"confidence\": 0.0\n    },\n    {\n      \"path\": \"README.md\",\n      \"role\": \"documentation\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"index.html\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"package.json\",\n      \"role\": \"configuration\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"tsconfig.json\",\n      \"role\": \"configuration\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"tsconfig.node.json\",\n      \"role\": \"configuration\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"vite.config.ts\",\n      \"role\": \"configuration\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \".github/FUNDING.yml\",\n      \"role\": \"unknown\",\n      \"confidence\": 0.0\n    },\n    {\n      \"path\": \"src/App.test.tsx\",\n      \"role\": \"tests\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/App.tsx\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/index.css\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/main.tsx\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/setupTests.ts\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/vite-env.d.ts\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/pages/Home.tsx\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    },\n    {\n      \"path\": \"src/pages/NotFound.tsx\",\n      \"role\": \"frontend\",\n      \"confidence\": 0.9\n    }\n  ]\n}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 23124.927,
+      "response": "{\n  \"description\": \"Décrive les noms de fonctions extraites de sources TypeScript.\",\n  \"facts\": [\n    {\"name\": \"App\", \"kind\": \"function\", \"signature\": \"App()\", \"source\": \"src/App.tsx, ligne 5\", \"confidence\": \"high\"},\n    {\"name\": \"WrappedApp\", \"kind\": \"function\", \"signature\": \"WrappedApp()\", \"source\": \"src/App.tsx, ligne 14\", \"confidence\": \"high\"}\n  ],\n  \"uncertainties\": []\n}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 60749.831,
+      "response": "{\n  \"description\": \"Le code source extrait montre qu'il existe une fonction appelée Home dans le fichier Home.tsx situé dans les pages du dépôt.\",\n  \"facts\": [\n    {\"name\": \"Home\", \"kind\": \"function\"},\n    {\"signature\": \"Home()\"},\n    {\"file\": \"src/pages/Home.tsx\"},\n    {\"line\": 1}\n  ],\n  \"uncertainties\": [\n    \"Le niveau de confiance pour la présence du document Home.tsx est élevé, mais il n'est pas certain qu'il soit encore en ligne ou modifié récemment.\",\n    \"La documentation associée à la fonction Home n'est pas fournie, ce qui signifie que des détails spécifiques sur sa fonctionnalité et son usage peuvent être inaccessibles.\",\n    \"Bien que la signature de la fonction soit indiquée, cela ne garantit pas que la fonction est entièrement complète ou fonctionnelle.\",\n    \"Le niveau de confiance pour la signature de la fonction est élevé, mais il n'est pas certain qu'elle est exactement ce que l'auteur a initialement défini.\",\n    \"La documentation associée à la fonction Home n'est pas fournie, ce qui signifie que des détails spécifiques sur sa fonctionnalité et son usage peuvent être inaccessibles.\",\n    \"Il n'y a pas de mention de la présence de données ou de données d'entrée pour cette fonction Home.\",\n    \"Il n'y a pas de détails sur la structure interne ou les détails spécifiques de la fonction Home, si elle est structurée de manière particulière.\",\n    \"Bien que la signature de la fonction soit indiquée, cela ne garantit pas que la fonction est entièrement complète ou fonctionnelle.\"\n  ]\n}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 21105.285,
+      "response": "{\n  \"description\": \"Décrivants un symbole extrait de fichier source TypeScript pour une fonction NotFound dans le dossier pages.\",\n  \"facts\": [\n    {\"name\": \"NotFound\", \"kind\": \"function\", \"signature\": \"NotFound()\", \"file\": \"src/pages/NotFound.tsx\", \"line\": 3, \"confidence\": \"high\"},\n    {\"name\": \"src/pages/NotFound.tsx\", \"kind\": \"file\", \"confidence\": \"high\"}\n  ],\n  \"uncertainties\": []\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/classification.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/installation.md",
+    "docs/modules.md",
+    "modules/src/App.tsx.md",
+    "modules/src/pages/Home.tsx.md",
+    "modules/src/pages/NotFound.tsx.md"
+  ],
+  "warnings": [
+    "Contenu généré par IA identifié : 3 problème(s)"
+  ]
+}

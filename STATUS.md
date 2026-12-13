@@ -1,22 +1,18 @@
-# État du projet — version de travail 0.3.0
+# État du projet — version 0.3.1 en vérification finale
 
 Application locale d'inventaire et de documentation technique par analyse statique.
 
-## Dernières validations disponibles
+## Dernières validations locales
 
-- Backend : 68 tests réussis, 1 ignoré (`docs/traces/etape6_pytest_final.txt`).
-- Ruff : propre (`docs/traces/etape6_ruff.txt`).
-- mypy : commande réussie; les erreurs historiques de `app.main`, `app.scanner` et `app.multiagent.agents` sont temporairement ignorées dans la configuration.
-- Couverture : 80,37 % (`docs/traces/etape3_coverage_final.txt`), sous la cible de 95 %.
-- Frontend : 15 tests Vitest et build réussis à l’étape 0 (`docs/traces/etape0_npm_test.txt`, `etape0_build.txt`).
-- Évaluation : 24 cas déclarés, 15 cas mesurés; précision/rappel routes 1,0, fraction des symboles attendus 1,0, documents requis 1,0, score Vérificateur moyen 100/100 et taux workflow 1,0 (`docs/traces/final_eval.txt`).
-- Ollama : trois workflows terminés, cinq réponses JSON valides sur cinq; repli déterministe confirmé (`docs/semaine6.md`).
-- Docker : `docker compose config` valide; exécution conteneur bloquée par le démon Docker absent.
-
-## Fonctionnalités
-
-Scanner multi-langage, import ZIP sécurisé, API FastAPI, CLI `ada`, interface React, génération déterministe, workflow orchestré avec Analyste, API, Classificateur, Documentaliste et Vérificateur. La configuration par défaut n’appelle aucun LLM.
+- Backend : 75 tests réussis, 1 ignoré (`docs/traces/blocG_pytest.txt`).
+- Ruff : propre (`docs/traces/blocG_ruff.txt`).
+- mypy : 23 fichiers vérifiés sans erreur (`docs/traces/blocG_mypy.txt`).
+- Couverture du clone frais : 83,26 %, sous le seuil CI de 95 %; le contrôle échoue (`docs/traces/blocJ_coverage.txt`). Le workspace mesurait 83,59 % au bloc G.
+- Frontend : 15 tests Vitest, `npx tsc --noEmit` et build Vite réussis (`docs/traces/blocG_vitest.txt`, `blocG_tsc.txt`, `blocG_build.txt`).
+- Évaluation : 27 cas mesurés sur 27; `metrics.json` provient du clone frais (`docs/traces/blocJ_eval.txt`), détails et erreurs avant/après dans `docs/semaine2.md`.
+- Docker : healthchecks backend/frontend et parcours E2E terminés; score de vérification 100, 24 événements de trace et téléchargement de 11 fichiers (`docs/traces/blocG_e2e.txt`).
+- Ollama : 8/8 réponses JSON valides; workflow FastAPI `failed`, Express et React `completed`; React a 3 alertes (`docs/semaine6.md`).
 
 ## Limites à garder visibles
 
-La couverture n’atteint pas 95 %. Le typage mypy de trois modules historiques reste ignoré. Les cas de régression réutilisent les mêmes dossiers avant/après sans mutation; plusieurs contrats d’archive sont seulement déclaratifs. Le modèle a généré des affirmations spéculatives; les explications doivent être relues. Docker n’a pas été exécuté. L’application ne fournit ni authentification ni isolation multi-utilisateur.
+La couverture reste sous 95 %. Le statut GitHub Actions de ce commit n'a pas été observé et le commit n'a pas été poussé. Le LLM CPU est lent et ses workflows ne sont pas tous concluants. Le corpus réel est limité à trois petits dépôts totalisant 49 857 octets. L'application ne fournit pas d'authentification ni d'isolation multi-utilisateur.

@@ -4,8 +4,9 @@ import json
 import os
 import re
 from pathlib import Path
+from typing import Any, Literal, cast
 
-from .schemas import AnalysisResult
+from .schemas import AnalysisResult, Endpoint, Symbol
 
 SKIP = {
     ".git",
@@ -59,18 +60,18 @@ def scan(
     previous_snapshot: dict | None = None,
 ) -> dict:
     root = root.resolve()
-    files = []
-    symbols = []
-    endpoints = []
-    languages = {}
-    warnings = []
-    frameworks = set()
-    deps = set()
-    imports = []
-    scripts = {}
-    entry = []
+    files: list[dict[str, Any]] = []
+    symbols: list[dict[str, Any]] = []
+    endpoints: list[dict[str, Any]] = []
+    languages: dict[str, int] = {}
+    warnings: list[str] = []
+    frameworks: set[str] = set()
+    deps: set[str] = set()
+    imports: list[dict[str, Any]] = []
+    scripts: dict[str, Any] = {}
+    entry: list[str] = []
     depth_limit_reported = False
-    candidates = []
+    candidates: list[Path] = []
     visited_directories = 0
     stop_walk = False
     previous_files = {
@@ -78,9 +79,9 @@ def scan(
         for item in (previous_snapshot or {}).get("files", [])
         if isinstance(item, dict) and item.get("path")
     }
-    cached_symbols = {}
-    cached_endpoints = {}
-    cached_imports = {}
+    cached_symbols: dict[str, list[dict[str, Any]]] = {}
+    cached_endpoints: dict[str, list[dict[str, Any]]] = {}
+    cached_imports: dict[str, list[dict[str, Any]]] = {}
     for symbol in (previous_snapshot or {}).get("symbols", []):
         cached_symbols.setdefault(symbol.get("source", {}).get("file"), []).append(
             symbol
@@ -249,14 +250,15 @@ def scan(
         "removed_files": len(set(previous_files) - current_paths),
     }
     dependency_graph = _resolve_dependencies(files, imports)
+    _apply_fastapi_router_prefixes(root, files, endpoints)
     return AnalysisResult(
         languages=languages,
         frameworks=sorted(frameworks),
         dependencies=sorted(deps),
         entry_points=entry,
         files=files,
-        symbols=symbols,
-        endpoints=endpoints,
+        symbols=cast(list[Symbol], symbols),
+        endpoints=cast(list[Endpoint], endpoints),
         imports=imports,
         dependency_graph=dependency_graph,
         scripts=scripts,
@@ -265,11 +267,75 @@ def scan(
     ).model_dump()
 
 
+def _apply_fastapi_router_prefixes(
+    root: Path, files: list[dict[str, Any]], endpoints: list[dict[str, Any]]
+) -> None:
+    """Apply APIRouter prefixes to endpoints from routers included by the app."""
+    routers: dict[str, tuple[str, str]] = {}
+    included: set[str] = set()
+    for item in files:
+        if not item.get("path", "").endswith(".py"):
+            continue
+        source_path = str(item["path"])
+        try:
+            tree = ast.parse((root / source_path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            if isinstance(node.func, ast.Name) and node.func.id == "APIRouter":
+                variable = next(
+                    (
+                        target.id
+                        for statement in tree.body
+                        if isinstance(statement, ast.Assign)
+                        and isinstance(statement.value, ast.Call)
+                        and statement.value is node
+                        for target in statement.targets
+                        if isinstance(target, ast.Name)
+                    ),
+                    None,
+                )
+                prefix = next(
+                    (
+                        keyword.value.value
+                        for keyword in node.keywords
+                        if keyword.arg == "prefix"
+                        and isinstance(keyword.value, ast.Constant)
+                        and isinstance(keyword.value.value, str)
+                    ),
+                    "",
+                )
+                if variable and prefix:
+                    routers[variable] = (source_path, prefix)
+            if (
+                isinstance(node.func, ast.Attribute)
+                and node.func.attr == "include_router"
+                and node.args
+                and isinstance(node.args[0], ast.Name)
+            ):
+                included.add(node.args[0].id)
+
+    prefixes_by_file = {
+        source: prefix
+        for name, (source, prefix) in routers.items()
+        if name in included
+    }
+    for endpoint in endpoints:
+        endpoint_source = endpoint.get("source", {}).get("file")
+        applied_prefix = prefixes_by_file.get(endpoint_source)
+        if applied_prefix:
+            endpoint["path"] = (
+                f"{applied_prefix.rstrip('/')}/{endpoint['path'].lstrip('/')}"
+            )
+
+
 def _resolve_dependencies(files, imports):
     """Resolve static import references against inventoried source files."""
     known = {item["path"] for item in files}
     edges = []
-    adjacency = {}
+    adjacency: dict[str, set[str]] = {}
     for item in imports:
         source, target = item.get("source", ""), item.get("target", "")
         resolved = None
@@ -484,7 +550,7 @@ def _python(rel, text, symbols, endpoints, deps, imports, warnings):
     parents = {
         child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)
     }
-    django_route_names = set()
+    django_route_names: set[str] = set()
     for import_node in ast.walk(tree):
         if isinstance(import_node, ast.ImportFrom) and import_node.module in {
             "django.urls",
@@ -882,7 +948,19 @@ def _tree_sitter_symbols(rel, text, symbols):
     try:
         from tree_sitter_language_pack import get_parser
 
-        language = {
+        language = cast(
+            Literal[
+                "javascript",
+                "typescript",
+                "tsx",
+                "php",
+                "java",
+                "csharp",
+                "go",
+                "rust",
+                "ruby",
+            ],
+            {
             ".js": "javascript",
             ".jsx": "javascript",
             ".ts": "typescript",
@@ -893,7 +971,8 @@ def _tree_sitter_symbols(rel, text, symbols):
             ".go": "go",
             ".rs": "rust",
             ".rb": "ruby",
-        }[Path(rel).suffix.lower()]
+            }[Path(rel).suffix.lower()],
+        )
         root = get_parser(language).parse(text.encode("utf-8")).root_node
         if root.has_error:
             return False

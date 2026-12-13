@@ -1,0 +1,39 @@
+C:\Users\PC\AppData\Roaming\Python\Python311\site-packages\pytest_asyncio\plugin.py:247: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...............................................................s.....
+ERROR: Coverage failure: total of 81 is less than fail-under=95
+                                                                         [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.5-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+backend\app\__init__.py                      0      0      0      0   100%
+backend\app\agents\__init__.py               0      0      0      0   100%
+backend\app\agents\cloud_provider.py        18      4      4      2    73%   14, 33-34, 37
+backend\app\agents\llm_client.py             2      2      0      0     0%   1-4
+backend\app\agents\ollama_provider.py       14      2      4      2    78%   16, 20
+backend\app\agents\orchestrator.py          14      6      6      2    50%   15, 17, 22-25
+backend\app\agents\prompts.py                3      0      0      0   100%
+backend\app\agents\transport.py             19      4      8      2    70%   19, 22-23, 25
+backend\app\cli.py                         228     60     90     20    72%   83, 96, 116, 131, 141-148, 163-165, 167-168, 176, 179, 181, 184->194, 192-193, 198-225, 236, 241-242, 261, 268, 279, 285-287, 316, 322, 330, 333, 340, 344, 348
+backend\app\config.py                       45      4      6      2    88%   39, 59-60, 62
+backend\app\database.py                     19      0      2      1    95%   13->22
+backend\app\main.py                        666    179    250     58    68%   67->69, 82, 91, 98-112, 117-134, 160-166, 171, 178, 194, 198, 201, 204, 207, 212, 216-222, 241, 293, 351-355, 368-389, 395, 406, 426, 428, 494-505, 514, 538, 559, 582-587, 829, 900-906, 986->872, 1022, 1028, 1030, 1037, 1054, 1061, 1069, 1071, 1083-1127, 1132, 1144, 1160-1172, 1177, 1218, 1233-1236, 1241-1243, 1259, 1303-1316, 1334, 1336, 1344, 1356, 1358, 1360->1368, 1374, 1375->1371, 1380, 1385, 1388, 1433, 1442, 1543-1547, 1558->1538, 1652, 1665, 1673, 1678, 1682, 1695, 1698
+backend\app\models.py                      108      0      0      0   100%
+backend\app\multiagent\__init__.py           6      0      0      0   100%
+backend\app\multiagent\agents.py           321     29    114     22    88%   62, 77, 123, 130, 135, 154, 156, 162, 164, 169, 171, 282-287, 376->372, 417-420, 462->471, 492-493, 513, 518, 520, 543, 600, 737-738, 740, 744
+backend\app\multiagent\api.py               52      3     10      3    90%   102, 104, 111
+backend\app\multiagent\base.py              35      0      0      0   100%
+backend\app\multiagent\orchestrator.py     147      5     40      1    96%   105-111
+backend\app\multiagent\state.py             21      0      0      0   100%
+backend\app\multiagent\trace.py             10      0      0      0   100%
+backend\app\multiagent\workflow.py          16      0      0      0   100%
+backend\app\scanner.py                     431     51    232     37    85%   105-108, 110->115, 123, 134, 140, 159-160, 197-198, 221, 234-239, 243->240, 352->337, 354->337, 366, 368, 450-456, 460-467, 474, 510, 512, 540->526, 553->526, 567->566, 577->576, 602-603, 613->615, 659, 669, 671-674, 676, 706, 712, 732, 747, 766->710, 786, 789->791, 802-817, 913, 968->985, 987-988
+backend\app\schemas.py                      72      0      0      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                     2247    349    766    152    81%
+FAIL Required test coverage of 95% not reached. Total coverage: 80.65%
+68 passed, 1 skipped in 11.00s

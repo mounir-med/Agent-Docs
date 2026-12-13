@@ -1,0 +1,2 @@
+{"health_status": 200, "frontend_status": 200, "project_id": "739fc775-5489-45fb-943e-818c52a9362f", "analysis_status": "completed", "documents_generated": 9, "workflow_status": "completed", "verification_score": 100, "trace_events": 24, "download_status": 200, "download_bytes": 3674, "downloaded_files": 11}
+PROJECT_ID=739fc775-5489-45fb-943e-818c52a9362f

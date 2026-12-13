@@ -10,12 +10,14 @@ import zipfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
+from typing import Any, cast
 from uuid import uuid4
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from sqlalchemy import update
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
 from .config import (
@@ -85,7 +87,7 @@ def process_next_queued_analysis():
             .values(status="running", progress=1, error=None)
         )
         db.commit()
-        if claimed.rowcount != 1:
+        if cast(CursorResult, claimed).rowcount != 1:
             return False
     run_analysis(aid, pid)
     return True
@@ -420,6 +422,10 @@ def run_analysis(aid, pid):
     try:
         a = db.get(Analysis, aid)
         p = db.get(Project, pid)
+        if a is None:
+            raise LookupError(f"Analysis {aid} disappeared before execution")
+        if p is None:
+            raise LookupError(f"Project {pid} disappeared before execution")
         previous = (
             db.query(Analysis)
             .filter(
@@ -711,7 +717,7 @@ def make_docs(result, name):
             + "\n".join(f"- {warning}" for warning in scanner_warnings)
             + "\n"
         )
-    modules = {}
+    modules: dict[str, list[dict[str, Any]]] = {}
     for symbol in result.get("symbols", []):
         modules.setdefault(symbol["source"]["file"], []).append(symbol)
     docs = {
@@ -861,7 +867,7 @@ def architecture_doc(result, name):
 def openapi_yaml(result, project_name="API détectée"):
     import yaml
 
-    paths = {}
+    paths: dict[str, Any] = {}
     unrepresented_routes = []
     for e in result.get("endpoints", []):
         raw_path = e["path"]
@@ -1074,7 +1080,7 @@ def generate(project_id: str, db: Session = Depends(get_db)):
 
         llm = get_provider()
         if llm is not None:
-            modules = {}
+            modules: dict[str, list[dict[str, Any]]] = {}
             for symbol in a.snapshot.get("symbols", []):
                 modules.setdefault(symbol["source"]["file"], []).append(symbol)
             enriched = 0
@@ -1362,18 +1368,18 @@ def restore_generation(
         planned_writes.append((target, doc.content))
 
     planned_removals = []
-    for doc in current_documents:
-        current_path = (output_root / doc.path).resolve()
+    for current_doc in current_documents:
+        current_path = (output_root / current_doc.path).resolve()
         if output_root not in current_path.parents:
             raise HTTPException(400, "Chemin documentaire courant non autorisé")
         if current_path.exists():
             if (
                 not current_path.is_file()
-                or current_path.read_text(encoding="utf-8") != doc.content
+                or current_path.read_text(encoding="utf-8") != current_doc.content
             ):
                 raise HTTPException(
                     409,
-                    f"Le document {doc.path} a été modifié manuellement; restaurez-le ou régénérez avant de continuer.",
+                    f"Le document {current_doc.path} a été modifié manuellement; restaurez-le ou régénérez avant de continuer.",
                 )
             if current_path not in target_paths:
                 planned_removals.append(current_path)

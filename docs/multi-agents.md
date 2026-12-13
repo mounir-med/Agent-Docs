@@ -58,4 +58,4 @@ Interface : bouton « Workflow multi-agents » sur la page d'un projet.
 
 ## Limites
 
-L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence. Un délai maximal par agent sera ajouté dans l’étape de robustesse.
+L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence et chaque appel est limité par `ADA_AGENT_TIMEOUT_SECONDS` (180 s par défaut). Un appel déjà lancé ne peut pas être arrêté proprement; il travaille sur un état isolé et son résultat tardif est ignoré.
