@@ -1,0 +1,55 @@
+{
+  "model": "qwen2.5:3b",
+  "provider": "Ollama local, CPU",
+  "projects": [
+    {
+      "trace": "llm_valid_fastapi.json",
+      "project": "fastapi",
+      "workflow_status": "failed",
+      "workflow_latency_ms": 216919.861,
+      "json_valid": 3,
+      "responses_total": 3,
+      "response_latencies_ms": [
+        36168.981,
+        79452.044,
+        82842.586
+      ],
+      "warnings": []
+    },
+    {
+      "trace": "llm_valid_express.json",
+      "project": "express",
+      "workflow_status": "completed",
+      "workflow_latency_ms": 64294.741,
+      "json_valid": 1,
+      "responses_total": 1,
+      "response_latencies_ms": [
+        63642.692
+      ],
+      "warnings": []
+    },
+    {
+      "trace": "llm_react-ts.json",
+      "project": "react-ts",
+      "workflow_status": "completed",
+      "workflow_latency_ms": 209607.473,
+      "json_valid": 4,
+      "responses_total": 4,
+      "response_latencies_ms": [
+        103612.522,
+        23124.927,
+        60749.831,
+        21105.285
+      ],
+      "warnings": [
+        "Contenu généré par IA identifié : 3 problème(s)"
+      ]
+    }
+  ],
+  "responses_total": 8,
+  "responses_valid_json": 8,
+  "json_valid_ratio": 1.0,
+  "mean_response_latency_ms": 58837.358499999995,
+  "max_response_latency_ms": 103612.522,
+  "timeout_seconds": 180
+}

@@ -44,7 +44,7 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")
 
 
-LLM_TIMEOUT_SECONDS = _bounded_int("ADA_LLM_TIMEOUT_SECONDS", 90, 1, 300)
+LLM_TIMEOUT_SECONDS = _bounded_int("ADA_LLM_TIMEOUT_SECONDS", 180, 1, 300)
 LLM_MAX_RETRIES = _bounded_int("ADA_LLM_MAX_RETRIES", 2, 0, 3)
 LLM_MAX_CONTEXT_CHARS = _bounded_int(
     "ADA_LLM_MAX_CONTEXT_CHARS", 20_000, 1_000, 100_000
@@ -65,7 +65,7 @@ def _bounded_float(name: str, default: float, minimum: float, maximum: float) ->
 
 AGENT_BACKOFF_SECONDS = _bounded_float("ADA_AGENT_BACKOFF_SECONDS", 0.25, 0.0, 10.0)
 
-AGENT_TIMEOUT_SECONDS = _bounded_float("ADA_AGENT_TIMEOUT_SECONDS", 30.0, 0.1, 600.0)
+AGENT_TIMEOUT_SECONDS = _bounded_float("ADA_AGENT_TIMEOUT_SECONDS", 180.0, 0.1, 600.0)
 
 CLASSIFIER_MIN_CONFIDENCE = _bounded_float(
     "ADA_CLASSIFIER_MIN_CONFIDENCE", 0.65, 0.0, 1.0

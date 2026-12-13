@@ -1,0 +1,35 @@
+{
+  "project": "express",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "degraded",
+  "workflow_latency_ms": 180156.24,
+  "valid_json": 2,
+  "responses": [
+    {
+      "latency_ms": 81027.66,
+      "response": "{\n    \"description\": \"Ce document contient des tests pour un service de gestion d'auteurs (AuthorService). Les tests vérifient différentes opérations CRUD (Create, Read, Update, Delete) sur l'auteur.\",\n    \"facts\": [\n        \"Il existe une classe de test TestAuthorService.\",\n        \"Il y a un setUp méthode pour initialiser les conditions de test.\",\n        \"Il y a des tests pour créer, supprimer, obtenir, lister et mettre à jour un auteur.\",\n        \"Les tests sont probablement utilisés pour vérifier la fonctionnalité d'un service d'auteurs.\",\n        \"Le service d'auteur pourrait être implémenté dans un module de services.\",\n        \"Les opérations CRUD impliquent créer, lire, mettre à jour et supprimer.\",\n        \"Le service semble être lié à une API pour gérer des données d'auteurs.\",\n        \"Il est probable que ces tests sont écrits pour garantir la robustesse du service d'auteur.\"\n    ],\n    \"uncertainties\": [\n        \"Il n'est pas certain que le service d'auteur soit lié à une API spécifique.\",\n        \"Il n'est pas certain que les tests soient écrits uniquement pour des tests unitaires.\",\n        \"Il n'est pas certain que les symboles ne soient pas partagés avec d'autres services.\",\n        \"Il n'est pas certain que les tests soient utilisés pour des tests de fonctionnalité en production.\",\n        \"Il n'est pas certain que les symboles décrivent l'intégralité du service d'auteur.\",\n        \"Il n'est pas certain que les symboles soient le seul moyen de décrire le service d'auteur.\",\n        \"Il n'est pas certain que les tests soient censés couvrir tous les cas d'utilisation possibles.\",\n        \"Il n'est pas certain que les symboles soient l'endroit où se trouvent les instructions d'implémentation des opérations.\"\n    ]\n}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 90292.769,
+      "response": "{\n  \"description\": \"Cette liste décrit les symboles extraites d'un fichier de test Python pour un service de gestion de livres.\",\n  \"facts\": [\n    \"Il existe une classe TestBookService.\",\n    \"La classe TestBookService est définie dans le fichier test_BookService.py.\",\n    \"Il y a un test setUp.\",\n    \"Il y a un test test_create.\",\n    \"Il y a un test test_delete.\",\n    \"Il y a un test test_get.\",\n    \"Il y a un test test_list.\",\n    \"Il y a un test test_update.\",\n    \"Il y a un test test_get_authors.\",\n    \"Il y a un test test_add_author.\",\n    \"Il y a un test test_remove_author.\"\n  ],\n  \"uncertainties\": []\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/installation.md",
+    "docs/modules.md",
+    "openapi.yaml"
+  ],
+  "warnings": [
+    "Classification indisponible : le document de classification n’a pas été produit."
+  ]
+}

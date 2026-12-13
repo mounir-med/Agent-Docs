@@ -1,19 +1,25 @@
-# Semaine 6 — Ollama, repli et sécurité
+# Semaine 6 — LLM local et limites
 
-Ollama répondait sur `http://localhost:11434`. L’essai a utilisé `qwen2.5:3b` sur FastAPI, Flask et Express. Les traces individuelles sont `docs/traces/llm_fastapi.json`, `llm_flask.json` et `llm_express.json`. Le tableau de commande est `llm_real_run.txt`.
+Le modèle réellement utilisé est `qwen2.5:3b` via Ollama local sur CPU. Les traces source sont `llm_valid_fastapi.json`, `llm_valid_express.json` et `llm_react-ts.json`; les valeurs agrégées sont dans `blocF_summary.json`.
 
-Les trois workflows se sont terminés en `completed`. Les 5 réponses brutes recueillies étaient des JSON valides (5/5). Les durées de workflow mesurées étaient 86 410,363 ms (FastAPI), 75 634,534 ms (Flask) et 12 531,715 ms (Express), soit 174 576,612 ms au total. Le premier essai avec le plafond agent de 30 s a échoué sur les appels lents; ses traces sont conservées sous `llm_*_timeout_attempt.json`. La reprise à 180 s a permis les trois workflows complets.
+Huit réponses sur huit étaient du JSON valide. La latence moyenne d'une réponse était 58,84 s; la plus longue était 103,61 s. Les workflows ont duré 216,92 s pour FastAPI (statut `failed`), 64,30 s pour Express (`completed`) et 209,61 s pour React (`completed`). Le workflow React a signalé trois problèmes de contenu IA. La trace FastAPI n'a pas conservé le détail de l'agent responsable du statut `failed`; ce résultat reste ouvert et n'est pas présenté comme un succès.
 
-Le repli a été vérifié en pointant Ollama vers `127.0.0.1:1`. Le workflow est resté `completed`, a produit 11 documents et a signalé les erreurs `ConnectError` dans les avertissements sans arrêter la génération déterministe (`llm_fallback.json`).
+Le délai recommandé pour un LLM local lent est 180 s pour `ADA_AGENT_TIMEOUT_SECONDS` et `ADA_LLM_TIMEOUT_SECONDS`. Les valeurs par défaut du code, de `.env.example` et du README sont réglées à 180 s. Le fichier `.env` local de ce poste surcharge `ADA_LLM_TIMEOUT_SECONDS` à 90 s; les mesures réelles ont explicitement exporté les deux valeurs à 180 s. Le test `test_llm_failure_keeps_the_deterministic_documents` vérifie qu'un `TimeoutError` produit un avertissement et garde les documents déterministes. Le test de défauts vérifie les valeurs par défaut. En cas de fournisseur inaccessible, le workflow produit les documents et affiche les erreurs de connexion (`blocF_fallback.txt`). Cet essai a simulé une adresse locale inaccessible (`127.0.0.1:1`); le processus Ollama n'a pas été arrêté.
 
-## Confiance de classification
+## Relecture manuelle de cinq explications
 
-`ADA_CLASSIFIER_MIN_CONFIDENCE` vaut 0,65 par défaut. Les trois projets de l’essai étaient des API et le modèle a proposé `api_service` avec une confiance suffisante. La trace `llm_thresholds.json` donne les résultats dérivés des réponses réelles : seuils 0,50, 0,65 et 0,80, trois classements automatiques, exactitude 3/3; seuil 0,95, aucun classement automatique, exactitude non calculée. Cet échantillon de trois projets ne permet pas de généraliser.
+Cinq phrases de description ont été relues contre les symboles du prompt ou les sources indiquées par la réponse. Les noms de classes, méthodes et fichiers sont présents dans les sources conservées dans `blocF_manual_review_sources.txt`.
 
-## Sécurité et limites
+| Module | Phrase examinée | Justification dans le code | Résultat |
+|---|---|---|---|
+| `test_AuthorRepository.py` | Les tests unitaires exercent le repository des auteurs. | `TestAuthorRepository`, `setUp`, `test_create/delete/get/list/update`. | Justifiée |
+| `test_BookRepository.py` | La section décrit un groupe de méthodes de test d'un repository. | `TestBookRepository`, cinq méthodes `test_*`, patch de `Book`. | Justifiée |
+| `src/App.tsx` | Les fonctions TypeScript extraites sont décrites. | `App()` et `WrappedApp()` sont déclarées dans le fichier. | Justifiée |
+| `src/pages/Home.tsx` | La fonction `Home` est déclarée dans le fichier de page. | `function Home()` est ligne 1. | Justifiée |
+| `src/pages/NotFound.tsx` | Le symbole `NotFound` est une fonction dans le dossier pages. | `function NotFound()` est ligne 3. | Justifiée |
 
-Le test d’injection place une consigne hostile dans README et commentaire, et un secret fictif dans `.env`. Le scanner ignore `.env`; les prompts sont composés des métadonnées et symboles extraits, et ne contiennent ni secret ni texte hostile. Les documents ne contiennent pas la valeur secrète. L’enrichissement est marqué « générée par IA — à valider ».
+Ratio observé sur ces cinq descriptions : 5/5. Il s'agit d'un échantillon; le statut `failed` FastAPI et les trois problèmes de vérification React montrent que ce ratio ne caractérise pas toutes les réponses.
 
-Le modèle a parfois produit des faits spéculatifs malgré le JSON valide. Le Vérificateur signale le contenu IA, mais ne prouve pas la véracité de chaque phrase. Toute explication doit être relue. Un délai agent Python ne tue pas un thread natif déjà en cours; il isole son état et abandonne son résultat.
+Le test d'injection couvre un README, un commentaire, le nom de fichier et le nom de symbole. Il confirme le nombre de routes, l'API déterministe et OpenAPI inchangés, l'absence de secret `.env` dans les prompts/documents et le rappel que les métadonnées ne sont pas fiables. Les pages de modules et l'inventaire peuvent naturellement refléter un nouveau fichier/symbole.
 
-Rejouer la mesure : `python scripts/test_llm_reel.py`. Vérifier uniquement le repli : `python scripts/test_llm_reel.py --fallback-only`.
+Le premier essai de script, avant l'ajout du chemin `backend` à `sys.path`, chargeait un module `app` homonyme d'un autre dépôt; ses anciens fichiers `llm_fastapi.json` et `llm_express.json` sont conservés mais exclus des mesures. Un essai détaillé FastAPI a été interrompu et n'est pas compté (`blocF_fastapi_detail.txt`).

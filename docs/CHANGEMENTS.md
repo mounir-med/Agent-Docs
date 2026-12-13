@@ -7,3 +7,5 @@
 - Corpus de l'étape D : les seuls .env.test et lockfiles téléchargés ont été retirés du répertoire d'échantillons par scripts/fetch_samples.py; ils ne sont pas nécessaires pour scanner le code et peuvent contenir des valeurs de test. Les fichiers .env* et lockfiles sont désormais exclus automatiquement.
 
 - Suppression de claimidoc.db créé accidentellement dans la racine lors d'un import Python depuis un autre dépôt pendant la première tentative d'évaluation des archives. Fichier confirmé dans la racine du workspace (53248 octets).
+
+- Préservation des traces llm_fastapi.json et llm_express.json écrasées par le premier essai LLM qui importait un module pp homonyme : copies étiquetées locF_invalid_import_*.json; versions suivies restaurées depuis HEAD. Le fallback du même essai est copié dans locF_fallback_first_attempt.json avant restauration.

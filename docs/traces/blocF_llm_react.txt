@@ -1,0 +1,73 @@
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+[
+  {
+    "project": "react-ts",
+    "status": "completed",
+    "calls": 4,
+    "json_valid": 4,
+    "latency_ms": 209607.473
+  },
+  {
+    "fallback": {
+      "provider": "unreachable local port",
+      "status": "completed",
+      "documents": [
+        "README.md",
+        "docs/analysis-report.md",
+        "docs/api-dependencies.md",
+        "docs/api.md",
+        "docs/architecture.md",
+        "docs/classification.md",
+        "docs/configuration.md",
+        "docs/dependencies.md",
+        "docs/installation.md",
+        "docs/modules.md",
+        "modules/__tests__/repositories/test_AuthorRepository.py.md",
+        "modules/__tests__/repositories/test_BookRepository.py.md",
+        "modules/__tests__/services/test_AuthorService.py.md",
+        "modules/__tests__/services/test_BookService.py.md",
+        "modules/configs/Database.py.md",
+        "modules/configs/Environment.py.md",
+        "modules/configs/GraphQL.py.md",
+        "modules/models/AuthorModel.py.md",
+        "modules/models/BaseModel.py.md",
+        "modules/models/BookModel.py.md",
+        "modules/repositories/AuthorRepository.py.md",
+        "modules/repositories/BookRepository.py.md",
+        "modules/repositories/RepositoryMeta.py.md",
+        "modules/routers/v1/AuthorRouter.py.md",
+        "modules/routers/v1/BookRouter.py.md",
+        "modules/schemas/graphql/Author.py.md",
+        "modules/schemas/graphql/Book.py.md",
+        "modules/schemas/graphql/Mutation.py.md",
+        "modules/schemas/graphql/Query.py.md",
+        "modules/schemas/pydantic/AuthorSchema.py.md",
+        "modules/schemas/pydantic/BookSchema.py.md",
+        "modules/services/AuthorService.py.md",
+        "modules/services/BookService.py.md",
+        "openapi.yaml"
+      ],
+      "warnings": [
+        "R�ponse IA de classification invalide (ConnectError); r�gles statiques utilis�es.",
+        "Explication IA indisponible pour __tests__/repositories/test_AuthorRepository.py (ConnectError).",
+        "Explication IA indisponible pour __tests__/repositories/test_BookRepository.py (ConnectError).",
+        "Explication IA indisponible pour __tests__/services/test_AuthorService.py (ConnectError).",
+        "Explication IA indisponible pour __tests__/services/test_BookService.py (ConnectError).",
+        "Explication IA indisponible pour configs/Database.py (ConnectError).",
+        "Explication IA indisponible pour configs/Environment.py (ConnectError).",
+        "Explication IA indisponible pour configs/GraphQL.py (ConnectError).",
+        "Explication IA indisponible pour models/AuthorModel.py (ConnectError).",
+        "Explication IA indisponible pour models/BaseModel.py (ConnectError).",
+        "Explication IA indisponible pour models/BookModel.py (ConnectError).",
+        "Explication IA indisponible pour repositories/AuthorRepository.py (ConnectError).",
+        "Explication IA indisponible pour repositories/BookRepository.py (ConnectError).",
+        "Explication IA indisponible pour repositories/RepositoryMeta.py (ConnectError).",
+        "Explication IA indisponible pour routers/v1/AuthorRouter.py (ConnectError).",
+        "Explication IA indisponible pour routers/v1/BookRouter.py (ConnectError).",
+        "8 module(s) non enrichi(s) par IA (limite de 15)."
+      ]
+    }
+  }
+]

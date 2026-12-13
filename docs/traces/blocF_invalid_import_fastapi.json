@@ -1,0 +1,29 @@
+{
+  "project": "fastapi",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "failed",
+  "workflow_latency_ms": 325393.07,
+  "valid_json": 2,
+  "responses": [
+    {
+      "latency_ms": 144426.546,
+      "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"FastAPI\", \"endpoints\"]},\"files\":[{\"path\":\"main.py\",\"role\":\"utility\",\"confidence\":0.9,\"evidence\":[\"main.py\"]},{\"path\":\"configs/Database.py\",\"role\":\"configuration\",\"confidence\":0.9,\"evidence\":[\"configs/Database.py\"]},{\"path\":\"configs/Environment.py\",\"role\":\"configuration\",\"confidence\":0.9,\"evidence\":[\"configs/Environment.py\"]},{\"path\":\"configs/GraphQL.py\",\"role\":\"configuration\",\"confidence\":0.9,\"evidence\":[\"configs/GraphQL.py\"]},{\"path\":\"__tests__/repositories/test_AuthorRepository.py\",\"role\":\"tests\",\"confidence\":0.9,\"evidence\":[\"__tests__/repositories/test_AuthorRepository.py\"]},{\"path\":\"__tests__/repositories/test_BookRepository.py\",\"role\":\"tests\",\"confidence\":0.9,\"evidence\":[\"__tests__/repositories/test_BookRepository.py\"]},{\"path\":\"__tests__/services/test_AuthorService.py\",\"role\":\"tests\",\"confidence\":0.9,\"evidence\":[\"__tests__/services/test_AuthorService.py\"]},{\"path\":\"__tests__/services/test_BookService.py\",\"role\":\"tests\",\"confidence\":0.9,\"evidence\":[\"__tests__/services/test_BookService.py\"]}]",
+      "json_valid": false
+    },
+    {
+      "latency_ms": 78845.588,
+      "response": "{\n  \"description\": \"Ce dépôt contient des tests de classement pour un gestionnaire de répertoire d'auteur.\",\n  \"facts\": [\n    {\"name\": \"TestAuthorRepository\", \"kind\": \"class\", \"signature\": \"TestAuthorRepository\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 8\"},\n    {\"name\": \"setUp\", \"kind\": \"method\", \"signature\": \"setUp(self)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 12\"},\n    {\"name\": \"test_create\", \"kind\": \"method\", \"signature\": \"test_create(self, Author)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 20\"},\n    {\"name\": \"test_delete\", \"kind\": \"method\", \"signature\": \"test_delete(self, Author)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 28\"},\n    {\"name\": \"test_get\", \"kind\": \"method\", \"signature\": \"test_get(self, Author)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 36\"},\n    {\"name\": \"test_list\", \"kind\": \"method\", \"signature\": \"test_list(self, Author)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 44\"},\n    {\"name\": \"test_update\", \"kind\": \"method\", \"signature\": \"test_update(self, Author)\", \"source\": \"__tests__/repositories/test_AuthorRepository.py, line 60\"},\n    {\"name\": \"Author\", \"kind\": \"class\", \"signature\": \"Author\", \"source\": \"unnamed, line 0\"}\n  ],\n  \"uncertainties\": []\n}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 73625.015,
+      "response": "{\n  \"description\": \"Ce document décrit des symboles extraites d'un fichier de test pour une classe de gestion de livres.\",\n  \"facts\": [\n    \":class TestBookRepository est déclaré dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method setUp(self) est une méthode déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method test_create(self, Book) est déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method test_delete(self, Book) est déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method test_get(self, Book) est déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method test_list(self, Book) est déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \":method test_update(self, Book) est déclarée dans le fichier '__tests__/repositories/test_BookRepository.py'\",\n    \"Le document est confidentiel et ne contient pas d'informations sur des endpoints ou du comportement caché\"\n  ],\n  \"uncertainties\": [\n    \"Il n'est pas clair si les méthodes dépendent de l'attribut Book\",\n    \"Le document ne fournit pas d'informations sur les endpoints\",\n    \"Le document ne mentionne pas de comportement caché\",\n    \"La présence des méthodes ne garantit pas leur utilisation dans le code\",\n    \"La signification exacte des méthodes peut varier selon la définition de Book\",\n    \"La déclaration de méthodes ne garantit pas leur implémentation dans le code\",\n    \"L'assurance de la confiance des méthodes ne se base pas sur leur signature\"\n  ]\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [],
+  "warnings": [
+    "Réponse IA de classification invalide (JSONDecodeError); règles statiques utilisées."
+  ]
+}

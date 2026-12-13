@@ -14,3 +14,9 @@
 ## Revue GitHub Actions
 
 Vérifier que le dernier run GitHub Actions est vert ; coller ici l'URL du run.
+
+## LLM local — résultats et limites
+
+- Ollama `qwen2.5:3b` a répondu sur les trois vrais dépôts. Résumé et latences : `docs/traces/blocF_summary.json`. Le workflow FastAPI a un statut `failed` sans détail d'agent dans la trace; le workflow React garde trois alertes du Vérificateur.
+- Le premier essai avait importé le module Python `app` d'un autre dépôt. Ses sorties sont gardées sous `blocF_invalid_import_*.json` et exclues des chiffres. Le fallback vérifié utilise le port local inaccessible `127.0.0.1:1`; le service Ollama lui-même n'a pas été arrêté.
+- Une seconde tentative de trace détaillée FastAPI a été interrompue avant la fin. Elle n'est pas comptée. Les réponses correctes précédentes sont conservées dans `llm_valid_fastapi.json`.

@@ -5,6 +5,15 @@ from app.agents.cloud_provider import CloudProvider
 from app.agents.ollama_provider import OllamaProvider
 
 
+def test_local_llm_timeout_defaults_allow_slow_cpu_responses(monkeypatch):
+    from app.config import _bounded_float, _bounded_int
+
+    monkeypatch.delenv("ADA_AGENT_TIMEOUT_SECONDS", raising=False)
+    monkeypatch.delenv("ADA_LLM_TIMEOUT_SECONDS", raising=False)
+    assert _bounded_float("ADA_AGENT_TIMEOUT_SECONDS", 180.0, 0.1, 600.0) == 180
+    assert _bounded_int("ADA_LLM_TIMEOUT_SECONDS", 180, 1, 300) == 180
+
+
 def test_transport_retries_transient_server_failure(monkeypatch):
     attempts = []
     request = httpx.Request("POST", "https://llm.test/chat")
