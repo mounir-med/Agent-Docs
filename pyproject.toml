@@ -35,7 +35,7 @@ where = ["backend"]
 ignore = ["B008"]
 
 [tool.ruff]
-extend-exclude = ["data/sample/invalid_python/bad.py"]
+extend-exclude = ["data/sample/invalid_python/bad.py", "data/sample/reels"]
 
 [tool.mypy]
 python_version = "3.11"

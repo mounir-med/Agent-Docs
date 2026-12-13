@@ -349,5 +349,92 @@
     "workflow_expected": "resolve_or_warn",
     "notes": "input behavior contract; archive payload synthesized by tests",
     "expected_documents": []
+  },
+  {
+    "id": "reel-1",
+    "project": "data/sample/reels/fastapi",
+    "expected_routes": [
+      "GET /v1/authors/",
+      "GET /v1/authors/{id}",
+      "POST /v1/authors/",
+      "PATCH /v1/authors/{id}",
+      "DELETE /v1/authors/{id}",
+      "GET /v1/authors/{id}/books/",
+      "GET /v1/books/",
+      "GET /v1/books/{id}",
+      "POST /v1/books/",
+      "PATCH /v1/books/{id}",
+      "DELETE /v1/books/{id}",
+      "GET /v1/books/{id}/authors/",
+      "POST /v1/books/{id}/authors/",
+      "DELETE /v1/books/{id}/authors/{author_id}"
+    ],
+    "expected_symbols": [
+      "index",
+      "get",
+      "create",
+      "update",
+      "delete",
+      "get_books",
+      "get_authors",
+      "add_author",
+      "remove_author"
+    ],
+    "expected_frameworks": [
+      "FastAPI"
+    ],
+    "workflow_expected": "completed",
+    "notes": "Dépôt public MIT. Attentes écrites manuellement après lecture de README.md et des deux routeurs avant la première mesure.",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
+  },
+  {
+    "id": "reel-2",
+    "project": "data/sample/reels/express",
+    "expected_routes": [
+      "GET /"
+    ],
+    "expected_symbols": [],
+    "expected_frameworks": [
+      "Express"
+    ],
+    "workflow_expected": "completed",
+    "notes": "Dépôt public MIT. Attentes écrites après lecture de README.md et app.js avant la première mesure.",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
+  },
+  {
+    "id": "reel-3",
+    "project": "data/sample/reels/react-ts",
+    "expected_routes": [],
+    "expected_symbols": [
+      "App",
+      "WrappedApp",
+      "Home",
+      "NotFound"
+    ],
+    "expected_frameworks": [
+      "React",
+      "Vite"
+    ],
+    "workflow_expected": "completed",
+    "notes": "Dépôt public MIT. Attentes écrites après lecture de README.md, package.json et src avant la première mesure; aucune route HTTP déclarée.",
+    "expected_documents": [
+      "README.md",
+      "docs/architecture.md",
+      "docs/api.md",
+      "docs/modules.md",
+      "docs/analysis-report.md"
+    ]
   }
 ]
