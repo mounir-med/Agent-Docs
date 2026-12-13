@@ -1,12 +1,16 @@
 """Évaluation reproductible du scanner et du workflow ADA."""
 from __future__ import annotations
 import json
+import sys
 import time
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "backend"))
+
 from app.multiagent import run_workflow
 from app.scanner import scan
 
-ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "data/tests/cases.json"
 
 def evaluate(output_path: Path | None = None) -> dict:

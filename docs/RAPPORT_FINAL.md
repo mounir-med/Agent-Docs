@@ -8,7 +8,8 @@
 | Tests backend après corrections | 68 réussis, 1 ignoré | `traces/etape6_pytest_final.txt` |
 | Ruff | propre | `traces/etape6_ruff.txt` |
 | mypy | succès avec erreurs ignorées sur trois modules | `traces/etape3_mypy_final.txt` |
-| Couverture initiale/finale | 80,37 % | `traces/final_pytest_cov.txt` |
+| Couverture clone final | 80,37 % | `traces/final_pytest_cov.txt` |
+| Couverture correction CI | 80,67 % | `traces/ci_fix_pytest_cov.txt` |
 | Tests Vitest | 15 réussis | `traces/etape0_npm_test.txt` |
 | Build frontend | réussi | `traces/etape0_build.txt` |
 | Évaluation de départ | précision 0,714; rappel 1,0, attentes or initiales | `traces/etape2_eval.txt` |
@@ -23,6 +24,8 @@
 Le corpus synthétique `data/sample/` représente 704 octets selon `traces/data_sample_size.txt`. La première mesure de précision était limitée par des attentes trop minimales. Après annotation, la fraction de symboles attendus retrouvés vaut 1,0. Les 4 cas de régression déclarés ne sont pas des mutations avant/après. Les cas d’archives traversantes, chiffrées et invalides sont des contrats documentés, pas des observations de l’évaluation globale.
 
 ## Écarts, difficultés et corrections
+
+Après le push, le job backend de la pull request a échoué à `python eval.py`. La commande n’avait pas de paquet ADA installé dans le job et le script supposait que `app` était déjà importable. `eval.py` ajoute maintenant le dossier `backend` au chemin de modules; la CI installe aussi le paquet editable avant l’évaluation. Les dépendances runtime sont inscrites dans `pyproject.toml`, afin que l’installation de la roue fournisse ses imports requis. Vérifications locales consignées dans `docs/traces/ci_fix_*`.
 
 - Huit tests échouaient au départ. Leurs assertions demandaient quatre agents alors que le workflow en contient cinq, et lisaient l’index du Documentaliste à la mauvaise position. Les assertions et la documentation ont été réalignées; le test final donne 68 réussites et 1 ignoré.
 - Le ruff initial a rapporté `I001 Import block is un-sorted or un-formatted` dans `backend/tests/test_eval.py`. `ruff --fix` a réordonné les imports; Ruff est ensuite propre.

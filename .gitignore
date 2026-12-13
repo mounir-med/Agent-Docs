@@ -17,3 +17,5 @@ storage/**
 .coverage
 htmlcov/
 .mypy_cache/
+
+dist/

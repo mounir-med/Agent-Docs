@@ -13,3 +13,8 @@
 | 8 | Clone local, installation et rejeu final | Premier rejeu révèle un contrat Vitest obsolète et le cas vide absent; corrections faites, la seconde exécution a réussi : 68 passed, 1 skipped, 80,37 % couverture, 15 Vitest, paquet installable et CLI sur fixture (traces `final_*`). |
 
 Les sorties brutes détaillées des commandes sont conservées dans `docs/traces/`.
+
+
+## Suivi CI après push
+
+La pull request signalait un échec à `python eval.py`. Cause : le job n’avait pas installé le paquet; `eval.py` dépendait implicitement de l’installation editable faite lors des validations locales. Le script ajoute désormais `backend` à `sys.path`, la CI installe le paquet editable avant l’évaluation et le paquet déclare ses dépendances runtime. Tests locaux sans paquet installé, installation de roue et parcours CLI repassés; traces `ci_fix_*`.

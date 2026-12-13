@@ -1,0 +1,16 @@
+usage: ada [-h] {scan,generate,check,watch,agents,export} ...
+
+Agent de documentation automatique
+
+positional arguments:
+  {scan,generate,check,watch,agents,export}
+    scan                Inventorier et analyser un projet
+    generate            G�n�rer la documentation d�terministe
+    check               V�rifier fra�cheur, liens et OpenAPI
+    watch               Surveiller le projet et r�g�n�rer apr�s une p�riode
+                        calme
+    agents              Ex�cuter le workflow multi-agents et afficher sa trace
+    export              Exporter un dossier documentaire en ZIP
+
+options:
+  -h, --help            show this help message and exit
