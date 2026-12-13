@@ -1,0 +1,2 @@
+DELETE status=200
+{"deleted":true}

@@ -2,9 +2,15 @@
 
 ## Couverture
 
-- Mesure exécutée : 80,65 % au bloc C (68 réussis, 1 ignoré). Trace : `docs/traces/blocC_coverage_95.txt`.
+- Mesure initiale : 80,65 % au bloc C (68 réussis, 1 ignoré). Dernière mesure : 83,59 % au bloc G (75 réussis, 1 ignoré), trace `docs/traces/blocG_coverage.txt`.
 - Le seuil demandé de 95 % est configuré; il échoue actuellement. La CI échouera tant que la couverture réelle n'aura pas progressé.
 - Reprise : ajouter des tests de comportement pour les branches listées dans `docs/traces/blocC_coverage_initial.txt` et relancer `python -m pytest --cov=backend/app --cov-report=term --cov-fail-under=95 backend/tests -q`.
+
+## Vérification intégrée
+
+- Le parcours Docker complet passe au bloc G : backend/frontend sains, ZIP importé, analyse et neuf documents générés, workflow terminé avec score 100 et 24 événements, ZIP téléchargé avec 11 fichiers. Traces : `docs/traces/blocG_docker_up.txt` et `docs/traces/blocG_e2e.txt`.
+- `python -m pytest backend/tests -q` : 75 réussis, 1 ignoré. Ruff, mypy, Vitest, TypeScript et build frontend passent. Traces sous `docs/traces/blocG_*.txt`.
+- La vérification locale sans Docker est couverte par `backend/tests/test_e2e.py`; aucune API externe n'est requise.
 
 ## Évaluation
 
