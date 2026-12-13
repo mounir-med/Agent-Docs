@@ -1,0 +1,61 @@
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 400 Bad Request"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 400 Bad Request"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 400 Bad Request"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 400 Bad Request"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://testserver/api/projects/90517db6-7cef-4203-a91f-a7c6c310f4ea "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://testserver/api/projects/894e366a-82a0-473c-b181-397e68feca68 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://testserver/api/projects/6b29f7e3-d9c6-4889-a19e-3a767a9b6ab1 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://testserver/api/projects/f943d0dc-ad49-40f2-80b2-26976268aca7 "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/projects/upload "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://testserver/api/projects/b2021a97-b387-4fc4-8f18-f9a76080d12d "HTTP/1.1 200 OK"
+{
+  "cases_total": 9,
+  "cases_measured": 9,
+  "details": [
+    {
+      "id": "edge_zip_traversal",
+      "status": 400
+    },
+    {
+      "id": "edge_encrypted_archive",
+      "status": 400
+    },
+    {
+      "id": "edge_special_file",
+      "status": 400
+    },
+    {
+      "id": "edge_invalid_zip",
+      "status": 400
+    },
+    {
+      "id": "edge_empty_zip",
+      "status": 200,
+      "files": 0
+    },
+    {
+      "id": "edge_exotic_filename",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_zero_byte_file",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_invalid_syntax",
+      "status": 200,
+      "files": 1
+    },
+    {
+      "id": "edge_relative_dotdot",
+      "status": 200,
+      "files": 1
+    }
+  ]
+}

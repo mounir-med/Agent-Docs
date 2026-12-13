@@ -203,14 +203,25 @@
     ],
     "workflow_expected": "completed",
     "regression_pair": "fastapi:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "notes": "Cas exécuté avant/après par backend/tests/test_api.py::test_real_before_after_regressions; comparaison API et obsolescence de documentation vérifiées.",
     "expected_documents": [
       "README.md",
       "docs/architecture.md",
       "docs/api.md",
       "docs/modules.md",
       "docs/analysis-report.md"
-    ]
+    ],
+    "regression_mutation": "route_added",
+    "regression_expected": {
+      "before_routes": [
+        "GET /one"
+      ],
+      "after_routes": [
+        "GET /one",
+        "GET /two"
+      ],
+      "expected_change": "endpoint_added GET /two"
+    }
   },
   {
     "id": "regression_2_before_after",
@@ -223,14 +234,22 @@
     ],
     "workflow_expected": "completed",
     "regression_pair": "flask:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "notes": "Cas exécuté avant/après par backend/tests/test_api.py::test_real_before_after_regressions; comparaison API et obsolescence de documentation vérifiées.",
     "expected_documents": [
       "README.md",
       "docs/architecture.md",
       "docs/api.md",
       "docs/modules.md",
       "docs/analysis-report.md"
-    ]
+    ],
+    "regression_mutation": "route_removed",
+    "regression_expected": {
+      "before_routes": [
+        "GET /old"
+      ],
+      "after_routes": [],
+      "expected_change": "endpoint_removed GET /old"
+    }
   },
   {
     "id": "regression_3_before_after",
@@ -241,14 +260,24 @@
     "expected_symbols": [],
     "workflow_expected": "completed",
     "regression_pair": "express:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "notes": "Cas exécuté avant/après par backend/tests/test_api.py::test_real_before_after_regressions; comparaison API et obsolescence de documentation vérifiées.",
     "expected_documents": [
       "README.md",
       "docs/architecture.md",
       "docs/api.md",
       "docs/modules.md",
       "docs/analysis-report.md"
-    ]
+    ],
+    "regression_mutation": "file_renamed",
+    "regression_expected": {
+      "before_files": [
+        "old.py"
+      ],
+      "after_files": [
+        "renamed.py"
+      ],
+      "expected_change": "removed old.py; added renamed.py"
+    }
   },
   {
     "id": "regression_4_before_after",
@@ -260,14 +289,24 @@
     ],
     "workflow_expected": "completed",
     "regression_pair": "relative_import:before/after",
-    "notes": "same fixture used for before/after contract; mutation is not stored",
+    "notes": "Cas exécuté avant/après par backend/tests/test_api.py::test_real_before_after_regressions; comparaison API et obsolescence de documentation vérifiées.",
     "expected_documents": [
       "README.md",
       "docs/architecture.md",
       "docs/api.md",
       "docs/modules.md",
       "docs/analysis-report.md"
-    ]
+    ],
+    "regression_mutation": "dependency_changed",
+    "regression_expected": {
+      "before_files": {
+        "requirements.txt": "fastapi"
+      },
+      "after_files": {
+        "requirements.txt": "flask"
+      },
+      "expected_change": "modified requirements.txt"
+    }
   },
   {
     "id": "edge_zip_traversal",

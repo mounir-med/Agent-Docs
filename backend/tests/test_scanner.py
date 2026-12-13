@@ -364,3 +364,30 @@ def test_scanner_handles_arbitrary_python_source(tmp_path):
         assert isinstance(result.get("files"), list)
 
     check()
+
+
+
+def test_scanner_applies_prefixes_from_included_fastapi_routers(tmp_path):
+    from app.scanner import scan
+
+    (tmp_path / "routers").mkdir()
+    (tmp_path / "routers" / "users.py").write_text(
+        'from fastapi import APIRouter\n'
+        'users = APIRouter(prefix="/v1/users")\n'
+        '@users.get("/{user_id}")\n'
+        'def get_user(user_id: int): return {"id": user_id}\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "main.py").write_text(
+        'from fastapi import FastAPI\n'
+        'from routers.users import users\n'
+        'app = FastAPI()\n'
+        'app.include_router(users)\n',
+        encoding="utf-8",
+    )
+
+    snapshot = scan(tmp_path)
+
+    assert [(route["method"], route["path"]) for route in snapshot["endpoints"]] == [
+        ("GET", "/v1/users/{user_id}")
+    ]

@@ -1,0 +1,38 @@
+C:\Users\PC\AppData\Roaming\Python\Python311\site-packages\pytest_asyncio\plugin.py:247: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...............F...............................................s.....    [100%]
+================================== FAILURES ===================================
+______________________ test_eval_writes_measured_metrics ______________________
+
+tmp_path = WindowsPath('C:/Users/PC/AppData/Local/Temp/pytest-of-PC/pytest-57/test_eval_writes_measured_metr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000201C410E210>
+
+    def test_eval_writes_measured_metrics(tmp_path, monkeypatch):
+        import eval as module
+    
+        root = Path(__file__).resolve().parents[2]
+        monkeypatch.setattr(module, "ROOT", root)
+        monkeypatch.setattr(module, "CASES", root / "data/tests/cases.json")
+        metrics_path = tmp_path / "metrics.json"
+        metrics = evaluate(metrics_path)
+        assert metrics["cases_total"] >= 20
+>       assert metrics["cases_measured"] == 15
+E       assert 18 == 15
+
+backend\tests\test_eval.py:16: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Indicateur | Valeur
+cases_total | 27
+cases_measured | 18
+routes_precision | 0.5
+routes_recall | 0.36363636363636365
+symbols_fraction | 1.0
+required_documents_fraction | 1.0
+verifier_score_mean | 100.0
+analysis_ms_mean | 15.641922222938673
+workflow_success_rate | 1.0
+=========================== short test summary info ===========================
+FAILED backend/tests/test_eval.py::test_eval_writes_measured_metrics - assert...
+1 failed, 67 passed, 1 skipped in 8.85s

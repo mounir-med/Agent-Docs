@@ -423,3 +423,91 @@ def test_zip_traversal_property_is_rejected():
             db.close()
 
     check()
+
+
+@pytest.mark.parametrize(
+    ("before_files", "after_files", "expected_file_changes", "expected_endpoint_change"),
+    [
+        (
+            {"main.py": 'from fastapi import FastAPI\napp=FastAPI()\n@app.get("/one")\ndef one(): return 1\n'},
+            {"main.py": 'from fastapi import FastAPI\napp=FastAPI()\n@app.get("/one")\ndef one(): return 1\n@app.get("/two")\ndef two(): return 2\n'},
+            {"modified"}, "endpoint_added",
+        ),
+        (
+            {"main.py": 'from fastapi import FastAPI\napp=FastAPI()\n@app.get("/old")\ndef old(): return 1\n'},
+            {"main.py": 'from fastapi import FastAPI\napp=FastAPI()\n'},
+            {"modified"}, "endpoint_removed",
+        ),
+        (
+            {"old.py": 'def retained(): return 1\n'},
+            {"renamed.py": 'def retained(): return 1\n'},
+            {"added", "removed"}, None,
+        ),
+        (
+            {"main.py": 'def run(): return 1\n', "requirements.txt": "fastapi\n"},
+            {"main.py": 'def run(): return 1\n', "requirements.txt": "flask\n"},
+            {"modified"}, None,
+        ),
+    ],
+    ids=["route-added", "route-removed", "file-renamed", "dependency-changed"],
+)
+def test_real_before_after_regressions(
+    before_files, after_files, expected_file_changes, expected_endpoint_change
+):
+    from app.config import DOCS
+    from app.models import Project
+
+    db = SessionLocal()
+    pid = None
+    try:
+        pid = store_zip("regression.zip", make_zip(), db)["id"]
+        project = db.get(Project, pid)
+        root = Path(project.root_path)
+        for name in list(root.iterdir()):
+            if name.is_file():
+                name.unlink()
+        for name, content in before_files.items():
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+
+        first = analyze(pid, BackgroundTasks(), db)
+        run_analysis(first["analysis_id"], pid)
+        db.expire_all()
+        generate(pid, db)
+
+        for name in list(root.rglob("*")):
+            if name.is_file():
+                name.unlink()
+        for directory in sorted((path for path in root.rglob("*") if path.is_dir()), reverse=True):
+            directory.rmdir()
+        for name, content in after_files.items():
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+
+        second = analyze(pid, BackgroundTasks(), db)
+        run_analysis(second["analysis_id"], pid)
+        db.expire_all()
+        result = compare(pid, db)
+        changes = result["changes"]
+        assert {change["type"] for change in changes if change.get("file")} & {"added", "removed", "modified"} == expected_file_changes
+        endpoint_changes = [change for change in changes if change["type"].startswith("endpoint_")]
+        if expected_endpoint_change:
+            assert [change["type"] for change in endpoint_changes] == [expected_endpoint_change]
+            if expected_endpoint_change == "endpoint_added":
+                assert any(change["type"] == "undocumented_endpoint" for change in changes)
+        else:
+            assert endpoint_changes == []
+    finally:
+        if pid:
+            project = db.get(Project, pid)
+            if project:
+                import shutil
+
+                shutil.rmtree(project.root_path, ignore_errors=True)
+                shutil.rmtree(DOCS / pid, ignore_errors=True)
+                (DOCS / f"{pid}.zip").unlink(missing_ok=True)
+                db.delete(project)
+                db.commit()
+        db.close()

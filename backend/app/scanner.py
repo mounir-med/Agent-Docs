@@ -250,6 +250,7 @@ def scan(
         "removed_files": len(set(previous_files) - current_paths),
     }
     dependency_graph = _resolve_dependencies(files, imports)
+    _apply_fastapi_router_prefixes(root, files, endpoints)
     return AnalysisResult(
         languages=languages,
         frameworks=sorted(frameworks),
@@ -264,6 +265,70 @@ def scan(
         warnings=warnings,
         incremental=incremental,
     ).model_dump()
+
+
+def _apply_fastapi_router_prefixes(
+    root: Path, files: list[dict[str, Any]], endpoints: list[dict[str, Any]]
+) -> None:
+    """Apply APIRouter prefixes to endpoints from routers included by the app."""
+    routers: dict[str, tuple[str, str]] = {}
+    included: set[str] = set()
+    for item in files:
+        if not item.get("path", "").endswith(".py"):
+            continue
+        source_path = str(item["path"])
+        try:
+            tree = ast.parse((root / source_path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            if isinstance(node.func, ast.Name) and node.func.id == "APIRouter":
+                variable = next(
+                    (
+                        target.id
+                        for statement in tree.body
+                        if isinstance(statement, ast.Assign)
+                        and isinstance(statement.value, ast.Call)
+                        and statement.value is node
+                        for target in statement.targets
+                        if isinstance(target, ast.Name)
+                    ),
+                    None,
+                )
+                prefix = next(
+                    (
+                        keyword.value.value
+                        for keyword in node.keywords
+                        if keyword.arg == "prefix"
+                        and isinstance(keyword.value, ast.Constant)
+                        and isinstance(keyword.value.value, str)
+                    ),
+                    "",
+                )
+                if variable and prefix:
+                    routers[variable] = (source_path, prefix)
+            if (
+                isinstance(node.func, ast.Attribute)
+                and node.func.attr == "include_router"
+                and node.args
+                and isinstance(node.args[0], ast.Name)
+            ):
+                included.add(node.args[0].id)
+
+    prefixes_by_file = {
+        source: prefix
+        for name, (source, prefix) in routers.items()
+        if name in included
+    }
+    for endpoint in endpoints:
+        endpoint_source = endpoint.get("source", {}).get("file")
+        applied_prefix = prefixes_by_file.get(endpoint_source)
+        if applied_prefix:
+            endpoint["path"] = (
+                f"{applied_prefix.rstrip('/')}/{endpoint['path'].lstrip('/')}"
+            )
 
 
 def _resolve_dependencies(files, imports):
