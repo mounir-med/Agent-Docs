@@ -9,7 +9,7 @@ from app.scanner import scan
 ROOT = Path(__file__).resolve().parent
 CASES = ROOT / "data/tests/cases.json"
 
-def evaluate() -> dict:
+def evaluate(output_path: Path | None = None) -> dict:
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     expected_routes: set[tuple[str, str]] = set()
     found_routes: set[tuple[str, str]] = set()
@@ -53,7 +53,7 @@ def evaluate() -> dict:
     precision = tp / len(found_routes) if found_routes else (1.0 if not expected_routes else 0.0)
     recall = tp / len(expected_routes) if expected_routes else 1.0
     metrics = {"cases_total": len(cases), "cases_measured": len(measured), "routes_precision": precision, "routes_recall": recall, "symbols_fraction": symbol_found / symbol_expected if symbol_expected else None, "verifier_score_mean": sum(verifier_scores) / len(verifier_scores) if verifier_scores else None, "analysis_ms_mean": sum(durations) / len(durations) if durations else None, "workflow_success_rate": successes / workflows if workflows else None, "workflow_cases": workflows, "details": measured}
-    (ROOT / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_path or ROOT / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Indicateur | Valeur")
     for key in ("cases_total", "cases_measured", "routes_precision", "routes_recall", "symbols_fraction", "verifier_score_mean", "analysis_ms_mean", "workflow_success_rate"):
         print(f"{key} | {metrics[key]}")
