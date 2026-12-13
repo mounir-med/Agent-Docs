@@ -51,4 +51,4 @@ Les documents de lancement attribuent le descriptif et la maquette à Elhamss Me
 - Étape 5 : Dockerfiles, Compose et healthchecks ajoutés; démarrage bloqué par le démon.
 - Étape 6 : Ollama exécuté sur trois dépôts; JSON valide 5/5; repli testé.
 - Étape 7 : README, STATUS, architecture, déploiement et mesures finalisés.
-- Étape 8 : rejouer les validations dans un clone frais; statut et traces dans `docs/traces/final_*`.
+- Étape 8 : un premier clone a révélé deux défauts de test; le contrat frontend et le décompte du cas vide ont été corrigés. Les commandes ont ensuite été rejouées dans un clone frais; traces dans `docs/traces/final_*`.
