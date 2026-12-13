@@ -1,9 +1,22 @@
 # Déploiement
 
-Le dépôt fournit un backend FastAPI local et un frontend Vite. Pour un déploiement, compiler le frontend avec `npm run build`, servir `frontend/dist` via un serveur statique configuré pour le routage SPA, puis exposer le backend ASGI avec Uvicorn derrière un proxy TLS.
+## Docker Compose
 
-Définir `ADA_STORAGE` et `ADA_DATABASE_URL` vers des volumes persistants et protégés. Configurer `ADA_CORS_ORIGINS` avec les origines exactes du frontend. Les fournisseurs externes se configurent côté serveur via `.env` ou les variables de l'environnement d'exécution.
+Copiez `.env.example` vers `.env`, puis, depuis PowerShell :
 
-Les limites de ressources sont validées au démarrage : `ADA_MAX_UPLOAD_BYTES` accepte 1 Kio à 1 Gio, `ADA_MAX_FILES` 1 à 100 000 fichiers, `ADA_MAX_CONCURRENT_ANALYSES` 1 à 32 workers et `ADA_MAX_QUEUED_ANALYSES` 1 à 10 000 tâches. Les analyses résident dans SQLite; exécutez l'application en processus unique tant que la file n'est pas externalisée vers un broker/worker partagé.
+```powershell
+Copy-Item .env.example .env
+docker compose config
+docker compose up -d --build --wait
+Invoke-RestMethod http://localhost:8080/api/health
+Invoke-WebRequest http://localhost:8080/
+docker compose down
+```
 
-Cette application n'inclut pas encore d'authentification multi-utilisateur ni d'isolation des projets entre utilisateurs. Elle est conçue comme un outil local/de confiance; ne l'exposez pas publiquement sans ajouter ces contrôles et une politique de sauvegarde adaptée.
+Le backend écoute dans son conteneur sur le port 8000 sous un utilisateur non-root. Nginx sert le frontend sur le port 8080 et relaie `/api`. Compose n’active le frontend qu’après l’état sain du backend. Le volume `ada_storage` garde la base SQLite, les projets importés et les documents générés après suppression des conteneurs.
+
+## Déploiement sans Docker
+
+Compiler le frontend (`npm run build`), servir `frontend/dist` avec routage SPA et exposer FastAPI derrière un proxy TLS. Définir `ADA_STORAGE`, `ADA_DATABASE_URL` et `ADA_CORS_ORIGINS` pour l’environnement d’exécution. Utiliser un processus backend unique tant que la file reste dans SQLite.
+
+L’application n’inclut pas l’authentification multi-utilisateur. Ne l’exposez pas publiquement sans ajouter cette protection et une politique de sauvegarde. Le démarrage Docker n’a pas pu être exécuté pendant cette session, car le démon Docker Desktop n’était pas démarré; voir `docs/BLOCAGES.md`.
