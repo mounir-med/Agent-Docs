@@ -1,0 +1,29 @@
+
+> ai-documentation-agent-ui@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 C:/Users/PC/Desktop/Agent-de-documentation-automatique/frontend
+
+ ✓ src/labels.test.ts (3 tests) 8ms
+stderr | src/components/AgentsPage.test.tsx > multi-agent page > shows the pipeline and an empty state before any run
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/App.test.tsx > application navigation > renders real dashboard metrics and the project empty state
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/AgentsPage.test.tsx (5 tests) 1251ms
+   ✓ multi-agent page > shows the pipeline and an empty state before any run 391ms
+   ✓ multi-agent page > runs the workflow and displays results, verification, trace and documents 465ms
+ ✓ src/App.test.tsx (7 tests) 2637ms
+   ✓ application navigation > renders real dashboard metrics and the project empty state 567ms
+   ✓ application navigation > loads real project rows and links to the project view 403ms
+   ✓ application navigation > starts an analysis, polls its persisted state, and refreshes the project 1013ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  13:54:04
+   Duration  27.58s (transform 2.42s, setup 10.20s, collect 7.20s, tests 3.90s, environment 32.19s, prepare 20.31s)
+

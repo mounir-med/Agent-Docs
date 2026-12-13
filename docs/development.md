@@ -41,3 +41,20 @@ Les archives importées, résultats SQLite et documents générés sont placés 
 ## File d'analyses
 
 Les analyses sont persistées dans SQLite puis consommées par un pool asyncio dont la taille suit `ADA_MAX_CONCURRENT_ANALYSES`. Au redémarrage, les tâches en attente ou en cours sont remises en attente; une analyse interrompue repart du scan complet. Les snapshots précédents permettent cependant de réutiliser les extractions syntaxiques des fichiers dont l'empreinte n'a pas changé.
+
+
+## Commandes de développement
+
+Les cibles Make sont `setup`, `test`, `lint`, `eval` et `docker-up`. Équivalents PowerShell depuis la racine :
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pip install -e .
+npm ci --prefix frontend
+python -m pytest backend/tests -q
+npm test --prefix frontend
+python -m ruff check backend/app backend/tests
+python -m mypy backend/app
+python eval.py
+docker compose up -d --build --wait
+```

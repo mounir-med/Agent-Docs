@@ -1,0 +1,36 @@
+{
+  "project": "fastapi",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "completed",
+  "workflow_latency_ms": 86410.363,
+  "valid_json": 2,
+  "responses": [
+    {
+      "latency_ms": 13654.248,
+      "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"Python\",\"FastAPI\",\"endpoints\"]},\"files\":[{\"path\":\"main.py\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"Python\",\"list_items\"]}]}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 71845.224,
+      "response": "{\n  \"description\": \"Le document décrit une fonction nommée list_items dans le fichier main.py qui semble être une partie d'un dépôt logiciel. La fonction n'a pas de documentation associée.\",\n  \"facts\": [\n    \"La fonction list_items est définie dans le fichier main.py.\",\n    \"La fonction list_items n'a pas de docstring.\",\n    \"La fonction list_items n'a pas d'implémentation détaillée dans la source.\",\n    \"La fonction list_items est une fonction de type 'function'.\",\n    \"La signature de la fonction list_items est list_items().\",\n    \"La fonction list_items est signée avec les symboles {'name': 'list_items', 'kind': 'function', 'signature': 'list_items()', 'docstring': '', 'source': {'file': 'main.py', 'line': 4}, 'confidence': 'high'}\",\n    \"La fonction list_items est probablement implémentée dans une section du fichier main.py au niveau de la ligne 4.\",\n    \"La fonction list_items est considérée comme assez fiable (confidence: high).\"\n  ],\n  \"uncertainties\": [\n    \"Il n'y a pas de détails supplémentaires sur l'utilisation de la fonction list_items.\",\n    \"La fonction list_items n'a pas d'implémentation détaillée dans la source fournie.\",\n    \"La fonction list_items pourrait avoir été déplacée ou modifiée depuis sa dernière mention dans le fichier.\",\n    \"Il n'est pas clair si la fonction list_items est utilisée par d'autres fonctions ou classes dans le dépôt.\",\n    \"Il n'y a pas de mention de la manière dont list_items est appelée dans le code.\",\n    \"Il n'y a pas de documentation supplémentaire sur l'intention ou la logique de list_items.\",\n    \"La fonction list_items peut avoir été écrite de manière à ne pas être fiable ou à ne pas être utile.\",\n    \"Il est possible que d'autres fonctionnalités soient présentes dans le dépôt qui n'ont pas été mentionnées ici.\"\n  ]\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/classification.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/modules.md",
+    "modules/main.py.md",
+    "openapi.yaml"
+  ],
+  "warnings": [
+    "Contenu généré par IA identifié : 1 problème(s)"
+  ]
+}

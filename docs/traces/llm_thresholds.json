@@ -1,0 +1,78 @@
+{
+  "projects": [
+    {
+      "name": "fastapi",
+      "expected": "api_service",
+      "prediction": "api_service",
+      "confidence": 0.9,
+      "status": "completed",
+      "responses": [
+        {
+          "latency_ms": 13654.248,
+          "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"Python\",\"FastAPI\",\"endpoints\"]},\"files\":[{\"path\":\"main.py\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"Python\",\"list_items\"]}]}",
+          "json_valid": true
+        },
+        {
+          "latency_ms": 71845.224,
+          "response": "{\n  \"description\": \"Le document décrit une fonction nommée list_items dans le fichier main.py qui semble être une partie d'un dépôt logiciel. La fonction n'a pas de documentation associée.\",\n  \"facts\": [\n    \"La fonction list_items est définie dans le fichier main.py.\",\n    \"La fonction list_items n'a pas de docstring.\",\n    \"La fonction list_items n'a pas d'implémentation détaillée dans la source.\",\n    \"La fonction list_items est une fonction de type 'function'.\",\n    \"La signature de la fonction list_items est list_items().\",\n    \"La fonction list_items est signée avec les symboles {'name': 'list_items', 'kind': 'function', 'signature': 'list_items()', 'docstring': '', 'source': {'file': 'main.py', 'line': 4}, 'confidence': 'high'}\",\n    \"La fonction list_items est probablement implémentée dans une section du fichier main.py au niveau de la ligne 4.\",\n    \"La fonction list_items est considérée comme assez fiable (confidence: high).\"\n  ],\n  \"uncertainties\": [\n    \"Il n'y a pas de détails supplémentaires sur l'utilisation de la fonction list_items.\",\n    \"La fonction list_items n'a pas d'implémentation détaillée dans la source fournie.\",\n    \"La fonction list_items pourrait avoir été déplacée ou modifiée depuis sa dernière mention dans le fichier.\",\n    \"Il n'est pas clair si la fonction list_items est utilisée par d'autres fonctions ou classes dans le dépôt.\",\n    \"Il n'y a pas de mention de la manière dont list_items est appelée dans le code.\",\n    \"Il n'y a pas de documentation supplémentaire sur l'intention ou la logique de list_items.\",\n    \"La fonction list_items peut avoir été écrite de manière à ne pas être fiable ou à ne pas être utile.\",\n    \"Il est possible que d'autres fonctionnalités soient présentes dans le dépôt qui n'ont pas été mentionnées ici.\"\n  ]\n}",
+          "json_valid": true
+        }
+      ]
+    },
+    {
+      "name": "flask",
+      "expected": "api_service",
+      "prediction": "api_service",
+      "confidence": 0.9,
+      "status": "completed",
+      "responses": [
+        {
+          "latency_ms": 11711.629,
+          "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"Flask\",\"Python\"]},\"files\":[{\"path\":\"app.py\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"Flask\",\"Python\"]}]}",
+          "json_valid": true
+        },
+        {
+          "latency_ms": 63844.962,
+          "response": "{\n  \"description\": \"Cette donnée extraites provient d'un fichier appelé app.py, et elle décrit la fonction ping qui est définie dans ce fichier. Le ping est une fonction avec un seul paramètre qui ne possède pas de documentation.\",\n  \"facts\": [\n    \"app.py est le nom du fichier source.\",\n    \"La fonction ping est une fonction définie dans le fichier app.py.\",\n    \"La fonction ping n'a pas de documentation (docstring).\",\n    \"La fonction ping est définie à la ligne 4 du fichier app.py.\",\n    \"La fonction ping ne prend aucun argument (paramètres).\",\n    \"La fonction ping n'est pas une méthode (la signature est en dehors des parenthèses).\",\n    \"La fonction ping est définie dans une fonction (la signature inclut des parenthèses).\",\n    \"La fonction ping est une fonction simple sans spécification de signature.\"\n  ],\n  \"uncertainties\": [\n    \"Il n'y a pas de détails sur la logique ou l'action exécutée par la fonction ping.\",\n    \"Il n'y a pas de détails sur la communication possible entre cette fonction et d'autres.\",\n    \"Il n'y a pas de détails sur la manière dont cette fonction est appelée ou interagit.\",\n    \"Il n'y a pas de détails sur la conception de la fonction ping (par exemple, si elle est asynchrone ou sychronue).\",\n    \"Il n'y a pas de détails sur les entrées ou sorties de la fonction ping.\",\n    \"Il n'y a pas de détails sur l'implémentation internationale de la fonction ping.\",\n    \"Il n'y a pas de détails sur la manière dont la fonction ping pourrait être testée ou vérifiée.\",\n    \"Il n'y a pas de détails sur la configuration ou l'environnement dans lequel cette fonction fonctionne.\"\n  ]\n}",
+          "json_valid": true
+        }
+      ]
+    },
+    {
+      "name": "express",
+      "expected": "api_service",
+      "prediction": "api_service",
+      "confidence": 0.9,
+      "status": "completed",
+      "responses": [
+        {
+          "latency_ms": 12466.8,
+          "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"languages JavaScript:1, frameworks Express, endpoints 1\"]},\"files\":[{\"path\":\"index.js\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"language JavaScript, static_role api\"]}]}",
+          "json_valid": true
+        }
+      ]
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.5,
+      "automatic": 3,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.65,
+      "automatic": 3,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "automatic": 3,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "automatic": 0,
+      "accuracy": null
+    }
+  ]
+}

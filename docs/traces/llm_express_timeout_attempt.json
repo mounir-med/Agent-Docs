@@ -1,0 +1,29 @@
+{
+  "project": "express",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "degraded",
+  "workflow_latency_ms": 30098.094,
+  "valid_json": 1,
+  "responses": [
+    {
+      "latency_ms": 69256.291,
+      "response": "{\n  \"project\": {\n    \"type\": \"api_service\",\n    \"confidence\": 0.95,\n    \"evidence\": [\n      \"Python\"\n    ]\n  },\n  \"files\": [\n    {\n      \"path\": \"app.py\",\n      \"role\": \"api\",\n      \"confidence\": 0.95,\n      \"evidence\": [\n        \"Flask\",\n        \"ping\"\n      ]\n    }\n  ]\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/modules.md",
+    "openapi.yaml"
+  ],
+  "warnings": [
+    "Classification indisponible : le document de classification n’a pas été produit."
+  ]
+}

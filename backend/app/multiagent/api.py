@@ -77,9 +77,7 @@ def run_agents(project_id: str, db: Session = Depends(get_db)):
         )
     except Exception as exc:
         logger.exception("Multi-agent workflow crashed")
-        raise HTTPException(
-            500, f"Le workflow multi-agents a échoué ({type(exc).__name__})"
-        ) from exc
+        raise HTTPException(500, "Le workflow multi-agents a échoué") from exc
     record = AgentRun(
         id=report.run_id,
         project_id=project_id,

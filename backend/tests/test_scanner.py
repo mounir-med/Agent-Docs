@@ -348,3 +348,19 @@ def test_python_relative_import_above_project_root_does_not_crash(tmp_path):
 
     assert all(edge["resolved"] is None for edge in edges)
     assert {edge["resolution"] for edge in edges} == {"unresolved"}
+
+
+def test_scanner_handles_arbitrary_python_source(tmp_path):
+    from app.scanner import scan
+    from hypothesis import given, settings
+    from hypothesis import strategies as st
+
+    @settings(max_examples=40, deadline=None)
+    @given(st.text(max_size=500))
+    def check(source):
+        (tmp_path / "generated.py").write_text(source, encoding="utf-8")
+        result = scan(tmp_path)
+        assert isinstance(result, dict)
+        assert isinstance(result.get("files"), list)
+
+    check()

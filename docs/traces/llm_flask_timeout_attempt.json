@@ -1,0 +1,17 @@
+{
+  "project": "flask",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "failed",
+  "workflow_latency_ms": 60062.145,
+  "valid_json": 1,
+  "responses": [
+    {
+      "latency_ms": 84175.824,
+      "response": "{\n  \"description\": \"La description est limitée à 1200 caractères et ne traite que des symboles extraites.\",\n  \"facts\": [\n    {\"name\": \"list_items\", \"kind\": \"function\", \"signature\": \"list_items()\", \"source\": \"main.py\", \"line\": 4, \"confidence\": \"high\"},\n    {\"name\": \"données\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"symboles\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"dépôt\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"logiciel\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"symboles\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"données\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"},\n    {\"name\": \"source\", \"kind\": \"non-reliable\", \"signature\": \"\", \"source\": \"DONNÉES EXTRAITES\", \"line\": null, \"confidence\": \"low\"}\n  ],\n  \"uncertainties\": [\n    \"La donnée non fiable indique que les symboles prouvent la présence de la fonction list_items dans le fichier main.py, mais ne confirment pas leur contenu ou leur comportement.\"\n  ]\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [],
+  "warnings": []
+}

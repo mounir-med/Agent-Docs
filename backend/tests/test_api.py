@@ -397,3 +397,29 @@ def test_startup_recovery_requeues_interrupted_jobs_for_worker():
                 db.delete(project)
                 db.commit()
         db.close()
+
+
+def test_zip_traversal_property_is_rejected():
+    from hypothesis import given
+    from hypothesis import strategies as st
+
+    @given(
+        st.text(
+            alphabet=st.characters(blacklist_categories=("Cs",)),
+            min_size=1,
+            max_size=30,
+        )
+    )
+    def check(name):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as archive:
+            archive.writestr(f"../{name}.txt", "payload")
+        db = SessionLocal()
+        try:
+            with pytest.raises(HTTPException) as error:
+                store_zip("generated.zip", data.getvalue(), db)
+            assert error.value.status_code == 400
+        finally:
+            db.close()
+
+    check()

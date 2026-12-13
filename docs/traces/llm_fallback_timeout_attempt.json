@@ -1,0 +1,21 @@
+{
+  "provider": "unreachable local port",
+  "status": "completed",
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/classification.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/modules.md",
+    "modules/main.py.md",
+    "openapi.yaml"
+  ],
+  "warnings": [
+    "Réponse IA de classification invalide (ConnectError); règles statiques utilisées.",
+    "Explication IA indisponible pour main.py (ConnectError)."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "project": "flask",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "completed",
+  "workflow_latency_ms": 75634.534,
+  "valid_json": 2,
+  "responses": [
+    {
+      "latency_ms": 11711.629,
+      "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"Flask\",\"Python\"]},\"files\":[{\"path\":\"app.py\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"Flask\",\"Python\"]}]}",
+      "json_valid": true
+    },
+    {
+      "latency_ms": 63844.962,
+      "response": "{\n  \"description\": \"Cette donnée extraites provient d'un fichier appelé app.py, et elle décrit la fonction ping qui est définie dans ce fichier. Le ping est une fonction avec un seul paramètre qui ne possède pas de documentation.\",\n  \"facts\": [\n    \"app.py est le nom du fichier source.\",\n    \"La fonction ping est une fonction définie dans le fichier app.py.\",\n    \"La fonction ping n'a pas de documentation (docstring).\",\n    \"La fonction ping est définie à la ligne 4 du fichier app.py.\",\n    \"La fonction ping ne prend aucun argument (paramètres).\",\n    \"La fonction ping n'est pas une méthode (la signature est en dehors des parenthèses).\",\n    \"La fonction ping est définie dans une fonction (la signature inclut des parenthèses).\",\n    \"La fonction ping est une fonction simple sans spécification de signature.\"\n  ],\n  \"uncertainties\": [\n    \"Il n'y a pas de détails sur la logique ou l'action exécutée par la fonction ping.\",\n    \"Il n'y a pas de détails sur la communication possible entre cette fonction et d'autres.\",\n    \"Il n'y a pas de détails sur la manière dont cette fonction est appelée ou interagit.\",\n    \"Il n'y a pas de détails sur la conception de la fonction ping (par exemple, si elle est asynchrone ou sychronue).\",\n    \"Il n'y a pas de détails sur les entrées ou sorties de la fonction ping.\",\n    \"Il n'y a pas de détails sur l'implémentation internationale de la fonction ping.\",\n    \"Il n'y a pas de détails sur la manière dont la fonction ping pourrait être testée ou vérifiée.\",\n    \"Il n'y a pas de détails sur la configuration ou l'environnement dans lequel cette fonction fonctionne.\"\n  ]\n}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/classification.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/modules.md",
+    "modules/app.py.md",
+    "openapi.yaml"
+  ],
+  "warnings": [
+    "Contenu généré par IA identifié : 1 problème(s)"
+  ]
+}

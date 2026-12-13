@@ -94,7 +94,7 @@ python -m pip install -r backend\requirements.txt
 python -m pip install -e .
 Copy-Item .env.example .env
 Set-Location frontend
-npm install
+npm ci
 Set-Location ..
 ```
 
@@ -106,7 +106,7 @@ source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
 python -m pip install -e .
 cp .env.example .env
-cd frontend && npm install && cd ..
+cd frontend && npm ci && cd ..
 ```
 
 > `python -m pip install -e .` installe la commande `ada`. Le fichier `.env` est lu **à la racine du projet**.
@@ -257,6 +257,8 @@ Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques s
 | `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
 | `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
 | `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
+| `ADA_AGENT_TIMEOUT_SECONDS` | `30` | Délai maximal par agent (0,1 à 600 s) |
+| `ADA_CLASSIFIER_MIN_CONFIDENCE` | `0.65` | Seuil de confiance; sous ce seuil, règles statiques conservées |
 
 ## Fournisseurs IA
 
@@ -280,19 +282,33 @@ Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LL
 
 `tree-sitter` est volontairement limité à `>=0.23,<0.26` : la version 0.26.0 associée à `tree-sitter-language-pack` 0.13 provoque un plantage natif (segfault). Ne relâchez pas cette contrainte sans retester l'analyse d'un projet multi-langage.
 
-## Tests et CI
+## Docker Compose
 
 ```powershell
-python -m ruff check backend/app backend/tests
-python -m pytest backend/tests -q
-Set-Location frontend
-npm test
-npm run build
+Copy-Item .env.example .env
+docker compose config
+docker compose up -d --build --wait
+Invoke-RestMethod http://localhost:8080/api/health
+Invoke-WebRequest http://localhost:8080/
+docker compose down
 ```
 
-D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
+Les données persistent dans le volume Docker `ada_storage`. Le service frontend est exposé au port 8080 par défaut (`FRONTEND_PORT` peut le modifier).
 
-Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
+## Évaluation, tests et CI
+
+```powershell
+python eval.py
+python -m ruff check backend/app backend/tests
+python -m mypy backend/app
+python -m pytest --cov=backend/app backend/tests -q
+npm test --prefix frontend
+npm run build --prefix frontend
+```
+
+`metrics.json` conserve les dernières mesures d’évaluation et `docs/traces/` conserve les sorties brutes. GitHub Actions contrôle backend, frontend, paquet installable et images Docker. Le seuil de couverture CI est 80 %; la mesure de cette session est 80 %, sous l’objectif initial de 95 %.
+
+Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend : 15 tests réussis et build réussi à l’étape 0. Docker Compose a été validé en configuration, mais les conteneurs n’ont pas démarré car Docker Engine n’était pas actif. Le build frontend peut signaler un chunk Mermaid volumineux chargé à la demande.
 
 ## Limites connues
 
@@ -407,7 +423,7 @@ python -m pip install -r backend\requirements.txt
 python -m pip install -e .
 Copy-Item .env.example .env
 Set-Location frontend
-npm install
+npm ci
 Set-Location ..
 ```
 
@@ -419,7 +435,7 @@ source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
 python -m pip install -e .
 cp .env.example .env
-cd frontend && npm install && cd ..
+cd frontend && npm ci && cd ..
 ```
 
 > `python -m pip install -e .` installe la commande `ada`. Le fichier `.env` est lu **à la racine du projet**.
@@ -570,6 +586,8 @@ Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques s
 | `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
 | `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
 | `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
+| `ADA_AGENT_TIMEOUT_SECONDS` | `30` | Délai maximal par agent (0,1 à 600 s) |
+| `ADA_CLASSIFIER_MIN_CONFIDENCE` | `0.65` | Seuil de confiance; sous ce seuil, règles statiques conservées |
 
 ## Fournisseurs IA
 
@@ -593,19 +611,33 @@ Les clés restent côté serveur et ne sont jamais renvoyées au frontend. Le LL
 
 `tree-sitter` est volontairement limité à `>=0.23,<0.26` : la version 0.26.0 associée à `tree-sitter-language-pack` 0.13 provoque un plantage natif (segfault). Ne relâchez pas cette contrainte sans retester l'analyse d'un projet multi-langage.
 
-## Tests et CI
+## Docker Compose
 
 ```powershell
-python -m ruff check backend/app backend/tests
-python -m pytest backend/tests -q
-Set-Location frontend
-npm test
-npm run build
+Copy-Item .env.example .env
+docker compose config
+docker compose up -d --build --wait
+Invoke-RestMethod http://localhost:8080/api/health
+Invoke-WebRequest http://localhost:8080/
+docker compose down
 ```
 
-D'après [STATUS.md](STATUS.md), dernière validation : Ruff sans erreur, 59 tests pytest et 15 tests Vitest réussis, build frontend réussi, parcours API complet import → analyse → génération → comparaison → téléchargement exécuté. Le build peut signaler un chunk supérieur à 500 Ko (moteur Mermaid, chargé à la demande).
+Les données persistent dans le volume Docker `ada_storage`. Le service frontend est exposé au port 8080 par défaut (`FRONTEND_PORT` peut le modifier).
 
-Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, tests, build, fraîcheur de la documentation de la fixture) mais **n'était pas présent dans l'archive analysée** ; vérifiez qu'il est bien versionné.
+## Évaluation, tests et CI
+
+```powershell
+python eval.py
+python -m ruff check backend/app backend/tests
+python -m mypy backend/app
+python -m pytest --cov=backend/app backend/tests -q
+npm test --prefix frontend
+npm run build --prefix frontend
+```
+
+`metrics.json` conserve les dernières mesures d’évaluation et `docs/traces/` conserve les sorties brutes. GitHub Actions contrôle backend, frontend, paquet installable et images Docker. Le seuil de couverture CI est 80 %; la mesure de cette session est 80 %, sous l’objectif initial de 95 %.
+
+Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend : 15 tests réussis et build réussi à l’étape 0. Docker Compose a été validé en configuration, mais les conteneurs n’ont pas démarré car Docker Engine n’était pas actif. Le build frontend peut signaler un chunk Mermaid volumineux chargé à la demande.
 
 ## Limites connues
 
@@ -625,3 +657,20 @@ Le workflow `.github/workflows/ci.yml` est décrit dans la documentation (Ruff, 
 - [Workflow multi-agents](docs/multi-agents.md)
 - [Guide utilisateur](docs/user_guide.md)
 - [Installation](docs/installation.md) · [Développement](docs/development.md) · [Tests](docs/testing.md) · [Déploiement](docs/deployment.md)
+
+
+## Binôme et répartition des tâches T1 à T15
+
+Le dossier pédagogique répartit cadrage et maquette à Elhamss Med Mounir, dataset et consolidation à Salah Mouad. Pour T5 à T15, l’auteur Git des commits de cette session est `med mounir`; cette attribution reflète les métadonnées du dépôt et ne mesure pas le temps passé.
+
+| Tâches | Contenu réalisé | Attribution consignée |
+|---|---|---|
+| T1 | Cadrage et descriptif | Elhamss Med Mounir |
+| T2 | Corpus synthétique et réponses attendues | Salah Mouad (répartition pédagogique) |
+| T3 | Architecture et maquette | Elhamss Med Mounir |
+| T4 | Consolidation du pipeline | Salah Mouad (répartition pédagogique) |
+| T5–T8 | Réparation du workflow, robustesse, tests, évaluation | `med mounir` selon les commits |
+| T9–T12 | Qualité, CI, paquet et Docker | `med mounir` selon les commits |
+| T13–T15 | Test Ollama, rapport de mesures et soutenance | `med mounir` selon les commits |
+
+Voir [docs/semaine1/4-pipeline.md](docs/semaine1/4-pipeline.md) et [docs/RAPPORT_FINAL.md](docs/RAPPORT_FINAL.md).

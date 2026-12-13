@@ -36,7 +36,7 @@ Documents obligatoires présents, liens relatifs valides, chaque endpoint détec
 
 ## Enrichissement IA (optionnel)
 
-Avec `ADA_LLM_PROVIDER=ollama` ou `cloud`, le classificateur envoie au modèle les langages, frameworks, chemins et noms de symboles extraits (pas le contenu complet des fichiers). Il classe le projet et jusqu’à 30 fichiers, puis écrit `docs/classification.md` avec les indices, la confiance estimée et la source du classement. Les autres fichiers utilisent des règles statiques. Sans fournisseur, ou si la réponse IA est invalide, les règles statiques gardent le workflow utilisable. Le Documentaliste peut aussi ajouter une explication par module (15 modules au maximum), marquée « générée par IA — à valider ».
+Avec `ADA_LLM_PROVIDER=ollama` ou `cloud`, le classificateur envoie au modèle les langages, frameworks, chemins et noms de symboles extraits (pas le contenu complet des fichiers). Il classe le projet et jusqu’à 30 fichiers, puis écrit `docs/classification.md` avec les indices, la confiance estimée et la source du classement. Les autres fichiers utilisent des règles statiques. Une confiance inférieure à `ADA_CLASSIFIER_MIN_CONFIDENCE` (0,65 par défaut) conserve la classe déterministe. Sans fournisseur, ou si la réponse IA est invalide, les règles statiques gardent le workflow utilisable. Le Documentaliste peut aussi ajouter une explication par module (15 modules au maximum), marquée « générée par IA — à valider ».
 
 ## Utilisation
 
@@ -58,4 +58,4 @@ Interface : bouton « Workflow multi-agents » sur la page d'un projet.
 
 ## Limites
 
-L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence; il n'y a pas de délai maximal par agent.
+L'exécution est synchrone dans la requête HTTP : elle convient aux projets de taille courante, mais un très gros projet ou un fournisseur IA lent allongera la réponse. Les agents s'exécutent en séquence. Un délai maximal par agent sera ajouté dans l’étape de robustesse.

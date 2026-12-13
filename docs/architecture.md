@@ -2,11 +2,14 @@
 
 ```mermaid
 flowchart LR
-  Browser[React + Vite] -->|Axios /api| API[FastAPI]
-  API --> SQLite[(SQLite / SQLAlchemy)]
-  API --> Scanner[Scanner + AST + empreintes SHA-256]
-  Scanner --> Generator[Générateurs Markdown / Mermaid / OpenAPI]
-  API -. configuration .-> LLM[Ollama ou endpoint compatible]
+  Browser[React + Nginx] -->|/api| API[FastAPI]
+  CLI[CLI ada] --> Scanner
+  API --> DB[(SQLite + volume storage)]
+  API --> Scanner[Scanner AST + Tree-sitter]
+  API --> Orch[Orchestrateur]
+  Orch --> Analyste --> ApiAgent[API] --> Classifier[Classificateur] --> Doc[Documentaliste] --> Verifier[Vérificateur]
+  Scanner --> Generator[Markdown / Mermaid / OpenAPI]
+  Doc -. optionnel .-> LLM[Ollama ou API compatible]
 ```
 
-L'import ZIP est extrait dans `storage/projects/<uuid>`. L'analyse n'exécute aucun contenu importé. Les résultats, snapshots, documents et états de tâche sont conservés dans SQLite; les documents sont écrits dans `storage/generated_docs/<uuid>`.
+Les archives importées sont extraites sous `storage/projects/<uuid>` et ne sont jamais exécutées. Les documents générés sont écrits sous `storage/generated_docs/<uuid>`. En Docker, le volume `ada_storage` persiste les données SQLite et fichiers. Le frontend Nginx relaie `/api` au backend et prend en charge le routage SPA.

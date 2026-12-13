@@ -1,0 +1,283 @@
+{
+  "cases_total": 24,
+  "cases_measured": 15,
+  "routes_precision": 1.0,
+  "routes_recall": 1.0,
+  "symbols_fraction": 1.0,
+  "verifier_score_mean": 100.0,
+  "analysis_ms_mean": 6.779080000706017,
+  "required_documents_fraction": 1.0,
+  "workflow_success_rate": 1.0,
+  "workflow_cases": 15,
+  "details": [
+    {
+      "id": "fixture",
+      "routes_expected": [
+        [
+          "GET",
+          "/hello/{name}"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/hello/{name}"
+        ]
+      ],
+      "symbols_expected": 6,
+      "symbols_found": 6,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 50.91,
+      "warnings": []
+    },
+    {
+      "id": "fastapi",
+      "routes_expected": [
+        [
+          "GET",
+          "/items"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/items"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 3.468,
+      "warnings": []
+    },
+    {
+      "id": "flask",
+      "routes_expected": [
+        [
+          "GET",
+          "/ping"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/ping"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 2.975,
+      "warnings": []
+    },
+    {
+      "id": "django",
+      "routes_expected": [
+        [
+          "ANY",
+          "home/"
+        ]
+      ],
+      "routes_found": [
+        [
+          "ANY",
+          "home/"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 3.065,
+      "warnings": [
+        "urls.py:3: route Django détectée; les méthodes HTTP de la vue ne sont pas déductibles statiquement."
+      ]
+    },
+    {
+      "id": "express",
+      "routes_expected": [
+        [
+          "GET",
+          "/health"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/health"
+        ]
+      ],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 6.206,
+      "warnings": []
+    },
+    {
+      "id": "laravel",
+      "routes_expected": [
+        [
+          "GET",
+          "/status"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/status"
+        ]
+      ],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 4.881,
+      "warnings": []
+    },
+    {
+      "id": "relative_import",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 2,
+      "symbols_found": 2,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 5.561,
+      "warnings": []
+    },
+    {
+      "id": "secret_case",
+      "routes_expected": [
+        [
+          "GET",
+          "/safe"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/safe"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 4.176,
+      "warnings": []
+    },
+    {
+      "id": "symlink_case",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 3.187,
+      "warnings": []
+    },
+    {
+      "id": "empty",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "verification_score": null,
+      "workflow": "failed",
+      "analysis_ms": 1.658,
+      "warnings": []
+    },
+    {
+      "id": "invalid_python",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 2.473,
+      "warnings": [
+        "Syntaxe Python non analysée dans bad.py à la ligne 1"
+      ]
+    },
+    {
+      "id": "regression_1_before_after",
+      "routes_expected": [
+        [
+          "GET",
+          "/items"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/items"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 2.822,
+      "warnings": []
+    },
+    {
+      "id": "regression_2_before_after",
+      "routes_expected": [
+        [
+          "GET",
+          "/ping"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/ping"
+        ]
+      ],
+      "symbols_expected": 1,
+      "symbols_found": 1,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 2.849,
+      "warnings": []
+    },
+    {
+      "id": "regression_3_before_after",
+      "routes_expected": [
+        [
+          "GET",
+          "/health"
+        ]
+      ],
+      "routes_found": [
+        [
+          "GET",
+          "/health"
+        ]
+      ],
+      "symbols_expected": 0,
+      "symbols_found": 0,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 2.789,
+      "warnings": []
+    },
+    {
+      "id": "regression_4_before_after",
+      "routes_expected": [],
+      "routes_found": [],
+      "symbols_expected": 2,
+      "symbols_found": 2,
+      "verification_score": 100,
+      "workflow": "completed",
+      "analysis_ms": 4.667,
+      "warnings": []
+    }
+  ]
+}

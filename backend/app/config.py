@@ -64,3 +64,9 @@ def _bounded_float(name: str, default: float, minimum: float, maximum: float) ->
 
 
 AGENT_BACKOFF_SECONDS = _bounded_float("ADA_AGENT_BACKOFF_SECONDS", 0.25, 0.0, 10.0)
+
+AGENT_TIMEOUT_SECONDS = _bounded_float("ADA_AGENT_TIMEOUT_SECONDS", 30.0, 0.1, 600.0)
+
+CLASSIFIER_MIN_CONFIDENCE = _bounded_float(
+    "ADA_CLASSIFIER_MIN_CONFIDENCE", 0.65, 0.0, 1.0
+)

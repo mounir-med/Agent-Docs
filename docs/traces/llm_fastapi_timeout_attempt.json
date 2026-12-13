@@ -1,0 +1,17 @@
+{
+  "project": "fastapi",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "failed",
+  "workflow_latency_ms": 60842.734,
+  "valid_json": 1,
+  "responses": [
+    {
+      "latency_ms": 38318.82,
+      "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"Python\", \"FastAPI\", \"api\"]},\"files\":[{\"path\":\"main.py\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"FastAPI\", \"list_items\"]}]}",
+      "json_valid": true
+    }
+  ],
+  "documents": [],
+  "warnings": []
+}

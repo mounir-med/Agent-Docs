@@ -1,11 +1,11 @@
-"""Default pipeline: Analyste → API → Documentaliste → Vérificateur."""
+"""Default pipeline: Analyste → API → Classificateur → Documentaliste → Vérificateur."""
 
 from __future__ import annotations
 
 import time
 from pathlib import Path
 
-from ..config import AGENT_BACKOFF_SECONDS, AGENT_MAX_RETRIES
+from ..config import AGENT_BACKOFF_SECONDS, AGENT_MAX_RETRIES, AGENT_TIMEOUT_SECONDS
 from .agents import (
     AnalystAgent,
     ApiAgent,
@@ -41,6 +41,7 @@ def describe_pipeline() -> dict:
         "agents": [agent.describe() for agent in build_agents()],
         "max_retries": AGENT_MAX_RETRIES,
         "backoff_seconds": AGENT_BACKOFF_SECONDS,
+        "timeout_seconds": AGENT_TIMEOUT_SECONDS,
     }
 
 
@@ -53,6 +54,7 @@ def run_workflow(
     agents: list[Agent] | None = None,
     max_retries: int | None = None,
     backoff_seconds: float | None = None,
+    timeout_seconds: float | None = None,
     sleep=time.sleep,
 ) -> tuple[RunReport, SharedState]:
     state = SharedState(
@@ -68,5 +70,8 @@ def run_workflow(
             AGENT_BACKOFF_SECONDS if backoff_seconds is None else backoff_seconds
         ),
         sleep=sleep,
+        timeout_seconds=(
+            AGENT_TIMEOUT_SECONDS if timeout_seconds is None else timeout_seconds
+        ),
     )
     return orchestrator.run(state), state

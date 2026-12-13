@@ -12,3 +12,10 @@ build/
 storage/**
 !storage/projects/.gitkeep
 !storage/generated_docs/.gitkeep
+
+.hypothesis/
+.coverage
+htmlcov/
+.mypy_cache/
+
+dist/
