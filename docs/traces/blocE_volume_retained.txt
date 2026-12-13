@@ -1,0 +1,1 @@
+agent-de-documentation-automatique_ada_storage /var/lib/docker/volumes/agent-de-documentation-automatique_ada_storage/_data

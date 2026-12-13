@@ -5,3 +5,5 @@
 - `Fiche de révision.docx` était déjà absent de l’arbre de travail à l’ouverture de la session (suppression non indexée visible dans `git status`). La demande de l’étape 1 confirme son retrait; le fichier est enregistré comme supprimé dans Git.
 
 - Corpus de l'étape D : les seuls .env.test et lockfiles téléchargés ont été retirés du répertoire d'échantillons par scripts/fetch_samples.py; ils ne sont pas nécessaires pour scanner le code et peuvent contenir des valeurs de test. Les fichiers .env* et lockfiles sont désormais exclus automatiquement.
+
+- Suppression de claimidoc.db créé accidentellement dans la racine lors d'un import Python depuis un autre dépôt pendant la première tentative d'évaluation des archives. Fichier confirmé dans la racine du workspace (53248 octets).

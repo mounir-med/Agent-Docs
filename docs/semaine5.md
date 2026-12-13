@@ -1,16 +1,9 @@
 # Semaine 5 — conteneurs
 
-Le backend utilise une construction multi-étapes `python:3.12-slim` et démarre sous un utilisateur non-root. Son volume `/app/storage` conserve SQLite, projets et documents entre les redémarrages. Nginx sert le build Vite, transmet `/api` au backend et renvoie les routes inconnues vers `index.html` pour le routage SPA. Compose attend la santé du backend avant le frontend.
+Le build Compose a été exécuté avec `docker compose up -d --build --wait`; backend et frontend ont passé leurs healthchecks. Traces : `docs/traces/blocE_docker_up_final.txt` et `docs/traces/blocE_compose_config.txt`.
 
-Pour rejouer sous PowerShell :
+`GET /api/health` et `GET /` ont répondu 200. Le parcours réel a importé un ZIP, terminé l'analyse, généré neuf documents, exécuté le workflow (score 100, 24 événements de trace) et téléchargé une archive ZIP contenant 11 fichiers (`docs/traces/blocE_e2e.txt`). Le projet a survécu à `docker compose restart` avec une analyse terminée et neuf documents, puis a été supprimé par l'API (`docs/traces/blocE_volume_persisted.txt`, `blocE_cleanup.txt`).
 
-```powershell
-Copy-Item .env.example .env
-docker compose config
-docker compose up -d --build --wait
-Invoke-RestMethod http://localhost:8080/api/health
-Invoke-WebRequest http://localhost:8080/
-docker compose down
-```
+`docker compose exec backend id` indique `uid=100(ada)`. Hadolint 2.12.0 a été exécuté depuis son image pour les deux Dockerfiles; aucune sortie ni erreur (`blocE_hadolint.txt`). L'inspection des images finales n'a trouvé aucun `.env`, contenu de `storage/` ni `node_modules` (`blocE_backend_image_contents.txt`, `blocE_frontend_image_contents.txt`). Un `.dockerignore` racine exclut désormais `.env*`, storage, dépendances et les données d'évaluation du contexte backend; le frontend a aussi une exclusion `.env.*`.
 
-Les résultats de cette session sont dans `docs/traces/docker_*.txt`.
+Le volume nommé est resté présent après `docker compose down` (`blocE_volume_retained.txt`).

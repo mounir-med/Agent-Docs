@@ -1,0 +1,73 @@
+name: agent-de-documentation-automatique
+services:
+  backend:
+    build:
+      context: C:\Users\PC\Desktop\Agent-de-documentation-automatique
+      dockerfile: backend/Dockerfile
+    environment:
+      ADA_AGENT_BACKOFF_SECONDS: "0.25"
+      ADA_AGENT_MAX_RETRIES: "2"
+      ADA_CORS_ORIGINS: http://localhost:8080
+      ADA_DATABASE_URL: sqlite:////app/storage/agent.db
+      ADA_LLM_MAX_CONTEXT_CHARS: "20000"
+      ADA_LLM_MAX_RETRIES: "2"
+      ADA_LLM_PROVIDER: none
+      ADA_LLM_TIMEOUT_SECONDS: "90"
+      ADA_MAX_CONCURRENT_ANALYSES: "2"
+      ADA_MAX_FILES: "5000"
+      ADA_MAX_QUEUED_ANALYSES: "8"
+      ADA_MAX_UPLOAD_BYTES: "52428800"
+      ADA_STORAGE: /app/storage
+      LLM_API_KEY: ""
+      LLM_API_URL: ""
+      LLM_MODEL: ""
+      OLLAMA_MODEL: llama3.1
+      OLLAMA_URL: http://localhost:11434
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)
+      timeout: 5s
+      interval: 15s
+      retries: 5
+      start_period: 15s
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: ada_storage
+        target: /app/storage
+        volume: {}
+  frontend:
+    build:
+      context: C:\Users\PC\Desktop\Agent-de-documentation-automatique\frontend
+      dockerfile: Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - http://127.0.0.1/health
+      timeout: 5s
+      interval: 15s
+      retries: 5
+      start_period: 5s
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        target: 80
+        published: "8080"
+        protocol: tcp
+networks:
+  default:
+    name: agent-de-documentation-automatique_default
+volumes:
+  ada_storage:
+    name: agent-de-documentation-automatique_ada_storage

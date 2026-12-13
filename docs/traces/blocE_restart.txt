@@ -1,0 +1,4 @@
+ Container agent-de-documentation-automatique-backend-1  Restarting
+ Container agent-de-documentation-automatique-frontend-1  Restarting
+ Container agent-de-documentation-automatique-frontend-1  Started
+ Container agent-de-documentation-automatique-backend-1  Started
