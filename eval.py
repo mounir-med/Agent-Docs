@@ -20,7 +20,7 @@ def evaluate(output_path: Path | None = None) -> dict:
     measured = []
     for case in cases:
         path = ROOT / case["project"]
-        if not path.is_dir():
+        if not path.is_dir() and case.get("workflow_expected") != "failed":
             continue
         start = time.perf_counter()
         snapshot = scan(path)

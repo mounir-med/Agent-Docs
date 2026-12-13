@@ -1,0 +1,6 @@
+Processing c:\users\pc\appdata\local\temp\ada-final-clone-5809ccb4ed8c4b8ebfe434872d327b5a\dist\ai_documentation_agent-0.3.0-py3-none-any.whl
+Installing collected packages: ai-documentation-agent
+Successfully installed ai-documentation-agent-0.3.0
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: C:\Users\PC\AppData\Local\Temp\ada-wheel-venv-fd30cdb2bae6473da88002ca65d7b5d7\Scripts\python.exe -m pip install --upgrade pip

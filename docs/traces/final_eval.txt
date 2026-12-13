@@ -1,0 +1,9 @@
+Indicateur | Valeur
+cases_total | 24
+cases_measured | 14
+routes_precision | 0.7142857142857143
+routes_recall | 1.0
+symbols_fraction | None
+verifier_score_mean | 100.0
+analysis_ms_mean | 5.5479428571873415
+workflow_success_rate | 1.0

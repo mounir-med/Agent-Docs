@@ -14,7 +14,7 @@
 | Évaluation routes | précision 0,714; rappel 1,0 | `traces/etape2_eval.txt` |
 | Vérificateur | score moyen 100/100 | `traces/etape2_eval.txt` |
 | Durée scan | moyenne 4,465 ms | `traces/etape2_eval.txt` |
-| Workflows évalués | succès 1,0; 15 dossiers mesurés sur 24 cas déclarés | `traces/etape2_eval.txt` |
+| Workflows évalués | succès 1,0; 15 cas exécutés sur 24 cas déclarés, dont l’échec contrôlé du dépôt vide | `traces/etape2_eval.txt` |
 | Ollama réel | 3 workflows completed; 5 réponses JSON valides sur 5 | `traces/llm_real_run.txt` et `llm_*.json` |
 | Repli Ollama | completed, 11 documents déterministes, avertissements ConnectError | `traces/llm_fallback.json` |
 | Docker Compose | configuration valide; conteneurs NON EXÉCUTÉS, démon absent | `traces/docker_config.txt`, `docker_up.txt` |
@@ -27,6 +27,7 @@ La précision des routes reste limitée par des attentes trop minimales. La frac
 - Le ruff initial a rapporté `I001 Import block is un-sorted or un-formatted` dans `backend/tests/test_eval.py`. `ruff --fix` a réordonné les imports; Ruff est ensuite propre.
 - La première exécution réelle du LLM a dépassé le délai agent de 30 s. Les réponses mesurées prenaient jusqu’à 84 175,824 ms. Le plafond a été porté à 180 s pour la mesure réelle; les traces d’échec initiales sont conservées.
 - La commande Docker a répondu `open //./pipe/docker_engine: The system cannot find the file specified.` Le client est installé mais le démon n’était pas actif. `docker compose config` a réussi; l’exécution HTTP reste non vérifiée.
+- Le clone frais a révélé un test Vitest obsolète (attendu quatre résultats, workflow réel à cinq agents) et un répertoire vide non suivi par Git. Le contrat frontend a été aligné sur cinq agents et l’évaluation exécute désormais explicitement le cas vide absent.
 - mypy a d’abord rapporté 26 erreurs, par exemple `backend/app/scanner.py:65: error: Need type annotation for "languages"`. Ces erreurs n’ont pas toutes été corrigées; trois modules historiques sont marqués `ignore_errors` pour obtenir une commande reproductible.
 - La couverture est de 80 %, sous la cible de 95 %. Les modules CLI, API principale, scanner et fournisseurs LLM ont des branches non exercées.
 

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import AgentsPage from "./AgentsPage";
 import { api } from "../api/client";
@@ -15,7 +16,7 @@ const pipeline: PipelineInfo = {
     title: "Agent Orchestrateur",
     responsibility: "Coordonne les agents.",
   },
-  agents: ["analyst", "api", "documentalist", "verifier"].map(
+  agents: ["analyst", "api", "classifier", "documentalist", "verifier"].map(
     (name, index) => ({
       name,
       title: `Agent ${name}`,
@@ -57,6 +58,7 @@ const successfulRun: AgentRunDetail = {
   agents: [
     result("analyst", "ok", { summary: { files: 7, symbols: 12 } }),
     result("api", "ok", { summary: { endpoints: 3 } }),
+    result("classifier", "ok", { summary: { classified_files: 7 } }),
     result("documentalist", "ok", {
       warnings: ["Explication IA indisponible pour a.py (ValueError)."],
     }),
@@ -68,7 +70,7 @@ const successfulRun: AgentRunDetail = {
       at: "2026-01-01T10:00:00.000Z",
       agent: "orchestrator",
       event: "workflow_started",
-      detail: "4 agent(s) planifié(s)",
+      detail: "5 agent(s) planifié(s)",
     },
     {
       seq: 2,
@@ -148,7 +150,7 @@ describe("multi-agent page", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Agent Orchestrateur")).toBeInTheDocument();
     const list = screen.getByRole("list", { name: "Pipeline des agents" });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(5);
     expect(screen.getByText("Mon service")).toBeInTheDocument();
   });
 
@@ -156,13 +158,14 @@ describe("multi-agent page", () => {
     mockGets();
     vi.mocked(api.post).mockResolvedValue({ data: successfulRun } as never);
     renderPage();
-    fireEvent.click(
+    const user = userEvent.setup();
+    await user.click(
       await screen.findByRole("button", { name: "Lancer le workflow" }),
     );
 
     expect(await screen.findByText("Trace des échanges")).toBeInTheDocument();
     expect(api.post).toHaveBeenCalledWith("/projects/p1/agents/run");
-    expect(screen.getAllByText("Réussi")).toHaveLength(4);
+    expect(screen.getAllByText("Réussi")).toHaveLength(5);
     expect(screen.getByText("Terminé")).toBeInTheDocument();
     expect(screen.getByText("89 % · Non conforme")).toBeInTheDocument();
     expect(screen.getByText("Liens relatifs valides")).toBeInTheDocument();
@@ -214,7 +217,8 @@ describe("multi-agent page", () => {
       response: { data: { detail: "Projet introuvable" } },
     });
     renderPage();
-    fireEvent.click(
+    const user = userEvent.setup();
+    await user.click(
       await screen.findByRole("button", { name: "Lancer le workflow" }),
     );
     expect(await screen.findByRole("alert")).toHaveTextContent(
