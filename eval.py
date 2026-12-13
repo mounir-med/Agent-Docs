@@ -1,5 +1,6 @@
 """Évaluation reproductible du scanner et du workflow ADA."""
 from __future__ import annotations
+
 import json
 import sys
 import time
@@ -53,7 +54,7 @@ def evaluate(output_path: Path | None = None) -> dict:
                 documents_present += len(present_docs)
                 if report.status == case["workflow_expected"]:
                     successes += 1
-            except Exception as exc:  # evaluator reports a row instead of hiding failures
+            except Exception as exc:  # noqa: BLE001 - record every workflow failure as a measured row
                 workflow_status = f"exception:{type(exc).__name__}"
         if score is not None:
             verifier_scores.append(float(score))

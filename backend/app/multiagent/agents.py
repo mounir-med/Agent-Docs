@@ -6,6 +6,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from typing import Any, cast
 
 from ..agents.orchestrator import get_provider
 from ..agents.prompts import module_prompt
@@ -218,7 +219,7 @@ class ClassificationAgent(Agent):
         if provider:
             try:
                 candidates = []
-                symbols = {}
+                symbols: dict[str, list[str]] = {}
                 for symbol in snapshot.get("symbols", []):
                     symbols.setdefault(
                         symbol.get("source", {}).get("file", ""), []
@@ -300,7 +301,7 @@ class ClassificationAgent(Agent):
         state.classification = result
         return Outcome(
             summary={
-                "project_type": result["project"]["type"],
+                "project_type": cast(dict[str, Any], result["project"])["type"],
                 "classified_files": len(files),
                 "ai_classified_files": sum(f["source"] == "ai" for f in files),
             },
@@ -405,7 +406,7 @@ class ApiAgent(Agent):
                 + ", ".join(unusual)
             )
 
-        openapi = {"generated": False, "valid": None, "error": None}
+        openapi: dict[str, Any] = {"generated": False, "valid": None, "error": None}
         if endpoints:
             from ..main import _validate_openapi, openapi_yaml
 

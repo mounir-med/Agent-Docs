@@ -7,7 +7,7 @@ test:
 	python -m pytest backend/tests -q
 	cd frontend && npm test
 lint:
-	python -m ruff check backend/app backend/tests
+	python -m ruff check .
 	python -m mypy backend/app
 eval:
 	python eval.py

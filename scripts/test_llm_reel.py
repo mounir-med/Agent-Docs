@@ -1,13 +1,15 @@
 """Exécute trois workflows Ollama réels puis vérifie le repli réseau."""
 from __future__ import annotations
+
 import argparse
 import json
 import time
 from pathlib import Path
+
 from app.agents.ollama_provider import OllamaProvider
-from app.multiagent import run_workflow
-from app.multiagent import agents as agents_module
 from app.config import OLLAMA_MODEL, OLLAMA_URL
+from app.multiagent import agents as agents_module
+from app.multiagent import run_workflow
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = [ROOT / "data/sample/fastapi", ROOT / "data/sample/flask", ROOT / "data/sample/express"]
