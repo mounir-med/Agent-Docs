@@ -15,3 +15,9 @@ docker compose down
 ```
 
 Hadolint : NON EXÉCUTÉ, commande absente de l’environnement.
+
+## Bloc C — couverture
+
+- Mesure exécutée : 80,65 % (python -m pytest --cov=backend/app --cov-report=term --cov-fail-under=95 backend/tests -q), 68 réussis, 1 ignoré. Trace : docs/traces/blocC_coverage_95.txt.
+- Le seuil demandé de 95 % est configuré. Il échoue actuellement; la CI échouera donc tant que la couverture réelle n'aura pas progressé.
+- Reprise : ajouter des tests de comportement pour les branches manquantes listées dans docs/traces/blocC_coverage_initial.txt, puis relancer la commande de couverture.
