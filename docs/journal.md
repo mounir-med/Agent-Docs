@@ -27,4 +27,6 @@ Le travail des blocs A à F et leurs commits locaux sont résumés dans `docs/BL
 
 ## Blocs H à J — fin de session
 
-Le bloc H ajoute le contrôle TypeScript à la CI, valide le YAML et ajoute le badge correspondant au remote configuré. Le statut du run GitHub n'a pas été observé; aucun push n'est fait. Le bloc I aligne README, rapports, soutenance et preuves d'attribution sur les mesures récentes. Le bloc J fixe la version 0.3.1 si nécessaire, réalise un clone local frais, rejoue les commandes et crée le tag sans le pousser. Les traces du clone sont préfixées `blocJ_`.
+Le bloc H ajoute le contrôle TypeScript à la CI, valide le YAML avec PyYAML (actionlint n'est pas installé) et ajoute le badge correspondant au remote configuré. Le statut du run GitHub n'a pas été observé; aucun push n'est fait. Le bloc I aligne README, rapports, soutenance et preuves d'attribution sur les mesures récentes.
+
+Le tag v0.3.0 existait déjà sur un commit antérieur; le paquet passe donc à 0.3.1. Le clone frais du commit candidat `8503856` a rejoué l'installation backend dans un venv, `ruff`, mypy, pytest avec seuil, évaluation, Vitest, TypeScript, build frontend, build de roue, installation de roue hors clone et CLI. Les contrôles passent sauf couverture : 83,26 % contre 95 % (75 réussis, 1 ignoré). Docker Compose a passé les healthchecks après la copie du modèle `.env.example`, puis a été arrêté. Traces sous `docs/traces/blocJ_*.txt`. Le tag local v0.3.1 est créé après le commit final; aucun push n'est exécuté.

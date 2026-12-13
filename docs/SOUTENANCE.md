@@ -3,6 +3,7 @@
 ## Préparation exacte (PowerShell, racine du dépôt)
 
 ```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up -d --build --wait
 Compress-Archive -Path backend/fixtures/demo_project/* -DestinationPath "$env:TEMP\ada-demo.zip" -Force
 ```
@@ -26,7 +27,7 @@ Arrêt : `docker compose down`.
 ## Ce qu'il ne faut pas prétendre
 
 - La CI GitHub du commit courant est verte : elle n'a pas été observée.
-- La couverture dépasse la cible : elle est de 83,59 %, sous le seuil de 95 %.
+- Ne pas dire que la couverture dépasse la cible : elle est de 83,26 % dans le clone frais, sous le seuil de 95 %.
 - Tous les workflows LLM réussissent : FastAPI a échoué et React a signalé trois alertes.
 - Le ratio de relecture 5/5 décrit toutes les réponses IA : il porte seulement sur cinq explications relues.
 - Le corpus réel est représentatif : trois petits dépôts totalisant 49 857 octets ne le sont pas.

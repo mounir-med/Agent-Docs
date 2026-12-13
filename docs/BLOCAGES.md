@@ -2,7 +2,7 @@
 
 ## Couverture
 
-- Mesure initiale : 80,65 % au bloc C (68 réussis, 1 ignoré). Dernière mesure : 83,59 % au bloc G (75 réussis, 1 ignoré), trace `docs/traces/blocG_coverage.txt`.
+- Mesure initiale : 80,65 % au bloc C (68 réussis, 1 ignoré). Bloc G : 83,59 %. Clone frais au bloc J : 83,26 % (75 réussis, 1 ignoré), trace `docs/traces/blocJ_coverage.txt`.
 - Le seuil demandé de 95 % est configuré; il échoue actuellement. La CI échouera tant que la couverture réelle n'aura pas progressé.
 - Reprise : ajouter des tests de comportement pour les branches listées dans `docs/traces/blocC_coverage_initial.txt` et relancer `python -m pytest --cov=backend/app --cov-report=term --cov-fail-under=95 backend/tests -q`.
 
@@ -15,6 +15,13 @@
 ## Dépendances frontend
 
 `npm ci` a signalé 12 vulnérabilités dans l'arbre installé : 2 low, 4 moderate, 4 high et 2 critical (`docs/traces/blocG_npm_ci.txt`). Aucune mise à jour automatique n'a été appliquée; les versions doivent être examinées avant toute correction.
+
+## Clone frais
+
+- La CI de couverture échoue à 83,26 % pour un seuil de 95 %; l'écart n'a pas été masqué ni abaissé. Les lignes non couvertes sont dans `docs/traces/blocJ_coverage.txt`.
+- Dans le clone frais, `pip install -r requirements-dev.txt` sur le Python global a échoué en essayant d'écraser `identify-cli.exe` (`blocJ_python_install.txt`). La reprise avec `python -m venv .venv`, installation des dépendances dans ce venv et `pip install -e .` a réussi (`blocJ_python_install_venv_retry.txt`, `blocJ_editable_install.txt`).
+- La première installation dans le venv a été interrompue pendant qu'un processus pip global concurrent était arrêté; elle est conservée dans `blocJ_python_install_venv.txt`. La relance complète `blocJ_python_install_venv_retry.txt` a réussi.
+- Compose nécessite un fichier `.env`; le premier `up` du clone frais a échoué car il n'existe pas dans Git. Après copie de `.env.example` vers `.env` dans le clone seulement, les deux services sont devenus healthy puis `down` a réussi (`blocJ_env_setup.txt`, `blocJ_docker_up_retry.txt`, `blocJ_docker_down.txt`).
 
 ## Évaluation
 

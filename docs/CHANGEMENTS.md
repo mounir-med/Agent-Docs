@@ -6,5 +6,6 @@
 - Pendant la première tentative d'évaluation des archives, un import Python depuis un autre dépôt a créé `claimidoc.db` dans la racine du workspace (53 248 octets confirmés). Le fichier a été retiré.
 - Les fichiers d'échantillons `.env.test` et lockfiles téléchargés au bloc D ont été retirés du corpus; ils ne sont pas nécessaires au scan et les fichiers `.env*` et lockfiles sont maintenant exclus automatiquement.
 - Les anciens `llm_fastapi.json` et `llm_express.json`, écrasés par un essai ayant chargé un module `app` homonyme d'un autre dépôt, ont été copiés vers `docs/traces/blocF_invalid_import_*.json`, puis restaurés depuis Git. Le premier résultat fallback est conservé dans `docs/traces/blocF_fallback_first_attempt.json`.
+- Le README contenait deux copies complètes du même document. La seconde copie redondante a été retirée; le tableau T1–T15 a été conservé à la fin de l'unique README.
 
 Les blocs G à J n'ont supprimé aucun fichier du dépôt.

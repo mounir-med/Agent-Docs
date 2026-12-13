@@ -4,7 +4,7 @@
   "source_cases_measured": 14,
   "archive_cases_measured": 9,
   "regression_cases_measured": 4,
-  "regression_test_output": "....                                                                     [100%]\n4 passed, 12 deselected in 1.53s",
+  "regression_test_output": "....                                                                     [100%]\n4 passed, 12 deselected in 6.62s",
   "archive_details": [
     {
       "id": "edge_zip_traversal",
@@ -68,7 +68,7 @@
     "Vite"
   ],
   "verifier_score_mean": 100.0,
-  "analysis_ms_mean": 9.81410714510795,
+  "analysis_ms_mean": 69.28491428386353,
   "required_documents_fraction": 1.0,
   "workflow_success_rate": 1.0,
   "workflow_cases": 14,
@@ -95,7 +95,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 38.019,
+      "analysis_ms": 608.603,
       "warnings": []
     },
     {
@@ -120,7 +120,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.374,
+      "analysis_ms": 6.091,
       "warnings": []
     },
     {
@@ -145,7 +145,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.756,
+      "analysis_ms": 4.595,
       "warnings": []
     },
     {
@@ -170,7 +170,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.812,
+      "analysis_ms": 2.482,
       "warnings": [
         "urls.py:5: route Django détectée; les méthodes HTTP de la vue ne sont pas déductibles statiquement."
       ]
@@ -197,7 +197,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.319,
+      "analysis_ms": 5.593,
       "warnings": []
     },
     {
@@ -220,7 +220,7 @@
       "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.183,
+      "analysis_ms": 6.688,
       "warnings": []
     },
     {
@@ -233,7 +233,7 @@
       "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 2.25,
+      "analysis_ms": 7.116,
       "warnings": []
     },
     {
@@ -258,10 +258,8 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.563,
-      "warnings": [
-        "Fichier sensible ignoré : .env"
-      ]
+      "analysis_ms": 4.291,
+      "warnings": []
     },
     {
       "id": "symlink_case",
@@ -273,7 +271,7 @@
       "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.246,
+      "analysis_ms": 2.257,
       "warnings": []
     },
     {
@@ -286,7 +284,7 @@
       "frameworks_found": [],
       "verification_score": null,
       "workflow": "failed",
-      "analysis_ms": 0.55,
+      "analysis_ms": 1.651,
       "warnings": []
     },
     {
@@ -299,7 +297,7 @@
       "frameworks_found": [],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 1.236,
+      "analysis_ms": 2.453,
       "warnings": [
         "Syntaxe Python non analysée dans bad.py à la ligne 1"
       ]
@@ -432,7 +430,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 68.234,
+      "analysis_ms": 147.784,
       "warnings": []
     },
     {
@@ -460,7 +458,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 3.016,
+      "analysis_ms": 9.696,
       "warnings": []
     },
     {
@@ -480,7 +478,7 @@
       ],
       "verification_score": 100,
       "workflow": "completed",
-      "analysis_ms": 11.84,
+      "analysis_ms": 160.689,
       "warnings": []
     },
     {

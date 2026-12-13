@@ -6,7 +6,7 @@
 - Ruff sur toute la racine et mypy sans exclusions de modules.
 - Test E2E automatisé sans service externe et parcours Docker exécuté.
 - Délai LLM local recommandé à 180 s; limites et échecs réels documentés.
-- CI maintient le seuil de couverture à 95 %; mesure locale 83,59 %, donc validation CI complète non acquise.
+- CI maintient le seuil de couverture à 95 %; le clone frais mesure 83,26 %, donc la validation CI complète n'est pas acquise.
 - Le commit et le tag sont locaux; aucun push ni statut GitHub vert n'est affirmé.
 
 ## 0.3.0 — version antérieure

@@ -1,0 +1,1 @@
+Copied .env.example into the isolated fresh clone.
