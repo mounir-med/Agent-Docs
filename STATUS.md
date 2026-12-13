@@ -9,7 +9,7 @@ Application locale d'inventaire et de documentation technique par analyse statiq
 - mypy : commande réussie; les erreurs historiques de `app.main`, `app.scanner` et `app.multiagent.agents` sont temporairement ignorées dans la configuration.
 - Couverture : 80,37 % (`docs/traces/etape3_coverage_final.txt`), sous la cible de 95 %.
 - Frontend : 15 tests Vitest et build réussis à l’étape 0 (`docs/traces/etape0_npm_test.txt`, `etape0_build.txt`).
-- Évaluation : 24 cas déclarés, 15 dossiers mesurés; précision routes 0,714, rappel 1,0, score Vérificateur moyen 100/100, temps moyen 4,465 ms et taux de workflow 1,0 (`docs/traces/etape2_eval.txt`).
+- Évaluation : 24 cas déclarés, 15 dossiers mesurés; précision/rappel routes 1,0, fraction des symboles attendus 1,0, documents requis 1,0, score Vérificateur moyen 100/100 et taux workflow 1,0 (`docs/traces/etape2_eval.txt`).
 - Ollama : trois workflows terminés, cinq réponses JSON valides sur cinq; repli déterministe confirmé (`docs/semaine6.md`).
 - Docker : `docker compose config` valide; exécution conteneur bloquée par le démon Docker absent.
 
