@@ -6,6 +6,6 @@ Hypothesis couvre les chemins ZIP traversants et le scanner sur du texte Python 
 
 ## Couverture et typage
 
-La mesure de couverture initiale est conservée dans `docs/traces/etape3_coverage.txt` : **80 %** total, sous le seuil visé de 95 %. Les modules `main.py` (68 %), `cli.py` (72 %) et certains fournisseurs LLM ont des branches non exercées. Ce résultat est réel; le seuil n’est pas atteint.
+La mesure de départ est conservée dans `docs/traces/etape3_coverage.txt`. Après les tests E2E du bloc G, la mesure est **83,59 %** (`docs/traces/blocG_coverage.txt`), toujours sous le seuil configuré de 95 %. `main.py` et `cli.py` gardent des branches non exercées; la sortie par module donne les lignes exactes. Le contrôle CI échoue honnêtement à ce seuil.
 
-`mypy` a révélé des annotations manquantes et des types SQLAlchemy/Tree-sitter ambigus dans le code historique. Les erreurs des modules `main`, `scanner` et `multiagent.agents` sont temporairement ignorées dans la configuration afin de maintenir un point de départ reproductible; cette configuration ne démontre pas leur correction. L’orchestrateur ajouté est vérifié. Voir la trace mypy et la configuration.
+`mypy` a révélé des annotations manquantes et des types SQLAlchemy/Tree-sitter ambigus dans le code historique. Les corrections sont faites sans `ignore_errors` de module; `python -m mypy backend/app` passe sur 23 fichiers (`docs/traces/blocG_mypy.txt`).

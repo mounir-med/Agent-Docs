@@ -12,6 +12,10 @@
 - `python -m pytest backend/tests -q` : 75 réussis, 1 ignoré. Ruff, mypy, Vitest, TypeScript et build frontend passent. Traces sous `docs/traces/blocG_*.txt`.
 - La vérification locale sans Docker est couverte par `backend/tests/test_e2e.py`; aucune API externe n'est requise.
 
+## Dépendances frontend
+
+`npm ci` a signalé 12 vulnérabilités dans l'arbre installé : 2 low, 4 moderate, 4 high et 2 critical (`docs/traces/blocG_npm_ci.txt`). Aucune mise à jour automatique n'a été appliquée; les versions doivent être examinées avant toute correction.
+
 ## Évaluation
 
 - Le test `test_eval` a exécuté une première mesure avant le commit séparé des attentes. La sortie et l'explication sont conservées dans `docs/traces/blocD_pytest.txt` et `docs/semaine2.md`; les attentes n'ont pas été changées à partir de cette sortie.

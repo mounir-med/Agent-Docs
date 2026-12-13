@@ -1,5 +1,7 @@
 # AI Documentation Agent
 
+[![CI](https://github.com/mounir-med/Agent-Docs/actions/workflows/ci.yml/badge.svg)](https://github.com/mounir-med/Agent-Docs/actions/workflows/ci.yml)
+
 Application locale d'**inventaire et de documentation technique par analyse statique**. Vous importez une archive ZIP de code source, l'application l'analyse sans jamais exécuter son contenu, puis génère une documentation Markdown / Mermaid / OpenAPI et détecte les écarts entre deux analyses.
 
 Le mode **déterministe** (par défaut) fonctionne sans aucun service externe. Ollama ou une API compatible OpenAI peuvent être activés côté serveur pour ajouter des explications complémentaires, toujours signalées comme « générées par IA ».
@@ -299,24 +301,25 @@ Les données persistent dans le volume Docker `ada_storage`. Le service frontend
 
 ```powershell
 python eval.py
-python -m ruff check backend/app backend/tests
+python -m ruff check .
 python -m mypy backend/app
-python -m pytest --cov=backend/app backend/tests -q
+python -m pytest --cov=backend/app --cov-report=term --cov-fail-under=95 backend/tests -q
 npm test --prefix frontend
+npm exec --prefix frontend -- tsc --noEmit
 npm run build --prefix frontend
 ```
 
-`metrics.json` conserve les dernières mesures d’évaluation et `docs/traces/` conserve les sorties brutes. GitHub Actions contrôle backend, frontend, paquet installable et images Docker. Le seuil de couverture CI est 80 %; la mesure de cette session est 80 %, sous l’objectif initial de 95 %.
+`metrics.json` conserve les mesures d’évaluation (27 cas vérifiés sur 27; détails et limites dans `docs/semaine2.md`). Les traces brutes sont dans `docs/traces/`. La CI contrôle backend, frontend, paquet installable et images Docker; elle exige 95 % de couverture. Dernière mesure locale : 83,59 %, donc le contrôle de couverture échoue encore (`docs/traces/blocG_coverage.txt`). Le statut CI GitHub de ce commit n’a pas été vérifié.
 
-Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend : 15 tests réussis et build réussi à l’étape 0. Docker Compose a été validé en configuration, mais les conteneurs n’ont pas démarré car Docker Engine n’était pas actif. Le build frontend peut signaler un chunk Mermaid volumineux chargé à la demande.
+Dernière validation : backend 75 réussis, 1 ignoré; frontend 15 tests Vitest, TypeScript et build réussis. Docker Compose a réussi son healthcheck et le parcours E2E complet; traces `docs/traces/blocG_*.txt`. Le LLM local a produit huit réponses JSON valides sur huit, mais le workflow FastAPI a échoué et le workflow React a signalé trois alertes (`docs/semaine6.md`).
 
 ## Limites connues
 
 - Pas d'authentification, d'isolation entre utilisateurs ni de migrations de base : usage **local, mono-utilisateur et de confiance** uniquement. Ne l'exposez pas publiquement.
 - Exécutez l'application en **processus unique** : la file d'analyses réside dans SQLite.
 - Une analyse interrompue repart du scan complet au redémarrage ; l'incrémental réutilise les extractions mais relit les fichiers pour recalculer leurs empreintes.
-- Le workflow multi-agents est **synchrone** (dans la requête HTTP) et sans délai maximal par agent.
-- Les fournisseurs LLM n'ont **pas été testés contre un vrai service** (faux fournisseur uniquement) ; le mode déterministe est la référence.
+- Le workflow multi-agents est **synchrone** dans la requête HTTP; les appels d'agents ont un timeout configurable. Les essais Ollama réels sont lents et comprennent un échec FastAPI ainsi que trois alertes React.
+- Le LLM est facultatif. Les mesures réelles, leurs limites et les tests de repli figurent dans `docs/semaine6.md`.
 - La comparaison et le diagnostic d'obsolescence sont **heuristiques** ; la fraîcheur du tableau de bord se fonde sur les dates.
 - Les snapshots créés avant l'introduction de la restauration ne sont pas restaurables.
 - HTML, CSS, SCSS et SQL sont inventoriés sans extraction sémantique.
@@ -327,7 +330,9 @@ Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend :
 - [Architecture](docs/architecture.md)
 - [Workflow multi-agents](docs/multi-agents.md)
 - [Guide utilisateur](docs/user_guide.md)
-- [Installation](docs/installation.md) · [Développement](docs/development.md) · [Tests](docs/testing.md) · [Déploiement](docs/deployment.md)# AI Documentation Agent
+- [Installation](docs/installation.md) · [Développement](docs/development.md) · [Tests](docs/testing.md) · [Déploiement](docs/deployment.md)
+
+# AI Documentation Agent
 
 Application locale d'**inventaire et de documentation technique par analyse statique**. Vous importez une archive ZIP de code source, l'application l'analyse sans jamais exécuter son contenu, puis génère une documentation Markdown / Mermaid / OpenAPI et détecte les écarts entre deux analyses.
 
@@ -471,7 +476,7 @@ npm run dev
 ```
 
 | Service | URL |
-|---|---|
+|---|---|---|---|
 | Application | http://localhost:5173 |
 | API | http://localhost:8000 |
 | Swagger | http://localhost:8000/docs |
@@ -628,24 +633,25 @@ Les données persistent dans le volume Docker `ada_storage`. Le service frontend
 
 ```powershell
 python eval.py
-python -m ruff check backend/app backend/tests
+python -m ruff check .
 python -m mypy backend/app
-python -m pytest --cov=backend/app backend/tests -q
+python -m pytest --cov=backend/app --cov-report=term --cov-fail-under=95 backend/tests -q
 npm test --prefix frontend
+npm exec --prefix frontend -- tsc --noEmit
 npm run build --prefix frontend
 ```
 
-`metrics.json` conserve les dernières mesures d’évaluation et `docs/traces/` conserve les sorties brutes. GitHub Actions contrôle backend, frontend, paquet installable et images Docker. Le seuil de couverture CI est 80 %; la mesure de cette session est 80 %, sous l’objectif initial de 95 %.
+`metrics.json` conserve les mesures d’évaluation (27 cas vérifiés sur 27; détails et limites dans `docs/semaine2.md`). Les traces brutes sont dans `docs/traces/`. La CI contrôle backend, frontend, paquet installable et images Docker; elle exige 95 % de couverture. Dernière mesure locale : 83,59 %, donc le contrôle de couverture échoue encore (`docs/traces/blocG_coverage.txt`). Le statut CI GitHub de ce commit n’a pas été vérifié.
 
-Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend : 15 tests réussis et build réussi à l’étape 0. Docker Compose a été validé en configuration, mais les conteneurs n’ont pas démarré car Docker Engine n’était pas actif. Le build frontend peut signaler un chunk Mermaid volumineux chargé à la demande.
+Dernière validation : backend 75 réussis, 1 ignoré; frontend 15 tests Vitest, TypeScript et build réussis. Docker Compose a réussi son healthcheck et le parcours E2E complet; traces `docs/traces/blocG_*.txt`. Le LLM local a produit huit réponses JSON valides sur huit, mais le workflow FastAPI a échoué et le workflow React a signalé trois alertes (`docs/semaine6.md`).
 
 ## Limites connues
 
 - Pas d'authentification, d'isolation entre utilisateurs ni de migrations de base : usage **local, mono-utilisateur et de confiance** uniquement. Ne l'exposez pas publiquement.
 - Exécutez l'application en **processus unique** : la file d'analyses réside dans SQLite.
 - Une analyse interrompue repart du scan complet au redémarrage ; l'incrémental réutilise les extractions mais relit les fichiers pour recalculer leurs empreintes.
-- Le workflow multi-agents est **synchrone** (dans la requête HTTP) et sans délai maximal par agent.
-- Les fournisseurs LLM n'ont **pas été testés contre un vrai service** (faux fournisseur uniquement) ; le mode déterministe est la référence.
+- Le workflow multi-agents est **synchrone** dans la requête HTTP; les appels d'agents ont un timeout configurable. Les essais Ollama réels sont lents et comprennent un échec FastAPI ainsi que trois alertes React.
+- Le LLM est facultatif. Les mesures réelles, leurs limites et les tests de repli figurent dans `docs/semaine6.md`.
 - La comparaison et le diagnostic d'obsolescence sont **heuristiques** ; la fraîcheur du tableau de bord se fonde sur les dates.
 - Les snapshots créés avant l'introduction de la restauration ne sont pas restaurables.
 - HTML, CSS, SCSS et SQL sont inventoriés sans extraction sémantique.
@@ -663,14 +669,22 @@ Dernière mesure backend conservée : 68 tests réussis et 1 ignoré; frontend :
 
 Le dossier pédagogique répartit cadrage et maquette à Elhamss Med Mounir, dataset et consolidation à Salah Mouad. Pour T5 à T15, l’auteur Git des commits de cette session est `med mounir`; cette attribution reflète les métadonnées du dépôt et ne mesure pas le temps passé.
 
-| Tâches | Contenu réalisé | Attribution consignée |
-|---|---|---|
-| T1 | Cadrage et descriptif | Elhamss Med Mounir |
-| T2 | Corpus synthétique et réponses attendues | Salah Mouad (répartition pédagogique) |
-| T3 | Architecture et maquette | Elhamss Med Mounir |
-| T4 | Consolidation du pipeline | Salah Mouad (répartition pédagogique) |
-| T5–T8 | Réparation du workflow, robustesse, tests, évaluation | `med mounir` selon les commits |
-| T9–T12 | Qualité, CI, paquet et Docker | `med mounir` selon les commits |
-| T13–T15 | Test Ollama, rapport de mesures et soutenance | `med mounir` selon les commits |
+| Tâche | Contenu réalisé | Responsable | Preuve |
+|---|---|---|---|
+| T1 | Cadrage et descriptif | Elhamss Med Mounir (répartition pédagogique) | `docs/semaine1/1-descriptif.md`; preuve de contribution à fournir par le membre A |
+| T2 | Jeu de données et réponses attendues | Salah Mouad (répartition pédagogique) | `data/tests/cases.json`; preuve de contribution à fournir par le membre B |
+| T3 | Maquette et architecture | Elhamss Med Mounir (répartition pédagogique) | `docs/semaine1/3-maquette.md`; preuve de contribution à fournir par le membre A |
+| T4 | Pipeline et consolidation | Salah Mouad (répartition pédagogique) | `docs/semaine1/4-pipeline.md`; preuve de contribution à fournir par le membre B |
+| T5 | Correction du workflow multi-agents | `med mounir` (auteur Git) | `backend/app/multiagent/`; commit `e895b9f` |
+| T6 | Délais et gestion des erreurs LLM | `med mounir` (auteur Git) | `backend/app/config.py`, `docs/semaine6.md`; commit `19ef4a0` |
+| T7 | Tests et robustesse backend | `med mounir` (auteur Git) | `backend/tests/`; commit `45a665a` |
+| T8 | Évaluation et corpus réel | `med mounir` (auteur Git) | `data/sample/SOURCES.md`, `docs/semaine2.md`; commit `e895b9f` |
+| T9 | Ruff et typage statique | `med mounir` (auteur Git) | `docs/traces/blocB_ruff.txt`, `blocB_mypy.txt`; commit `a6bc849` |
+| T10 | CI | `med mounir` (auteur Git) | `.github/workflows/ci.yml`; commit `a6bc849` |
+| T11 | Paquet et CLI installables | `med mounir` (auteur Git) | `docs/traces/ci_fix_wheel_install.txt`, `ci_fix_ada_help.txt` |
+| T12 | Docker et parcours conteneurisé | `med mounir` (auteur Git) | `docs/traces/blocG_e2e.txt`; commit `45a665a` |
+| T13 | Essais Ollama | `med mounir` (auteur Git) | `docs/traces/blocF_summary.json`; commit `19ef4a0` |
+| T14 | Mesures et rapport | `med mounir` (auteur Git) | `docs/RAPPORT_FINAL.md`, `docs/traces/` |
+| T15 | Préparation de la soutenance | `med mounir` (auteur Git) | `docs/SOUTENANCE.md`, `docs/PREPARATION_ORAL.md` |
 
 Voir [docs/semaine1/4-pipeline.md](docs/semaine1/4-pipeline.md) et [docs/RAPPORT_FINAL.md](docs/RAPPORT_FINAL.md).

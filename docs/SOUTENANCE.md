@@ -1,37 +1,34 @@
 # Soutenance — démonstration en 5 minutes
 
-## Préparation
-
-Dans deux terminaux PowerShell depuis la racine :
+## Préparation exacte (PowerShell, racine du dépôt)
 
 ```powershell
-# Terminal 1
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
-
-# Terminal 2
-Set-Location frontend
-npm run dev
+docker compose up -d --build --wait
+Compress-Archive -Path backend/fixtures/demo_project/* -DestinationPath "$env:TEMP\ada-demo.zip" -Force
 ```
 
-Ouvrir `http://localhost:5173`. Utiliser un ZIP de démonstration construit depuis `backend/fixtures/demo_project`; l’importer dans l’interface.
+Ouvrir `http://localhost:8080`, importer `$env:TEMP\ada-demo.zip`, puis lancer l'analyse. Le parcours Docker a été exécuté au bloc G; traces `docs/traces/blocG_docker_up.txt` et `docs/traces/blocG_e2e.txt`.
 
 ## Déroulé minuté
 
 | Temps | Écran ou commande | À montrer |
 |---|---|---|
-| 0:00–0:40 | Tableau de bord | Présenter l’application locale et ouvrir le projet de démonstration. |
-| 0:40–1:30 | Projet et analyse | Montrer fichiers, symboles et route détectée. Expliquer que le code importé n’est jamais exécuté. |
-| 1:30–2:10 | Documents | Ouvrir README, architecture Mermaid, API et OpenAPI. |
-| 2:10–3:00 | Workflow multi-agents | Lancer le workflow; montrer Analyste, API, Classificateur, Documentaliste, Vérificateur et trace. |
-| 3:00–3:40 | CLI et évaluation | Depuis un terminal : `ada scan backend/fixtures/demo_project`, puis `python eval.py`. Ouvrir `metrics.json`. |
-| 3:40–4:20 | Sécurité et LLM | Montrer le `.env` ignoré, le seuil de confiance et `docs/traces/llm_fallback.json`; rappeler la relecture des passages IA. |
-| 4:20–5:00 | Qualité et déploiement | Montrer `docs/traces/final_pytest_cov.txt`, CI et Compose. Signaler clairement que les conteneurs ne sont pas lancés sans Docker Engine actif. |
+| 0:00–0:40 | Tableau de bord | Application locale et import du ZIP de démonstration. |
+| 0:40–1:30 | Projet et analyse | Fichiers, symboles et routes détectées; le code source n'est pas exécuté. |
+| 1:30–2:10 | Documents | README, architecture Mermaid, API et OpenAPI. |
+| 2:10–3:00 | Workflow multi-agents | Résultat, score de vérification et événements de trace. Le parcours E2E a obtenu 100 et 24 événements. |
+| 3:00–3:40 | CLI et évaluation | `python eval.py`, puis ouvrir `metrics.json` et `docs/semaine2.md`. |
+| 3:40–4:20 | Docker et sécurité | `docker compose exec backend id`, puis montrer l'absence d'authentification et les garanties d'import ZIP. |
+| 4:20–5:00 | Qualité et limites | Montrer `docs/traces/blocG_pytest.txt`, `blocG_coverage.txt` et `docs/BLOCAGES.md`. |
 
-## Questions probables
+Arrêt : `docker compose down`.
 
-- **Le LLM est-il requis ?** Non. Le mode déterministe fonctionne sans fournisseur; les erreurs de fournisseur conservent les documents et ajoutent un avertissement.
-- **Les consignes dans le dépôt sont-elles exécutées ?** Non. Le scanner extrait des métadonnées; README et commentaires sont traités comme données non fiables.
-- **Les textes IA sont-ils garantis exacts ?** Non. Le JSON est contrôlé, le contenu est marqué « générée par IA — à valider » et doit être relu.
-- **Pourquoi 80 % de couverture ?** C’est la mesure obtenue. Elle atteint le seuil CI actuel, mais reste sous l’objectif initial de 95 %. Les branches manquantes sont listées dans la trace de couverture.
-- **Pourquoi Docker n’est-il pas démontré ici ?** Le client existe, mais le pipe du démon Docker Desktop était absent pendant cette session. Compose a passé la validation de configuration.
-- **Qui a réalisé chaque tâche ?** Le pipeline pédagogique donne la répartition initiale. Les commits de la session portent l’auteur Git `med mounir`; ces métadonnées n’établissent pas le temps de contribution individuel.
+## Ce qu'il ne faut pas prétendre
+
+- La CI GitHub du commit courant est verte : elle n'a pas été observée.
+- La couverture dépasse la cible : elle est de 83,59 %, sous le seuil de 95 %.
+- Tous les workflows LLM réussissent : FastAPI a échoué et React a signalé trois alertes.
+- Le ratio de relecture 5/5 décrit toutes les réponses IA : il porte seulement sur cinq explications relues.
+- Le corpus réel est représentatif : trois petits dépôts totalisant 49 857 octets ne le sont pas.
+- L'application a une authentification ou convient à un déploiement public : elle n'en a pas.
+- Le statut CI GitHub a été consulté ou un push a été effectué : ni l'un ni l'autre n'a été fait pour cette vérification.
