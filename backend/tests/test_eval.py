@@ -14,7 +14,4 @@ def test_eval_writes_measured_metrics(tmp_path, monkeypatch):
     metrics = evaluate(metrics_path)
     assert metrics["cases_total"] >= 20
     assert metrics["cases_measured"] > 0
-    assert (
-        json.loads(metrics_path.read_text(encoding="utf-8"))["cases_total"]
-        >= 20
-    )
+    assert json.loads(metrics_path.read_text(encoding="utf-8"))["cases_total"] >= 20

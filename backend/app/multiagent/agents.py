@@ -9,7 +9,7 @@ from pathlib import Path
 
 from ..agents.orchestrator import get_provider
 from ..agents.prompts import module_prompt
-from ..config import LLM_PROVIDER
+from ..config import CLASSIFIER_MIN_CONFIDENCE, LLM_PROVIDER
 from ..scanner import scan
 from .base import Agent, AgentError, Outcome
 
@@ -258,7 +258,10 @@ class ClassificationAgent(Agent):
                 project = payload.get("project", {})
                 if project.get("type") in PROJECT_TYPES:
                     confidence = project.get("confidence", 0.5)
-                    if isinstance(confidence, int | float) and 0 <= confidence <= 1:
+                    if (
+                        isinstance(confidence, int | float)
+                        and CLASSIFIER_MIN_CONFIDENCE <= confidence <= 1
+                    ):
                         result["project"] = {
                             "type": project["type"],
                             "confidence": float(confidence),
@@ -276,7 +279,10 @@ class ClassificationAgent(Agent):
                     candidate = overrides.get(file_result["path"])
                     if candidate and candidate.get("role") in FILE_ROLES:
                         confidence = candidate.get("confidence", 0.5)
-                        if isinstance(confidence, int | float) and 0 <= confidence <= 1:
+                        if (
+                            isinstance(confidence, int | float)
+                            and CLASSIFIER_MIN_CONFIDENCE <= confidence <= 1
+                        ):
                             file_result.update(
                                 role=candidate["role"],
                                 confidence=float(confidence),
@@ -511,6 +517,8 @@ def enrich_with_llm(documents: dict[str, str], snapshot: dict) -> tuple[int, lis
                 raise ValueError("description invalide")
             if len(description) > 1200:
                 raise ValueError("description trop longue")
+            if description.strip().casefold() in {"string", "description", "votre description ici"}:
+                raise ValueError("le fournisseur a recopié le schéma JSON")
         except Exception as exc:  # noqa: BLE001 - AI failure keeps deterministic docs
             warnings.append(
                 f"Explication IA indisponible pour {source} ({type(exc).__name__})."

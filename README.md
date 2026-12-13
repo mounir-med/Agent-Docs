@@ -257,6 +257,8 @@ Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques s
 | `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
 | `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
 | `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
+| `ADA_AGENT_TIMEOUT_SECONDS` | `30` | Délai maximal par agent (0,1 à 600 s) |
+| `ADA_CLASSIFIER_MIN_CONFIDENCE` | `0.65` | Seuil de confiance; sous ce seuil, règles statiques conservées |
 
 ## Fournisseurs IA
 
@@ -570,6 +572,8 @@ Copiez `.env.example` vers `.env` à la racine. Toutes les valeurs numériques s
 | `ADA_LLM_MAX_CONTEXT_CHARS` | `20000` | Contexte envoyé au LLM (1 000 à 100 000) |
 | `ADA_AGENT_MAX_RETRIES` | `2` | Relances des agents (0 à 5) |
 | `ADA_AGENT_BACKOFF_SECONDS` | `0.25` | Attente initiale entre relances (0 à 10) |
+| `ADA_AGENT_TIMEOUT_SECONDS` | `30` | Délai maximal par agent (0,1 à 600 s) |
+| `ADA_CLASSIFIER_MIN_CONFIDENCE` | `0.65` | Seuil de confiance; sous ce seuil, règles statiques conservées |
 
 ## Fournisseurs IA
 

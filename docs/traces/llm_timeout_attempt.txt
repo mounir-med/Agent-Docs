@@ -1,0 +1,50 @@
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://localhost:11434/api/generate "HTTP/1.1 200 OK"
+[
+  {
+    "project": "fastapi",
+    "status": "failed",
+    "calls": 1,
+    "json_valid": 1,
+    "latency_ms": 60842.734
+  },
+  {
+    "project": "flask",
+    "status": "failed",
+    "calls": 1,
+    "json_valid": 1,
+    "latency_ms": 60062.145
+  },
+  {
+    "project": "express",
+    "status": "degraded",
+    "calls": 1,
+    "json_valid": 1,
+    "latency_ms": 30098.094
+  },
+  {
+    "fallback": {
+      "provider": "unreachable local port",
+      "status": "completed",
+      "documents": [
+        "README.md",
+        "docs/analysis-report.md",
+        "docs/api-dependencies.md",
+        "docs/api.md",
+        "docs/architecture.md",
+        "docs/classification.md",
+        "docs/configuration.md",
+        "docs/dependencies.md",
+        "docs/modules.md",
+        "modules/main.py.md",
+        "openapi.yaml"
+      ],
+      "warnings": [
+        "R�ponse IA de classification invalide (ConnectError); r�gles statiques utilis�es.",
+        "Explication IA indisponible pour main.py (ConnectError)."
+      ]
+    }
+  }
+]

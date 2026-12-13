@@ -1,0 +1,28 @@
+{
+  "project": "express",
+  "model": "qwen2.5:3b",
+  "provider_url": "http://localhost:11434",
+  "workflow_status": "completed",
+  "workflow_latency_ms": 12531.715,
+  "valid_json": 1,
+  "responses": [
+    {
+      "latency_ms": 12466.8,
+      "response": "{\"project\":{\"type\":\"api_service\",\"confidence\":0.9,\"evidence\":[\"languages JavaScript:1, frameworks Express, endpoints 1\"]},\"files\":[{\"path\":\"index.js\",\"role\":\"api\",\"confidence\":0.9,\"evidence\":[\"language JavaScript, static_role api\"]}]}",
+      "json_valid": true
+    }
+  ],
+  "documents": [
+    "README.md",
+    "docs/analysis-report.md",
+    "docs/api-dependencies.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/classification.md",
+    "docs/configuration.md",
+    "docs/dependencies.md",
+    "docs/modules.md",
+    "openapi.yaml"
+  ],
+  "warnings": []
+}
